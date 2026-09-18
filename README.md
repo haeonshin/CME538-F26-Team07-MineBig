@@ -1,4 +1,4 @@
-# CME528-F26-Team07-MineBig
+# CME538-F26-Team07-MineBig
 ## Team Name
 MineBig
 ## Team Members
