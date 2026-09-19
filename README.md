@@ -8,6 +8,6 @@ MineBig
 - Peter Haroon
 ## Preliminary Roles
 - Haeon Shin - Documentation and GitHub management
-- Yash Borad - Data collection and preparation
+- Yash Borad - Project coordination + Visualization and Communication
 - Eric Kim - Data analysis and modelling
-- Peter Haroon - Project coordination
+- Peter Haroon - Data collection and preparation
