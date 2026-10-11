@@ -240,19 +240,19 @@ The figures below summarize the hazards motivating the project and the planned f
 
 ### 9.1 Mining hazards and their sources
 
-![Mining hazards and their sources](figures/mining-hazards.png)
+![Mining hazards and their sources](mining-hazards.png)
 
 Figure 1. Mining hazards and possible sources. The illustration is conceptual and is not to scale.
 
 ### 9.2 Data science workflow
 
-![Data science workflow](figures/workflow-diagram.png)
+![Data science workflow](workflow-diagram.png)
 
 Figure 2. Project workflow. Exploratory analysis, feature development, and model assessment may be revisited as data-quality issues are resolved.
 
 ### 9.3 Data architecture
 
-![Data architecture](figures/architecture-diagram.png)
+![Data architecture](architecture-diagram.png)
 
 Figure 3. Proposed data architecture. The mine-quarter table is aggregated to mine-years for the following-year model.
 
