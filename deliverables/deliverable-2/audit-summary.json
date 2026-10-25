@@ -1,0 +1,73 @@
+{
+  "injury_rows": 228723,
+  "injury_columns": 28,
+  "injury_mines": 13115,
+  "full_year_injury_rows": 225278,
+  "partial_2026_rows": 3445,
+  "serious_all": 3698,
+  "lost_time_all": 113489,
+  "serious_full_years": 3635,
+  "lost_time_full_years": 111633,
+  "mine_year_rows": 382330,
+  "mine_year_columns": 16,
+  "exposure_mines": 35716,
+  "positive_hour_mine_years": 353590,
+  "zero_hour_mine_years": 28740,
+  "positive_hour_zero_injury_mine_years": 292229,
+  "mine_years_under_four_quarters": 64116,
+  "operator_injuries_eligible_for_rates": 197623,
+  "operator_positive_exposure_matches": 197617,
+  "operator_no_exposure_key": 4,
+  "operator_zero_hours": 2,
+  "contractor_injuries_eligible_period_subunit": 26380,
+  "contractor_injuries_in_exposure_table": 26271,
+  "missing_commodity_mine_years": 17,
+  "missing_commodity_hours": 0.0,
+  "mine_years_at_least_20k_hours": 94288,
+  "share_hours_at_least_20k": 0.8741756989524792,
+  "ug_metal_2021_2025": {
+    "injuries": 641,
+    "serious": 28,
+    "hours": 62625582.0,
+    "rate": 2.0470867640000536,
+    "serious_per_10M": 4.471016333229446
+  },
+  "exploratory_persistence": {
+    "pairs": 80045,
+    "correlation": 0.4231737266119749,
+    "persistence_mae": 3.2381048157178163,
+    "pooled_mine_mean_mae": 3.682934171802572
+  },
+  "training_constants": {
+    "mine_rate_mean": 3.8082404242976504,
+    "mine_rate_median": 1.6629527388831609,
+    "pooled_rate": 3.9266044264423536
+  },
+  "validation_metrics": [
+    {
+      "baseline": "Previous-year rate",
+      "validation_pairs": 11532,
+      "MAE": 2.4197461608408686,
+      "RMSE": 4.312945064130373
+    },
+    {
+      "baseline": "Training mine-rate mean",
+      "validation_pairs": 11532,
+      "MAE": 3.356162318031894,
+      "RMSE": 3.93952346721117
+    },
+    {
+      "baseline": "Training mine-rate median",
+      "validation_pairs": 11532,
+      "MAE": 2.522573077137393,
+      "RMSE": 3.649064718642055
+    },
+    {
+      "baseline": "Training pooled rate",
+      "validation_pairs": 11532,
+      "MAE": 3.418852078144698,
+      "RMSE": 3.988658031840731
+    }
+  ],
+  "checks_passed": 23
+}

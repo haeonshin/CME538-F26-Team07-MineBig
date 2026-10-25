@@ -1,0 +1,20 @@
+{
+  "python": "3.12.14",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "entry_point": "python scripts/d2_checkpoint.py",
+  "scope": "Processed-snapshot rerun; raw ingestion not rerun",
+  "inputs": [
+    {
+      "path": "data/processed/injuries_clean.csv.gz",
+      "sha256": "f4e6a4d2283d32a3167b5fa33aecac80021695aeb6ecb560061008f3fed5cbdf",
+      "bytes": 9778149
+    },
+    {
+      "path": "data/processed/mine_year_exposure.csv.gz",
+      "sha256": "7b078621328707d896a9acbef96b1d8b0be990460111175813fa636c53d335d5",
+      "bytes": 4090582
+    }
+  ]
+}
