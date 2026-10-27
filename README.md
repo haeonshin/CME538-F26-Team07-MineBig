@@ -168,7 +168,7 @@ Complete Eric's incident-level severity work, review historical feature availabi
 | Peter Haroon | Data preparation, validation and integration; notebooks 00/03/04 |
 | Yash Borad | EDA, rate modelling, maps and repository integration; notebooks 01/02/06/07 |
 | Haeon Shin | README, D2 report, contribution record, work plan and documentation handoff |
-| Eric Kim | Assigned remaining severity modelling and evaluation; completed artifact not yet supplied |
+| Eric Kim | Assigned remaining severity modelling and evaluation |
 
 ## References
 
