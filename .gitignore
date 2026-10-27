@@ -6,3 +6,6 @@ __pycache__/
 # Raw MSHA data is too large for GitHub - download from MSHA and unzip into data/raw/
 data/raw/
 *.zip
+
+# Census boundary files - downloaded automatically by notebook 07
+data/external/
