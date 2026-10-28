@@ -49,7 +49,7 @@ Notebook 00 compares raw line counts with parsed row counts, checks required hea
 
 ![Missing values across the five MSHA sources](figures/00_missing_values.png)
 
-**Figure 1.** Peter's notebook 00 separates blank fields from placeholder-coded missingness. The distinction prevents placeholder text from being treated as a meaningful category.
+**Figure 1.** Notebook 00 separates blank fields from placeholder-coded missingness. The distinction prevents placeholder text from being treated as a meaningful category.
 
 Notebook 01 retains eligible injury codes 01-06, defines serious outcomes as fatality/permanent disability (01-02), and lost-time outcomes as codes 01-04. Its saved table has 228,723 rows and 28 columns, including 3,698 serious injuries and 113,489 lost-time injuries across the retained period, including partial 2026. Contractor injuries remain available for severity description but are excluded from operator rate numerators because corresponding contractor hours are unavailable. Notebook 02 also excludes office subunit 99 from rate calculations and aggregates injuries and matching operator hours by mine-year.
 
@@ -71,7 +71,7 @@ The combined quality log in notebook 04 contains 183 entries: 106 PASS and 77 IN
 
 ![Mine-year attrition and retained source coverage](figures/04_merge_attrition.png)
 
-**Figure 2.** Peter's notebook 04 tracks the modelling cohort from 369,066 exposure mine-years in 2000-2024 to 80,045 with at least 20,000 hours in both t and t+1. This retains 21.7% of mine-years, 83.8% of hours, 86.4% of operator injuries, 45.7% of inspections and 67.7% of violations.
+**Figure 2.** Notebook 04 tracks the modelling cohort from 369,066 exposure mine-years in 2000-2024 to 80,045 with at least 20,000 hours in both t and t+1. This retains 21.7% of mine-years, 83.8% of hours, 86.4% of operator injuries, 45.7% of inspections and 67.7% of violations.
 
 Requiring sufficient exposure in t+1 excludes mines that close or shrink; model conclusions therefore apply to a selected continuing-mine population. Outcome columns ending in `_next` or beginning with `y_` are separated from predictors. Delayed special-assessment fields are excluded from notebook 06. The binary next-year targets are exploratory/secondary targets; the implemented notebook 06 predicts the continuous `rate_next`.
 
@@ -83,11 +83,11 @@ Rates are calculated as total eligible operator injuries divided by matching tot
 
 ![Injury rates, outcome prevalence and enforcement intensity over time](figures/04_temporal_trends.png)
 
-**Figure 3.** Peter's notebook 04 reconciles exposure-adjusted trends, describes the next-year binary outcomes and compares S&S intensity. Panel B is exploratory target analysis, not the fitted model's prediction metric.
+**Figure 3.** Notebook 04 reconciles exposure-adjusted trends, describes the next-year binary outcomes and compares S&S intensity. Panel B is exploratory target analysis, not the fitted model's prediction metric.
 
-Yash's notebook 02 shows higher pooled operator rates in coal than in other commodity groups. In 2021-2025, underground metal operations have approximately 2.0 injuries per 200,000 hours but 4.5 serious injuries per 10 million hours, illustrating that injury frequency and severity can rank work contexts differently. The descriptive severity analysis also identifies ground falls, powered haulage and machinery as important severe-injury contexts. Those comparisons describe reported injuries, not causal effects or a completed severity classifier.
+Notebook 02 shows higher pooled operator rates in coal than in other commodity groups. In 2021-2025, underground metal operations have approximately 2.0 injuries per 200,000 hours but 4.5 serious injuries per 10 million hours, illustrating that injury frequency and severity can rank work contexts differently. The descriptive severity analysis also identifies ground falls, powered haulage and machinery as important severe-injury contexts. Those comparisons describe reported injuries, not causal effects or a completed severity classifier.
 
-Peter's enforcement analysis distinguishes inspection effort from violations and from the severity of cited conditions. Feature exploration shows strong relationships among mine size, injury history and raw enforcement counts, motivating per-hour features and an explicit comparison of models with and without enforcement. A univariate association does not establish incremental predictive value after injury history is included.
+The enforcement analysis distinguishes inspection effort from violations and from the severity of cited conditions. Feature exploration shows strong relationships among mine size, injury history and raw enforcement counts, motivating per-hour features and an explicit comparison of models with and without enforcement. A univariate association does not establish incremental predictive value after injury history is included.
 
 ### 3.2 Next-year rate modelling
 
@@ -99,7 +99,7 @@ Notebook 06 predicts operator injuries per 200,000 hours in t+1. It compares poo
 | Validation | 2018-2020 | 2019-2021 | 8,621 |
 | Test-period evaluation | 2021-2024 | 2022-2025 | 12,090 |
 
-The 80,045-row cohort becomes 72,664 rows after removing t=2000-2001. Model settings are selected on validation years and refitted on 2002-2020 before the reported test-period comparison. Rates are normalized by the year-t national rate of mines with at least 20,000 hours, then converted back to injury-rate units. The credibility parameter selected on validation is 200,000 hours; the chosen boosting setting is the medium configuration. Future exposure is used for evaluation weights and retrospective cohort selection, not as a prediction feature.
+The 80,045-row cohort becomes 72,664 rows after removing t=2000-2001. Model settings are selected on validation years and refitted on 2002-2020 before the reported test-period comparison. Rates are normalized by the year-t national rate of mines with at least 20,000 hours, then converted back to injury-rate units. The credibility parameter selected on validation is 200,000 hours. The chosen boosting setting is the medium configuration. Future exposure is used for evaluation weights and retrospective cohort selection, not as a prediction feature.
 
 | Method | Hours-weighted Poisson deviance | RMSE | MAE |
 |---|---:|---:|---:|
@@ -116,15 +116,15 @@ RMSE and MAE are unweighted and expressed in injuries per 200,000 hours. Devianc
 
 ![Comparison of annual-rate prediction methods](figures/06_model_comparison.png)
 
-**Figure 4.** Yash's notebook 06 compares the same methods and test-period rows. Full-feature boosting is best on deviance; the blend has the lowest RMSE, and the three-year baseline has the lowest MAE. No method is best on every metric.
+**Figure 4.** Notebook 06 compares the same methods and test-period rows. Full-feature boosting is best on deviance; the blend has the lowest RMSE, and the three-year baseline has the lowest MAE. No method is best on every metric.
 
 Adding enforcement reduces deviance by 0.5571% for Poisson regression and 0.2973% for boosting. A 300-replicate mine-cluster bootstrap gives gain intervals of [0.0039, 0.0186] and [-0.0017, 0.0135], respectively. The boosting interval includes zero, so a reliable added benefit is not established. This does not imply inspections have no safety effect.
 
 ![Calibration and ranking of annual-rate predictions](figures/06_calibration_ranking.png)
 
-**Figure 5.** Yash's calibration/ranking comparison. The full-feature model's predicted level is 0.963 of the actual pooled rate, and its highest predicted-rate tenth has a pooled actual rate of 5.44 (lift 2.38). Simple recent-rate baselines have higher top-decile lift, so improved calibration should not be described as uniformly better ranking.
+**Figure 5.** Calibration/ranking comparison. The full-feature model's predicted level is 0.963 of the actual pooled rate, and its highest predicted-rate tenth has a pooled actual rate of 5.44 (lift 2.38). Simple recent-rate baselines have higher top-decile lift, so improved calibration should not be described as uniformly better ranking.
 
-The current code selects the forecast model using test-period deviance, and its narrative notes that test performance was inspected during normalization development. Therefore these results are preliminary retrospective evidence, not a fully untouched final holdout. Before the final demonstration, freeze the modelling choices and document a revised evaluation protocol, such as nested rolling-origin assessment; do not call previously inspected years unseen.
+The current code selects the forecast model using test-period deviance, and its narrative notes that test performance was inspected during normalization development. Therefore these results are preliminary retrospective evidence, not a fully untouched final holdout. Before the final demonstration, freeze the modelling choices and document a revised evaluation protocol, such as nested rolling-origin assessment.
 
 ### 3.3 Forecasts and mapping
 
@@ -132,13 +132,13 @@ The selected full-feature boosting model is refitted on all 2002-2024 model rows
 
 ![State-level operator injury rates](figures/map_state_rates_2021_2025.png)
 
-**Figure 6.** Yash's static map summarizes 2021-2025 operator rates for the contiguous United States. The exported interactive map also contains historical state, county, mine, serious-injury-count and forecast layers. The heat map depicts serious-injury counts, not exposure-adjusted risk.
+**Figure 6.** Static map summarizes 2021-2025 operator rates for the contiguous United States. The exported interactive map also contains historical state, county, mine, serious-injury-count and forecast layers. The heat map depicts serious-injury counts, not exposure-adjusted risk.
 
 The map uses recorded state/county codes for aggregation and checks coordinates for mine points. Current location attributes and exposure thresholds limit interpretation. The supplied notebook 07 contains code and narrative but no saved cell outputs; the separately supplied HTML and PNG provide evidence of exported map artifacts. Its execution should be included in the clean rerun.
 
 ### 3.4 Initial severity modelling and lessons learned
 
-The supplied notebook 05 is assigned to Eric and marked as a draft for review. It provides an implemented severity workflow with saved validation outputs, rather than an unfinished model specification. It compares a constant baseline, ordinary and class-weighted logistic regression, a decision tree and a random forest for serious and lost-time outcomes among reported eligible injuries. This population includes contractor and office injuries and differs from notebook 06's operator rate population. Scores do not estimate accident occurrence among all workers.
+The supplied notebook 05 is marked as a draft for review. It provides an implemented severity workflow with saved validation outputs, rather than an unfinished model specification. It compares a constant baseline, ordinary and class-weighted logistic regression, a decision tree and a random forest for serious and lost-time outcomes among reported eligible injuries. This population includes contractor and office injuries and differs from notebook 06's operator rate population. Scores do not estimate accident occurrence among all workers.
 
 The core run uses `injuries_clean.csv.gz`, not notebook 04's additional context. It retains 225,278 injuries in 2000-2025: 183,861 training records (2000-2017), 21,139 validation records (2018-2021) and 20,278 reserved test records (2022-2025). Imputation, scaling and category encoding are fitted on training rows only. Core inputs cover year, experience, contractor status, sector, work area and occupation; outcome-revealing fields are excluded. The optional previous-year mine context has not been evaluated in this supplied run.
 
@@ -152,7 +152,7 @@ The core run uses `injuries_clean.csv.gz`, not notebook 04's additional context.
 | True positives / actual positives | 20 / 369 | 9,888 / 10,292 |
 | False positives | 367 | 9,858 |
 
-The learned models show some ranking signal, particularly for lost-time injuries, but the serious-injury model misses most serious cases and produces many false alarms. Class weighting alone does not solve this problem and its scores are not automatically calibrated probabilities. The same validation set selects the model/threshold and reports its performance, so these are development results. The default `RUN_FINAL_TEST=False` was retained in the saved run; final test metrics were not computed. Earlier EDA has seen these years, so they are reserved from this notebook's tuning, not wholly unseen to the team.
+The learned models show some ranking signal, particularly for lost-time injuries, but the serious-injury model misses most serious cases and produces many false alarms. Class weighting alone does not solve this problem and its scores are not automatically calibrated probabilities. The same validation set selects the model/threshold and reports its performance, so these are development results. The default `RUN_FINAL_TEST=False` was retained in the saved run. Final test metrics were not computed. Earlier EDA has seen these years, so they are reserved from this notebook's tuning, not wholly unseen to the team.
 
 Section 6B evaluates state-month climate and controlled input ablations with logistic regression. Climate raises lost-time AP from 0.64589 (core + month) to 0.65572, but after adding state the gain is only 0.00015. The serious-injury gain beyond month is approximately 0.00009, with a mine-cluster bootstrap interval crossing zero. These results suggest limited additional information beyond geography, not a demonstrated causal weather effect. The climate experiment does not automatically replace the selected core model or its final-test path.
 
@@ -162,7 +162,7 @@ Section 6B evaluates state-month climate and controlled input ablations with log
 
 ### Prerequisites and installation
 
-Use a local Python 3.11 environment with JupyterLab and the complete repository, including the current `src/msha.py`. The raw Violations file is approximately 1.4 GB; use the notebooks' chunked loading and allow sufficient memory and disk space. The map needs internet access for the first Census boundary download and for external JavaScript/CSS and map tiles when viewed.
+Use a local Python 3.11 environment with JupyterLab and the complete repository, including the current `src/msha.py`. The raw Violations file is approximately 1.4 GB, use the notebooks' chunked loading and allow sufficient memory and disk space. The map needs internet access for the first Census boundary download and for external JavaScript/CSS and map tiles when viewed.
 
 From the repository root:
 
@@ -214,7 +214,7 @@ Start JupyterLab from the repository root:
 python -m jupyterlab
 ```
 
-Open each notebook under `notebooks/`, select **Python (MineBig)** and use **Restart Kernel and Run All Cells**. The notebooks use `sys.path.append("..")`, so their working directory must be `notebooks/`. Follow this order; notebook 05 is a separate severity branch, while notebook 06 is the annual-rate branch. Notebook 05 defaults to the cleaned table from 01; its optional context requires 04. The numbered order below provides a convenient full-project walkthrough.
+Open each notebook under `notebooks/`, select **Python (MineBig)** and use **Restart Kernel and Run All Cells**. The notebooks use `sys.path.append("..")`, so their working directory must be `notebooks/`. Follow this order; notebook 05 is a separate severity branch, while notebook 06 is the annual-rate branch. Notebook 05 defaults to the cleaned table from 01, its optional context requires 04. The numbered order below provides a convenient full-project walkthrough.
 
 | Step | Notebook in `notebooks/` | Purpose and main outputs |
 |---|---|---|
@@ -262,9 +262,7 @@ The team will submit the existing notebooks without combining or renumbering the
 
 Notebook 08 is a proposed extension for thunder warning. Its precise warning target, geographic coverage, lead time, data source and evaluation approach remain to be defined. No notebook implementation, warning thresholds, warning accuracy or operational capability is claimed in this submission. It is not required to reproduce D2.
 
-A possible first step is to assess whether suitable time- and location-specific thunderstorm or lightning observations and corresponding weather inputs are available. The team would then define a retrospective prototype and evaluate warning lead time, false alarms and missed events using an appropriate temporal split. These are proposed planning steps, not agreed technical specifications or completed results. The regional monthly climate averages explored in notebook 05 do not provide event-level thunder observations and do not demonstrate thunder-warning capability.
-
-Ownership and milestones for notebook 08 remain to be agreed. The extension should proceed only after the existing workflows have been reviewed and reproduced; if adequate data or time are unavailable, retain it as future work with a documented feasibility assessment.
+A possible first step is to assess whether suitable time- and location-specific thunderstorm or lightning observations and corresponding weather inputs are available. The team would then define a retrospective prototype and evaluate warning lead time, false alarms and missed events using an appropriate temporal split. These are proposed planning steps, not agreed technical specifications or completed results. The regional monthly climate averages explored in notebook 05 do not provide event-level thunder observations and do not demonstrate thunder-warning capability. Ownership and milestones for notebook 08 remain to be agreed. The extension should proceed only after the existing workflows have been reviewed and reproduced, if adequate data or time are unavailable, retain it as future work with a documented feasibility assessment.
 
 ### Remaining work on the current project
 
@@ -290,35 +288,26 @@ These relative milestones are internal planning targets, not course deadlines. A
 | Days 8-10 | Clean rerun and map/instruction review | Environment record, output checks and working links |
 | Before final demonstration | Freeze the analysis, finalize narrative and rehearse | Final figures, report and presentation |
 
-Notebook 08 Thunder Warning remains future work; any feasibility exploration is secondary to completing the current project and has no committed implementation deadline.
+Notebook 08 Thunder Warning remains future work. Any feasibility exploration is secondary to completing the current project and has no committed implementation deadline.
 
 ## 6. Team Contribution and Collaboration
 
-Peter completed source preparation, validation and integrated tables (00/03/04). Yash created the accident/rate notebooks (01/02), annual model (06), mapping prototype (07), and integrated shared files in GitHub. The supplied notebook 05 for Eric's workstream contains initial serious/lost-time model comparisons, threshold diagnostics, calibration checks and climate ablations with saved validation results; it remains marked as a draft for review and final scoring is disabled. It discloses ChatGPT assistance, so this report does not imply independent authorship or completed team review beyond the evidence supplied.
+Peter completed source preparation, validation and integrated tables (00/03/04). Yash created the accident/rate notebooks (01/02), annual model (06), mapping prototype (07), and integrated shared files in GitHub. The supplied notebook 05 for Eric's workstream contains initial serious/lost-time model comparisons, threshold diagnostics, calibration checks and climate ablations with saved validation results. It remains marked as a draft for review and final scoring is disabled. It discloses ChatGPT assistance, so this report does not imply independent authorship or completed team review beyond the evidence supplied.
 
 Haeon revised the checkpoint report and README, aligned their execution instructions, updated contributions and dependencies, and connected the results to the remaining engineering questions. Her next tasks are to maintain the evidence and limitations comparison, check the integrated document links and reproduction instructions, and prepare the demonstration and final-report narrative. Notebook 08 ownership remains to be agreed. These future responsibilities are separate from the documentation already prepared.
 
-The team shares prepared tables rather than duplicating cleaning rules. Haeon will upload the revised D2 documentation and submit the repository link; Yash continues to support implementation and integration. Continue the D1 communication plan of WhatsApp updates and weekly Monday check-ins, recording reviews and completion evidence in the WBS. Detailed completed and remaining contributions appear in `individual-contributions.md`.
+The team shares prepared tables rather than duplicating cleaning rules. Haeon will upload the revised D2 documentation and submit the repository link. Yash continues to support implementation and integration. Continue the D1 communication plan of WhatsApp updates and weekly Monday check-ins, recording reviews and completion evidence in the WBS. Detailed completed and remaining contributions appear in `individual-contributions.md`.
 
 ## 7. Risks and Current Challenges
 
 | Challenge | Evidence or consequence | Next response |
 |---|---|---|
-| Weak serious-injury identification | Selected core validation model catches 20/369 cases with 367 false alarms | Eric: test verified context, screening sensitivity and threshold trade-offs; report failure honestly if gains remain small |
+| Weak serious-injury identification | Selected core validation model catches 20/369 cases with 367 false alarms | Eric: test verified context, screening sensitivity and threshold trade-offs, report failure honestly if gains remain small |
 | Probability calibration and validation reuse | Weighted scores can be poorly calibrated; model/threshold choices share validation rows | Eric: assess calibration and freeze experiment before reserved scoring |
-| Limited added feature value | Enforcement adds little; climate benefit largely overlaps state information | Eric/Yash: use controlled comparisons and uncertainty; retain simpler models where appropriate |
+| Limited added feature value | Enforcement adds little, climate benefit largely overlaps state information | Eric/Yash: use controlled comparisons and uncertainty, retain simpler models where appropriate |
 | Future-exposure selection and retrospective attributes | Results may not generalize to small/closing mines or historically available inputs | Peter/Yash: review temporal availability, cohort attrition and threshold sensitivity |
 | Annual-model test-period reuse | Current comparison is not a wholly untouched holdout | Yash/Eric: document development use and revise final evaluation protocol |
 | Source/dependency drift and integration | Current full pipeline has not been independently rerun for this revision | Peter/Yash: retain source snapshots and environment; Haeon reviews instructions and output links |
-| Thunder-warning feasibility | Notebook 08 is future work; event-level weather data and scope have not been established | Assess data suitability and scope before implementation; do not infer warning capability from monthly climate averages |
-| Interpretation and time constraints | Prototype forecasts can look definitive; optional extensions can displace validation | Haeon/Yash: label development status and units; prioritize validation, synthesis and demonstration |
+| Thunder-warning feasibility | Notebook 08 is future work, event-level weather data and scope have not been established | Assess data suitability and scope before implementation, do not infer warning capability from monthly climate averages |
+| Interpretation and time constraints | Prototype forecasts can look definitive; optional extensions can displace validation | Haeon/Yash: label development status and units, prioritize validation, synthesis and demonstration |
 
-## Supporting Evidence and References
-
-- Team notebooks 00, 01, 02, 03, 04, 05, 06 and 07, supplied with the October 27 revision. Peter authored 00/03/04; Yash authored 01/02/06/07. Notebook 05 is assigned to Eric and discloses ChatGPT-assisted preparation for review. Figure copies retain the supplied image contents.
-- MSHA Open Government Data: Accidents, Mines, Quarterly Employment, Inspections, Violations and their definition files. Source portal: https://www.msha.gov/data-and-reports (as identified by the supplied notebooks).
-- U.S. Census Bureau, 2024 cartographic boundary files: `cb_2024_us_state_20m` and `cb_2024_us_county_20m`, downloaded by notebook 07 from https://www2.census.gov/geo/tiger/GENZ2024/shp/ .
-- NOAA NCEI nClimDiv statewide monthly data, as used in notebook 05: https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/ . The saved experiment uses release 20261006 to compute 1961-1990 regional averages.
-- Course-provided D2 requirements and README template; accompanying `individual-contributions.md` and `updated-wbs.md`.
-
-This revision reports the supplied notebook evidence. Earlier standalone D2 audit/baseline artifacts are not included in this replacement folder. They used a different validation setup and are not required by the current documented workflow or model comparison. The underlying project notebooks, source code and data remain elsewhere in the repository.
