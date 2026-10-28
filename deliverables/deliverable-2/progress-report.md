@@ -8,22 +8,20 @@
 
 ## 1. Project Progress Summary
 
-Since Deliverable 1, the team has prepared and integrated the MSHA data, completed exploratory analyses, and tested initial severity and annual-rate modelling approaches. The supplied map and forecasts are development prototypes. The results establish a foundation for further work; they do not constitute a finished predictive or warning system.
-
-Following the team meeting, the team agreed to retain the existing notebook structure without combining notebooks 06 and 07. Notebook 08, Thunder Warning, will remain future work. The present submission reports completed preparation and initial experiments, alongside the validation, reproduction and communication work still needed.
+Since Deliverable 1, the team has prepared and integrated the MSHA data, completed exploratory analyses, and tested initial severity and annual-rate modelling approaches. The supplied map and forecasts are development prototypes. The results establish a foundation for further work. They do not constitute a finished predictive or warning system. Notebook 08, Thunder Warning, will remain future work. The present submission reports completed preparation and initial experiments, alongside the validation, reproduction and communication work still needed.
 
 The research questions concern injury trends, severity among reported injuries, exposure-adjusted differences and next-year operator injury rates. The next phase asks whether the initial predictive signal is stable and useful enough to support appropriately qualified conclusions. Evaluation design, false alarms, missed cases and historical feature availability remain substantive challenges.
 
 | Component | Current progress | Evidence |
 |---|---|---|
-| Raw-source validation and enforcement preparation | Implemented | Peter's notebooks 00 and 03 |
-| Injury EDA and exposure-adjusted rates | Implemented | Yash's notebooks 01 and 02 |
-| Mine-year and incident-level modelling tables | Implemented, joins checked | Peter's notebook 04 |
-| Annual-rate baselines and learned models | Initial implementation and retrospective comparison completed; evaluation protocol under review | Yash's notebook 06 |
-| Interactive mapping and forecast layers | Implemented; exported HTML and PNG supplied | Yash's notebook 07 and map artifacts |
-| Incident-level severity models | Initial validation comparisons and climate ablations available; final scoring disabled | Notebook 05, assigned to Eric |
-| Thunder Warning (planned 08) | Future work; not implemented | Section 5 |
-| Documentation and independent reproduction | Documents revised; clean rerun pending | Section 4, README and updated WBS |
+| Raw-source validation and enforcement preparation | Implemented | Notebooks 00 and 03 |
+| Injury EDA and exposure-adjusted rates | Implemented | Notebooks 01 and 02 |
+| Mine-year and incident-level modelling tables | Implemented, joins checked | Notebook 04 |
+| Annual-rate baselines and learned models | Initial implementation and retrospective comparison completed, evaluation protocol under review | Notebook 06 |
+| Interactive mapping and forecast layers | Implemented, exported HTML and PNG supplied | Notebook 07 and map artifacts |
+| Incident-level severity models | Initial validation comparisons and climate ablations available, final scoring disabled | Notebook 05 |
+| Thunder Warning (planned 08) | Future work, not implemented | Section 5 |
+| Documentation and independent reproduction | Documents revised, clean rerun pending | Section 4, README and updated WBS |
 
 Implementation changes include chunked processing of the large Violations file, explicit duplicate resolution, exposure-normalized enforcement features, a 20,000-hour model-cohort threshold, national-rate normalization and a credibility-blend baseline. These refine the original annual prediction plan; they do not change it from quarterly to annual prediction. A static/interactive map adds a prototype for communicating findings. These implementations establish feasibility, but their existence does not establish useful predictive performance or a finished engineering tool.
 
