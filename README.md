@@ -23,28 +23,28 @@ Mining injury counts depend on both hazards and the amount of work performed. We
 
 | Dataset | Source and scope | Purpose |
 |---|---|---|
-| Accidents | MSHA; 275,067 source rows, 2000-partial 2026 | Injury circumstances, severity and experience |
-| Mines | MSHA; 92,028 current mine records | Attributes, keys and location |
-| Quarterly Employment | MSHA; 2,761,531 rows, including partial 2026 | Operator hours and employee exposure |
+| Accidents | MSHA: 275,067 source rows, 2000-partial 2026 | Injury circumstances, severity and experience |
+| Mines | MSHA: 92,028 current mine records | Attributes, keys and location |
+| Quarterly Employment | MSHA: 2,761,531 rows, including partial 2026 | Operator hours and employee exposure |
 | Inspections | MSHA; 1,160,531 raw rows | Inspection effort and timing |
 | Violations | MSHA; 3,103,397 raw rows | S&S, negligence and enforcement history |
-| Regional climate experiment | NOAA NCEI nClimDiv; computed 1961-1990 state-month averages, saved release 20261006 | Exploratory severity-feature comparison; not accident-day weather |
+| Regional climate experiment | NOAA NCEI nClimDiv: computed 1961-1990 state-month averages, saved release 20261006 | Exploratory severity-feature comparison, not accident-day weather |
 | State/county boundaries | U.S. Census Bureau; 2024, 1:20M | Geographic display and coordinate validation |
 
-Sources and citation links appear under References. Raw MSHA files are obtained separately and placed in `data/raw/`; they are not committed. Annual analyses use 2000-2025, while the cleaned incident table retains partial 2026 and requires explicit filtering for full-year comparisons. Record the acquisition date and retain the snapshot: figures above are source-snapshot counts, not fixed counts for every future download. No new license for the source datasets is asserted here; consult their providers' use terms.
+Sources and citation links appear under References. Raw MSHA files are obtained separately and placed in `data/raw/`, they are not committed. Annual analyses use 2000-2025, while the cleaned incident table retains partial 2026 and requires explicit filtering for full-year comparisons. Record the acquisition date and retain the snapshot: figures above are source-snapshot counts, not fixed counts for every future download. No new license for the source datasets is asserted here, consult their providers' use terms.
 
 ## Results - preliminary checkpoint findings
 
 - The integrated operator injury rate declines from 5.95 per 200,000 hours in 2000 to 2.09 in 2025. Reported frequency and severity differ across commodities and work locations.
 - The initial annual-model cohort contains 80,045 mine-years. After excluding feature years before 2002, notebook 06 uses 51,953 training, 8,621 validation and 12,090 test-period rows.
-- Full-feature gradient boosting has the lowest reported hours-weighted Poisson deviance (2.018), compared with 6.997 for the previous-year baseline. The credibility blend has the lowest RMSE (3.240); the three-year baseline has the lowest MAE (2.168).
+- Full-feature gradient boosting has the lowest reported hours-weighted Poisson deviance (2.018), compared with 6.997 for the previous-year baseline. The credibility blend has the lowest RMSE (3.240), the three-year baseline has the lowest MAE (2.168).
 - Enforcement adds little beyond history/size/type: the boosting improvement is 0.30%, with a mine-cluster bootstrap interval including zero.
-- Notebook 05 now supplies initial severity-model validation and climate ablations. Core logistic-regression AP is 0.0243 for serious injury and 0.6457 for lost-time injury; the serious threshold catches only 20/369 cases with 367 false alarms. Final severity scoring is disabled.
+- Notebook 05 now supplies initial severity-model validation and climate ablations. Core logistic-regression AP is 0.0243 for serious injury and 0.6457 for lost-time injury, the serious threshold catches only 20/369 cases with 367 false alarms. Final severity scoring is disabled.
 - Notebook 06 produces 2026 forecasts for 3,335 mines. The map displays observed historical rates separately from relative forecast-priority bands.
 
 ![Next-year model comparison](deliverables/deliverable-2/figures/06_model_comparison.png)
 
-These are preliminary retrospective results. Feature years 2021-2024 correspond to outcomes in 2022-2025. Test-period results were consulted during development and to choose the forecast model; they should not be presented as a wholly untouched final holdout. See the D2 report for evaluation caveats and the complete metric table.
+These are preliminary retrospective results. Feature years 2021-2024 correspond to outcomes in 2022-2025. Test-period results were consulted during development and to choose the forecast model, they should not be presented as a wholly untouched final holdout. See the D2 report for evaluation caveats and the complete metric table.
 
 ## Methodology
 
@@ -65,7 +65,7 @@ Initial continuous annual-rate and incident-level severity pipelines are impleme
 | `data/raw/` | Locally supplied MSHA files and definitions |
 | `data/processed/` | Cleaned/model tables, quality logs and predictions |
 | `data/external/` | Census boundary archives cached by notebook 07 |
-| `notebooks/` | Current notebooks 00-07; notebook 08 Thunder Warning is future work |
+| `notebooks/` | Current notebooks 00-07, notebook 08 Thunder Warning is future work |
 | `reports/notebook05/` | Severity validation outputs, diagnostic plots and climate-ablation results |
 | `src/msha.py` | Shared loading, cleaning, validation and plotting helpers |
 | `figures/` | Notebook-generated PNG figures and interactive HTML map |
@@ -126,7 +126,7 @@ Obtain the five MSHA source datasets from MSHA Open Government Data and place th
 - `Inspections.txt`
 - `Violations.txt`, or `Violations.zip` for automatic extraction by the current helper
 
-Also retain their matching `Accidents_Definition_File.txt`, `Mines_Definition_File.txt`, `MinesProdQuarterly_Definition_File.txt`, `Inspections_Definition_File.txt` and `Violations_Definition_File.txt` for notebook 00's schema/code checks. Missing definition files cause those comparisons to be skipped, so include them for a complete validation run. Raw files are not committed to GitHub. A newer MSHA download may produce different totals; record its download date and retain the snapshot used for the report.
+Also retain their matching `Accidents_Definition_File.txt`, `Mines_Definition_File.txt`, `MinesProdQuarterly_Definition_File.txt`, `Inspections_Definition_File.txt` and `Violations_Definition_File.txt` for notebook 00's schema/code checks. Missing definition files cause those comparisons to be skipped, so include them for a complete validation run. Raw files are not committed to GitHub. A newer MSHA download may produce different totals, record its download date and retain the snapshot used for the report.
 
 ### Notebook execution order and expected outputs
 
@@ -157,11 +157,11 @@ For a shorter model-only run, start at notebook 06 if the current `mine_year_tab
 
 Keep `USE_NOTEBOOK04_CONTEXT=False`, `RUN_FINAL_TEST=False` and `REFRESH_CLIMATE=False` to reproduce the supplied development settings. Notebook 05 excludes partial 2026, trains on incident years 2000-2017 and validates on 2018-2021. Its 2022-2025 test is not scored by default. The full Run All executes Section 6B, which requires internet on its first run to fetch NOAA temperature and precipitation files; no API key or extra package is needed. It caches raw files under `data/raw/noaa_climate/` and a computed lookup plus metadata under `data/processed/`. Keep `state_month_climate_1961_1990.csv` and `state_month_climate_1961_1990_metadata.json` together. A fresh download can use a newer release than the saved 20261006 experiment.
 
-For the core-only severity workflow, run Sections 1-6, skip Section 6B, and continue with Sections 7-8 with final scoring disabled. Optional context changes the experiment and writes to `reports/notebook05/with_context/`; review it before final scoring. The current final-test code scores the selected core/context model, not the climate-ablation winner automatically. Enable final scoring only after the team freezes features, models and threshold rules.
+For the core-only severity workflow, run Sections 1-6, skip Section 6B, and continue with Sections 7-8 with final scoring disabled. Optional context changes the experiment and writes to `reports/notebook05/with_context/`, review it before final scoring. The current final-test code scores the selected core/context model, not the climate-ablation winner automatically. Enable final scoring only after the team freezes features, models and threshold rules.
 
 ### Verification and troubleshooting
 
-For the supplied snapshot, notebook 04 records 382,330 mine-year rows (77 columns), 228,723 injury-model rows (39 columns), and 80,045 mine-years in the initial model set. Its combined log records 106 PASS and 77 INFO entries, with no FAIL entries in the saved output. Notebook 06 uses 51,953 training, 8,621 validation and 12,090 test rows after excluding feature years before 2002; its forecast output contains 3,335 mines.
+For the supplied snapshot, notebook 04 records 382,330 mine-year rows (77 columns), 228,723 injury-model rows (39 columns), and 80,045 mine-years in the initial model set. Its combined log records 106 PASS and 77 INFO entries, with no FAIL entries in the saved output. Notebook 06 uses 51,953 training, 8,621 validation and 12,090 test rows after excluding feature years before 2002, its forecast output contains 3,335 mines.
 
 Inspect the new data-quality log, confirm the expected output files exist, and open the map to check its layer controls and forecasts. If these totals change, investigate the source snapshot and filtering rather than changing checks to force agreement. For `No module named src`, check the repository structure and notebook working directory. Missing `DQLog` or plotting helpers indicate an outdated `src/msha.py`. Missing geospatial packages require installation into the same kernel environment.
 
@@ -190,7 +190,7 @@ Notebook 08 is a proposed extension for thunder warning. Its precise warning tar
 
 A possible first step is to assess whether suitable time- and location-specific thunderstorm or lightning observations and corresponding weather inputs are available. The team would then define a retrospective prototype and evaluate warning lead time, false alarms and missed events using an appropriate temporal split. These are proposed planning steps, not agreed technical specifications or completed results. The regional monthly climate averages explored in notebook 05 do not provide event-level thunder observations and do not demonstrate thunder-warning capability.
 
-Ownership and milestones for notebook 08 remain to be agreed. The extension should proceed only after the existing workflows have been reviewed and reproduced; if adequate data or time are unavailable, retain it as future work with a documented feasibility assessment.
+Ownership and milestones for notebook 08 remain to be agreed. The extension should proceed only after the existing workflows have been reviewed and reproduced, if adequate data or time are unavailable, retain it as future work with a documented feasibility assessment.
 
 Current priorities are severity-model review (Eric), data timing/provenance checks (Peter), annual-model evaluation and map verification (Yash), and evidence synthesis, execution instructions and final presentation (Haeon). The team will complete a clean rerun and cross-review.
 
@@ -198,10 +198,10 @@ Current priorities are severity-model review (Eric), data timing/provenance chec
 
 | Name | Documented role |
 |---|---|
-| Peter Haroon | Data preparation, validation and integration; notebooks 00/03/04 |
-| Yash Borad | EDA, rate modelling, maps and repository integration; notebooks 01/02/06/07 |
-| Haeon Shin (Angela) | README, D2 report, contribution record, work plan and submission preparation |
-| Eric Kim | Severity workstream: supplied notebook 05 with core-model validation, calibration/threshold diagnostics and climate ablations; draft review and final evaluation remain |
+| Peter Haroon | Data preparation, validation and integration: notebooks 00/03/04 |
+| Yash Borad | EDA, rate modelling, maps and repository integration: notebooks 01/02/06/07 |
+| Haeon Shin (Angela) | README, D2 report, contribution record, Github management, work plan and submission preparation |
+| Eric Kim | Severity workstream: supplied notebook 05 with core-model validation, calibration/threshold diagnostics and climate ablations, draft review and final evaluation remain |
 
 ## References
 
@@ -210,7 +210,6 @@ Current priorities are severity-model review (Eric), data timing/provenance chec
 - NOAA NCEI nClimDiv monthly data: https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/ . Notebook 05 records the source release, hashes and derived climate averages.
 - CME538 course-provided README template and Deliverable 2 requirements.
 
-Notebook 05 discloses ChatGPT assistance and is marked as a draft for Eric to review, run and explain. Saved outputs demonstrate initial experiments, not completed independent team review.
 
 ## Acknowledgements
 
