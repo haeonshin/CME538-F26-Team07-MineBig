@@ -26,10 +26,10 @@ Mining injury counts depend on both hazards and the amount of work performed. We
 | Accidents | MSHA: 275,067 source rows, 2000-partial 2026 | Injury circumstances, severity and experience |
 | Mines | MSHA: 92,028 current mine records | Attributes, keys and location |
 | Quarterly Employment | MSHA: 2,761,531 rows, including partial 2026 | Operator hours and employee exposure |
-| Inspections | MSHA; 1,160,531 raw rows | Inspection effort and timing |
-| Violations | MSHA; 3,103,397 raw rows | S&S, negligence and enforcement history |
+| Inspections | MSHA, 1,160,531 raw rows | Inspection effort and timing |
+| Violations | MSHA, 3,103,397 raw rows | S&S, negligence and enforcement history |
 | Regional climate experiment | NOAA NCEI nClimDiv: computed 1961-1990 state-month averages, saved release 20261006 | Exploratory severity-feature comparison, not accident-day weather |
-| State/county boundaries | U.S. Census Bureau; 2024, 1:20M | Geographic display and coordinate validation |
+| State/county boundaries | U.S. Census Bureau, 2024, 1:20M | Geographic display and coordinate validation |
 
 Sources and citation links appear under References. Raw MSHA files are obtained separately and placed in `data/raw/`, they are not committed. Annual analyses use 2000-2025, while the cleaned incident table retains partial 2026 and requires explicit filtering for full-year comparisons. Record the acquisition date and retain the snapshot: figures above are source-snapshot counts, not fixed counts for every future download. No new license for the source datasets is asserted here, consult their providers' use terms.
 
@@ -56,7 +56,7 @@ These are preliminary retrospective results. Feature years 2021-2024 correspond 
 6. Compare incident-level severity models and regional-climate ablations on validation data.
 7. Review calibration, ranking, incremental feature value and geographic patterns before the final evaluation.
 
-Initial continuous annual-rate and incident-level severity pipelines are implemented. Notebook 05 defaults to `injuries_clean.csv.gz`; `injuries_model.csv.gz` provides optional previous-year context that remains to be evaluated in this workstream. Binary next-year flags in notebook 04 are secondary/exploratory targets and are not the target fitted by notebook 06.
+Initial continuous annual-rate and incident-level severity pipelines are implemented. Notebook 05 defaults to `injuries_clean.csv.gz`, `injuries_model.csv.gz` provides optional previous-year context that remains to be evaluated in this workstream. Binary next-year flags in notebook 04 are secondary/exploratory targets and are not the target fitted by notebook 06.
 
 ## Repository Structure
 
@@ -75,7 +75,7 @@ Initial continuous annual-rate and incident-level severity pipelines are impleme
 ## Quick Start
 
 - Read the [D2 progress report](deliverables/deliverable-2/progress-report.md).
-- Inspect [notebook 05](notebooks/05_injury_severity_model.ipynb) for initial severity validation; keep final test scoring disabled during development.
+- Inspect [notebook 05](notebooks/05_injury_severity_model.ipynb) for initial severity validation, keep final test scoring disabled during development.
 - Inspect [notebook 06](notebooks/06_next_year_risk_model.ipynb) for saved model comparisons.
 - Download [the interactive map](figures/mine_injury_map.html) and open it locally with internet access. Use the layer controls to distinguish historical rates and 2026 forecast bands.
 - Review [individual contributions](deliverables/deliverable-2/individual-contributions.md) and the [updated WBS](deliverables/deliverable-2/updated-wbs.md).
@@ -84,7 +84,7 @@ Initial continuous annual-rate and incident-level severity pipelines are impleme
 
 ### Prerequisites and installation
 
-Use a local Python 3.11 environment with JupyterLab and the complete repository, including the current `src/msha.py`. The raw Violations file is approximately 1.4 GB; use the notebooks' chunked loading and allow sufficient memory and disk space. The map needs internet access for the first Census boundary download and for external JavaScript/CSS and map tiles when viewed.
+Use a local Python 3.11 environment with JupyterLab and the complete repository, including the current `src/msha.py`. The raw Violations file is approximately 1.4 GB, use the notebooks' chunked loading and allow sufficient memory and disk space. The map needs internet access for the first Census boundary download and for external JavaScript/CSS and map tiles when viewed.
 
 From the repository root:
 
@@ -136,26 +136,26 @@ Start JupyterLab from the repository root:
 python -m jupyterlab
 ```
 
-Open each notebook under `notebooks/`, select **Python (MineBig)** and use **Restart Kernel and Run All Cells**. The notebooks use `sys.path.append("..")`, so their working directory must be `notebooks/`. Follow this order; notebook 05 is a separate severity branch, while notebook 06 is the annual-rate branch. Notebook 05 defaults to the cleaned table from 01; its optional context requires 04. The numbered order below provides a convenient full-project walkthrough.
+Open each notebook under `notebooks/`, select **Python (MineBig)** and use **Restart Kernel and Run All Cells**. The notebooks use `sys.path.append("..")`, so their working directory must be `notebooks/`. Follow this order, notebook 05 is a separate severity branch, while notebook 06 is the annual-rate branch. Notebook 05 defaults to the cleaned table from 01, its optional context requires 04. The numbered order below provides a convenient full-project walkthrough.
 
 | Step | Notebook in `notebooks/` | Purpose and main outputs |
 |---|---|---|
-| 1 | `00_data_investigation.ipynb` | Validate all five raw sources; write `data_quality_log_00.csv`, `missing_profile_00.csv`, `key_duplicates_00.csv` and `00_*.png`. |
-| 2 | `01_accidents_eda.ipynb` | Clean eligible injuries, create severity/contractor flags; write `injuries_clean.csv.gz` and injury EDA figures. |
-| 3 | `02_employment_and_rates.ipynb` | Aggregate operator exposure and injury rates; write `mine_year_exposure.csv.gz` and `rates_*.png`. |
-| 4 | `03_inspections_and_violations.ipynb` | Deduplicate and aggregate enforcement; write `inspections_mine_year.csv.gz`, `violations_mine_year.csv.gz`, `violation_duplicates_audit.csv`, `data_quality_log_03.csv` and `03_*.png`. |
-| 5 | `04_mine_year_table_and_target.ipynb` | Join exposure/enforcement/history and targets; write `mine_year_table.csv.gz`, `injuries_model.csv.gz`, `merge_attrition_04.csv`, `data_quality_log.csv` and `04_*.png`. |
-| 6 | `05_injury_severity_model.ipynb` | Compare serious/lost-time models and climate ablations; write validation tables, plots and metadata under `reports/notebook05/core/`. Final scoring is disabled by default. |
-| 7 | `06_next_year_risk_model.ipynb` | Fit and compare annual-rate baselines/models; write `predictions_test.csv`, `predictions_2026.csv` and `06_*.png`. |
-| 8 | `07_interactive_map.ipynb` | Create `mine_injury_map.html` and `map_state_rates_2021_2025.png`; cache Census boundaries under `data/external/`. |
+| 1 | `00_data_investigation.ipynb` | Validate all five raw sources, write `data_quality_log_00.csv`, `missing_profile_00.csv`, `key_duplicates_00.csv` and `00_*.png`. |
+| 2 | `01_accidents_eda.ipynb` | Clean eligible injuries, create severity/contractor flags, write `injuries_clean.csv.gz` and injury EDA figures. |
+| 3 | `02_employment_and_rates.ipynb` | Aggregate operator exposure and injury rates, write `mine_year_exposure.csv.gz` and `rates_*.png`. |
+| 4 | `03_inspections_and_violations.ipynb` | Deduplicate and aggregate enforcement, write `inspections_mine_year.csv.gz`, `violations_mine_year.csv.gz`, `violation_duplicates_audit.csv`, `data_quality_log_03.csv` and `03_*.png`. |
+| 5 | `04_mine_year_table_and_target.ipynb` | Join exposure/enforcement/history and targets, write `mine_year_table.csv.gz`, `injuries_model.csv.gz`, `merge_attrition_04.csv`, `data_quality_log.csv` and `04_*.png`. |
+| 6 | `05_injury_severity_model.ipynb` | Compare serious/lost-time models and climate ablations, write validation tables, plots and metadata under `reports/notebook05/core/`. Final scoring is disabled by default. |
+| 7 | `06_next_year_risk_model.ipynb` | Fit and compare annual-rate baselines/models, write `predictions_test.csv`, `predictions_2026.csv` and `06_*.png`. |
+| 8 | `07_interactive_map.ipynb` | Create `mine_injury_map.html` and `map_state_rates_2021_2025.png`, cache Census boundaries under `data/external/`. |
 
-Notebooks 00-04 and 06 write CSV outputs to `data/processed/`; their figures and notebook 07's map HTML go to the root `figures/` folder. Notebook 05 writes validation CSVs, diagnostic PNGs and run metadata to `reports/notebook05/core/`, and climate comparisons to its `climate_ablation/` subfolder. The D2 report keeps copies of its selected figures under `deliverables/deliverable-2/figures/`.
+Notebooks 00-04 and 06 write CSV outputs to `data/processed/`, their figures and notebook 07's map HTML go to the root `figures/` folder. Notebook 05 writes validation CSVs, diagnostic PNGs and run metadata to `reports/notebook05/core/`, and climate comparisons to its `climate_ablation/` subfolder. The D2 report keeps copies of its selected figures under `deliverables/deliverable-2/figures/`.
 
-For a shorter model-only run, start at notebook 06 if the current `mine_year_table.csv.gz` is already available. Notebook 07 still needs `mine_year_exposure.csv.gz` and raw `Mines.txt`; it omits the forecast layer if `predictions_2026.csv` is missing. To view the existing map without rerunning, download `figures/mine_injury_map.html` and open it in a browser with internet access. The GitHub HTML source view is not the interactive map.
+For a shorter model-only run, start at notebook 06 if the current `mine_year_table.csv.gz` is already available. Notebook 07 still needs `mine_year_exposure.csv.gz` and raw `Mines.txt`, it omits the forecast layer if `predictions_2026.csv` is missing. To view the existing map without rerunning, download `figures/mine_injury_map.html` and open it in a browser with internet access. The GitHub HTML source view is not the interactive map.
 
 ### Severity-model settings and climate inputs
 
-Keep `USE_NOTEBOOK04_CONTEXT=False`, `RUN_FINAL_TEST=False` and `REFRESH_CLIMATE=False` to reproduce the supplied development settings. Notebook 05 excludes partial 2026, trains on incident years 2000-2017 and validates on 2018-2021. Its 2022-2025 test is not scored by default. The full Run All executes Section 6B, which requires internet on its first run to fetch NOAA temperature and precipitation files; no API key or extra package is needed. It caches raw files under `data/raw/noaa_climate/` and a computed lookup plus metadata under `data/processed/`. Keep `state_month_climate_1961_1990.csv` and `state_month_climate_1961_1990_metadata.json` together. A fresh download can use a newer release than the saved 20261006 experiment.
+Keep `USE_NOTEBOOK04_CONTEXT=False`, `RUN_FINAL_TEST=False` and `REFRESH_CLIMATE=False` to reproduce the supplied development settings. Notebook 05 excludes partial 2026, trains on incident years 2000-2017 and validates on 2018-2021. Its 2022-2025 test is not scored by default. The full Run All executes Section 6B, which requires internet on its first run to fetch NOAA temperature and precipitation files, no API key or extra package is needed. It caches raw files under `data/raw/noaa_climate/` and a computed lookup plus metadata under `data/processed/`. Keep `state_month_climate_1961_1990.csv` and `state_month_climate_1961_1990_metadata.json` together. A fresh download can use a newer release than the saved 20261006 experiment.
 
 For the core-only severity workflow, run Sections 1-6, skip Section 6B, and continue with Sections 7-8 with final scoring disabled. Optional context changes the experiment and writes to `reports/notebook05/with_context/`, review it before final scoring. The current final-test code scores the selected core/context model, not the climate-ablation winner automatically. Enable final scoring only after the team freezes features, models and threshold rules.
 
@@ -169,7 +169,7 @@ The documentation revision was checked against the supplied notebook code, saved
 
 ## Limitations
 
-The rate numerator excludes contractors because matching contractor hours are unavailable. Current mine attributes and later reporting revisions do not guarantee information availability at historical cutoffs. The 20,000-hour requirement in both t and t+1 selects continuing operations and limits small-mine generalization. Serious injuries are rare and the initial severity model has low precision/recall. Severity is conditional on a reported injury, not accident occurrence in the workforce. Regional historical climate is a coarse proxy and largely overlaps state information in the validation experiment. Rates change over time, and per-mine forecasts have uncertainty. Enforcement associations are not causal safety effects. The map uses current locations; the serious-injury heat layer is a count display, not a rate. Test-period reuse limits claims of independent generalization.
+The rate numerator excludes contractors because matching contractor hours are unavailable. Current mine attributes and later reporting revisions do not guarantee information availability at historical cutoffs. The 20,000-hour requirement in both t and t+1 selects continuing operations and limits small-mine generalization. Serious injuries are rare and the initial severity model has low precision/recall. Severity is conditional on a reported injury, not accident occurrence in the workforce. Regional historical climate is a coarse proxy and largely overlaps state information in the validation experiment. Rates change over time, and per-mine forecasts have uncertainty. Enforcement associations are not causal safety effects. The map uses current locations, the serious-injury heat layer is a count display, not a rate. Test-period reuse limits claims of independent generalization.
 
 ## Future Work
 
@@ -179,14 +179,14 @@ The team will submit the existing notebooks without combining or renumbering the
 
 | Notebook | D2 status | Next step |
 |---|---|---|
-| 05 - Injury Severity Models | Initial validation and climate ablations supplied; final scoring disabled | Review context, calibration and threshold choices before reserved scoring |
+| 05 - Injury Severity Models | Initial validation and climate ablations supplied, final scoring disabled | Review context, calibration and threshold choices before reserved scoring |
 | 06 - Next-Year Injury-Rate Model | Initial annual-rate comparisons and forecasts supplied | Review temporal evaluation, historical feature availability and stability |
 | 07 - Interactive Map | Separate map implementation and exported artifacts supplied | Verify layers, coverage and reproduction with notebook 06 outputs |
-| 08 - Warning Sign Standards | Planned exploratory extension, preliminary exploration informs the proposed analysis | Peter Haroon will examine standard-specific and hazard-family associations with next-year injuries; second-member review will be scheduled |
+| 08 - Warning Sign Standards | Planned exploratory extension, preliminary exploration informs the proposed analysis | Peter Haroon will examine standard-specific and hazard-family associations with next-year injuries, second-member review will be scheduled |
 
 ### Future work: Notebook 08 - Warning Sign Standards
 
-Notebook 08 will be an exploratory extension that will test whether citations for specific safety standards may predict injuries the following year. It will use the model set from notebook 04; each standard (543 in total) and six hazard families defined from the 30 CFR structure will be tested with logistic regressions. The models will adjust for mine size, underground hours, past injuries, inspection effort, mine type, commodity and year, with mine-clustered standard errors and false-discovery-rate control.
+Notebook 08 will be an exploratory extension that will test whether citations for specific safety standards may predict injuries the following year. It will use the model set from notebook 04, each standard (543 in total) and six hazard families defined from the 30 CFR structure will be tested with logistic regressions. The models will adjust for mine size, underground hours, past injuries, inspection effort, mine type, commodity and year, with mine-clustered standard errors and false-discovery-rate control.
 
 Current priorities are severity-model review (Eric), data timing/provenance checks (Peter), annual-model evaluation and map verification (Yash), and evidence synthesis, execution instructions and final presentation (Haeon). The team will complete a clean rerun and cross-review.
 
