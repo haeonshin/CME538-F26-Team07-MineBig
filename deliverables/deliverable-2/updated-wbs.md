@@ -1,6 +1,6 @@
 # Updated Work Breakdown Structure
 
-**October 28, 2026 - agreed submission structure.** Keep existing notebooks separate; no combination or renumbering. Sequence below does not set official course deadlines.
+**October 28, 2026 - agreed submission structure.** Keep existing notebooks separate, no combination or renumbering. Sequence below does not set official course deadlines.
 
 | Work package | Status at D2 | Owner / support | Remaining completion evidence |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | D2 and README | Revised for current submission | Haeon / Yash | Consistent status, instructions and working links |
 | Independent reproduction | Pending | Yash + Peter / Haeon instructions review | Clean-run record and environment |
 | Final report and presentation | Pending | Haeon / all | Evidence synthesis and qualified conclusions |
-| Warning Sign Standards (08) | Planned exploratory extension; preliminary exploration available | Peter / all | Adjusted logistic regressions, mine-clustered standard errors, false-discovery-rate control, qualified interpretation and hazard-family count export for notebook 06 |
+| Warning Sign Standards (08) | Planned exploratory extension, preliminary exploration available | Peter / all | Adjusted logistic regressions, mine-clustered standard errors, false-discovery-rate control, qualified interpretation and hazard-family count export for notebook 06 |
 
 ## Workflow
 
