@@ -6,7 +6,7 @@ MineBig combines U.S. MSHA injury, employment and enforcement data to describe m
 
 **CME538 | Team 07 - MineBig | D2 development checkpoint | Updated October 28, 2026**
 
-**Project status:** D2 records data preparation, exploratory findings and initial modelling/map prototypes. The team retains the existing notebooks: 05 severity models, 06 next-year injury-rate model and 07 interactive map. No combination or renumbering is planned for this submission. **08 - Thunder Warning** remains future work only.
+**Project status:** D2 records data preparation, exploratory findings and initial modelling/map prototypes. The team retains the existing notebooks: 05 severity models, 06 next-year injury-rate model and 07 interactive map. No combination or renumbering is planned for this submission. **08 - Warning sign Standards** remains future work only.
 
 ## Overview
 
@@ -65,7 +65,7 @@ Initial continuous annual-rate and incident-level severity pipelines are impleme
 | `data/raw/` | Locally supplied MSHA files and definitions |
 | `data/processed/` | Cleaned/model tables, quality logs and predictions |
 | `data/external/` | Census boundary archives cached by notebook 07 |
-| `notebooks/` | Current notebooks 00-07, notebook 08 Thunder Warning is future work |
+| `notebooks/` | Current notebooks 00-07, notebook 08 Warning Sign Standard is future work |
 | `reports/notebook05/` | Severity validation outputs, diagnostic plots and climate-ablation results |
 | `src/msha.py` | Shared loading, cleaning, validation and plotting helpers |
 | `figures/` | Notebook-generated PNG figures and interactive HTML map |
@@ -182,11 +182,11 @@ The team will submit the existing notebooks without combining or renumbering the
 | 05 - Injury Severity Models | Initial validation and climate ablations supplied; final scoring disabled | Review context, calibration and threshold choices before reserved scoring |
 | 06 - Next-Year Injury-Rate Model | Initial annual-rate comparisons and forecasts supplied | Review temporal evaluation, historical feature availability and stability |
 | 07 - Interactive Map | Separate map implementation and exported artifacts supplied | Verify layers, coverage and reproduction with notebook 06 outputs |
-| 08 - Thunder Warning | Future work only; not implemented or evaluated at D2 | Define the thunder-warning objective and assess suitable weather data and feasibility |
+| 08 - Warning Sign Standards | Future work only; not implemented or evaluated at D2 | Define the thunder-warning objective and assess suitable weather data and feasibility |
 
-### Future work: Notebook 08 - Thunder Warning
+### Future work: Notebook 08 - Warning Sign Standards
 
-Notebook 08 is a proposed extension for thunder warning. Its precise warning target, geographic coverage, lead time, data source and evaluation approach remain to be defined. No notebook implementation, warning thresholds, warning accuracy or operational capability is claimed in this submission. It is not required to reproduce D2.
+Notebook 08 is a proposed extension for Warning Sign Standards. Its precise warning target, geographic coverage, lead time, data source and evaluation approach remain to be defined. No notebook implementation, warning thresholds, warning accuracy or operational capability is claimed in this submission. It is not required to reproduce D2.
 
 A possible first step is to assess whether suitable time- and location-specific thunderstorm or lightning observations and corresponding weather inputs are available. The team would then define a retrospective prototype and evaluate warning lead time, false alarms and missed events using an appropriate temporal split. These are proposed planning steps, not agreed technical specifications or completed results. The regional monthly climate averages explored in notebook 05 do not provide event-level thunder observations and do not demonstrate thunder-warning capability.
 
