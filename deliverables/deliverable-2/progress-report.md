@@ -20,7 +20,7 @@ The research questions concern injury trends, severity among reported injuries, 
 | Annual-rate baselines and learned models | Initial implementation and retrospective comparison completed, evaluation protocol under review | Notebook 06 |
 | Interactive mapping and forecast layers | Implemented, exported HTML and PNG supplied | Notebook 07 and map artifacts |
 | Incident-level severity models | Initial validation comparisons and climate ablations available, final scoring disabled | Notebook 05 |
-| Warning Sign Standards (planned 08) | Future work, not implemented | Section 5 |
+| Warning Sign Standards (planned 08) | Planned exploratory extension, preliminary exploration informs the proposed analysis | Section 5 |
 | Documentation and independent reproduction | Documents revised, clean rerun pending | Section 4, README and updated WBS |
 
 Implementation changes include chunked processing of the large Violations file, explicit duplicate resolution, exposure-normalized enforcement features, a 20,000-hour model-cohort threshold, national-rate normalization and a credibility-blend baseline. These refine the original annual prediction plan; they do not change it from quarterly to annual prediction. A static/interactive map adds a prototype for communicating findings. These implementations establish feasibility, but their existence does not establish useful predictive performance or a finished engineering tool.
@@ -256,13 +256,15 @@ The team will submit the existing notebooks without combining or renumbering the
 | 05 - Injury Severity Models | Initial validation and climate ablations supplied; final scoring disabled | Review context, calibration and threshold choices before reserved scoring |
 | 06 - Next-Year Injury-Rate Model | Initial annual-rate comparisons and forecasts supplied | Review temporal evaluation, historical feature availability and stability |
 | 07 - Interactive Map | Separate map implementation and exported artifacts supplied | Verify layers, coverage and reproduction with notebook 06 outputs |
-| 08 - Warning Sign Standards | Future work only; not implemented or evaluated at D2 | Define the thunder-warning objective and assess suitable weather data and feasibility |
+| 08 - Warning Sign Standards | Planned exploratory extension; preliminary exploration informs the proposed analysis | Peter Haroon will examine standard-specific and hazard-family associations with next-year injuries, second-member review will be scheduled |
 
 ### Future work: Notebook 08 - Warning Sign Standards
 
-Notebook 08 is a proposed extension for Warning Sign Standards. Its precise warning target, geographic coverage, lead time, data source and evaluation approach remain to be defined. No notebook implementation, warning thresholds, warning accuracy or operational capability is claimed in this submission. It is not required to reproduce D2.
+Notebook 08 will be an exploratory extension that will test whether citations for specific safety standards may predict injuries the following year. It will use the model set from notebook 04, each standard (543 in total) and six hazard families defined from the 30 CFR structure will be tested with logistic regressions. The models will adjust for mine size, underground hours, past injuries, inspection effort, mine type, commodity and year, with mine-clustered standard errors and false-discovery-rate control.
 
-A possible first step is to assess whether suitable time- and location-specific thunderstorm or lightning observations and corresponding weather inputs are available. The team would then define a retrospective prototype and evaluate warning lead time, false alarms and missed events using an appropriate temporal split. These are proposed planning steps, not agreed technical specifications or completed results. The regional monthly climate averages explored in notebook 05 do not provide event-level thunder observations and do not demonstrate thunder-warning capability. Ownership and milestones for notebook 08 remain to be agreed. The extension should proceed only after the existing workflows have been reviewed and reproduced, if adequate data or time are unavailable, retain it as future work with a documented feasibility assessment.
+Preliminary exploration suggests that apparent associations may largely disappear after adjustment. Enforcement history may therefore be informative mainly through the overall volume and seriousness of violations rather than through which standards are cited. Any results will be associations, not causal effects, and estimates for rare injury types may be imprecise.
+
+Hazard-family counts will be exported so that they may be tested in notebook 06. Notebook 08 will be led by Peter Haroon, and its review by a second team member will be scheduled.
 
 ### Remaining work on the current project
 
@@ -274,8 +276,9 @@ A possible first step is to assess whether suitable time- and location-specific 
 | Map (07) | Verify historical and forecast layers, coverage, labels and output dependencies | Yash / Peter |
 | Documentation and reproduction | Follow execution instructions, record environment, check links and synthesize limitations | Haeon / Yash and Peter |
 | Final presentation | Explain preliminary findings and remaining limitations clearly | Haeon / all |
+| Warning Sign Standards (08) | Test adjusted standard-specific and hazard-family associations; export hazard-family counts for testing in notebook 06 | Peter Haroon / second reviewer to be scheduled |
 
-The sequence is to review inputs and evaluation choices, complete focused checks, reproduce the current pipeline and integrate the final narrative. Confirm official deadlines with the course schedule. Warning Sign Standards is a separate future extension, not a completed component or a dependency of the current project. Existing prototypes establish feasibility but do not replace evaluation and independent reproduction.
+The sequence is to review inputs and evaluation choices, complete focused checks, reproduce the current pipeline and integrate the final narrative. Confirm official deadlines with the course schedule. Warning Sign Standards is a planned exploratory extension. Its hazard-family outputs may later be tested in notebook 06, but they are not required to reproduce the current D2 results.
 
 ### Proposed timeline toward the final demonstration
 
@@ -288,11 +291,11 @@ These relative milestones are internal planning targets, not course deadlines. A
 | Days 8-10 | Clean rerun and map/instruction review | Environment record, output checks and working links |
 | Before final demonstration | Freeze the analysis, finalize narrative and rehearse | Final figures, report and presentation |
 
-Notebook 08 Warning Sign Standards remains future work. Any feasibility exploration is secondary to completing the current project and has no committed implementation deadline.
+Notebook 08 remains future work led by Peter Haroon. Implementation milestones and review by a second team member will be scheduled.
 
 ## 6. Team Contribution and Collaboration
 
-Peter completed source preparation, validation and integrated tables (00/03/04). Yash created the accident/rate notebooks (01/02), annual model (06), mapping prototype (07), and integrated shared files in GitHub. The supplied notebook 05 for Eric's workstream contains initial serious/lost-time model comparisons, threshold diagnostics, calibration checks and climate ablations with saved validation results. Haeon revised the checkpoint report and README, aligned their execution instructions, updated contributions and dependencies, and connected the results to the remaining engineering questions. Her next tasks are to maintain the evidence and limitations comparison, check the integrated document links and reproduction instructions, and prepare the demonstration and final-report narrative. Notebook 08 ownership remains to be agreed. These future responsibilities are separate from the documentation already prepared.
+Peter completed source preparation, validation and integrated tables (00/03/04). Yash created the accident/rate notebooks (01/02), annual model (06), mapping prototype (07), and integrated shared files in GitHub. The supplied notebook 05 for Eric's workstream contains initial serious/lost-time model comparisons, threshold diagnostics, calibration checks and climate ablations with saved validation results. Haeon revised the checkpoint report and README, aligned their execution instructions, updated contributions and dependencies, and connected the results to the remaining engineering questions. Her next tasks are to maintain the evidence and limitations comparison, check the integrated document links and reproduction instructions, and prepare the demonstration and final-report narrative. Notebook 08 will be led by Peter Haroon, with review by a second team member to be scheduled. These future responsibilities are separate from the documentation already prepared.
 
 The team shares prepared tables rather than duplicating cleaning rules. Haeon will upload the revised D2 documentation and submit the repository link. Yash continues to support implementation and integration. Continue the D1 communication plan of WhatsApp updates and weekly Monday check-ins, recording reviews and completion evidence in the WBS. Detailed completed and remaining contributions appear in `individual-contributions.md`.
 
@@ -306,6 +309,6 @@ The team shares prepared tables rather than duplicating cleaning rules. Haeon wi
 | Future-exposure selection and retrospective attributes | Results may not generalize to small/closing mines or historically available inputs | Peter/Yash: review temporal availability, cohort attrition and threshold sensitivity |
 | Annual-model test-period reuse | Current comparison is not a wholly untouched holdout | Yash/Eric: document development use and revise final evaluation protocol |
 | Source/dependency drift and integration | Current full pipeline has not been independently rerun for this revision | Peter/Yash: retain source snapshots and environment. Haeon reviews instructions and output links |
-| Thunder-warning feasibility | Notebook 08 is future work, event-level weather data and scope have not been established | Assess data suitability and scope before implementation, do not infer warning capability from monthly climate averages |
-| Interpretation and time constraints | Prototype forecasts can look definitive; optional extensions can displace validation | Haeon/Yash: label development status and units, prioritize validation, synthesis and demonstration |
+| Standard-specific associations and multiple testing | Apparent associations may weaken after adjustment, and estimates for rare injury types may be imprecise | Peter: adjust for mine characteristics and inspection effort, use mine-clustered standard errors and false-discovery-rate control, and interpret associations without causal claims |
+| Interpretation and time constraints | Prototype forecasts can look definitive, optional extensions can displace validation | Haeon/Yash: label development status and units, prioritize validation, synthesis and demonstration |
 
