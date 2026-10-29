@@ -182,15 +182,11 @@ The team will submit the existing notebooks without combining or renumbering the
 | 05 - Injury Severity Models | Initial validation and climate ablations supplied; final scoring disabled | Review context, calibration and threshold choices before reserved scoring |
 | 06 - Next-Year Injury-Rate Model | Initial annual-rate comparisons and forecasts supplied | Review temporal evaluation, historical feature availability and stability |
 | 07 - Interactive Map | Separate map implementation and exported artifacts supplied | Verify layers, coverage and reproduction with notebook 06 outputs |
-| 08 - Warning Sign Standards | Future work only; not implemented or evaluated at D2 | Define the thunder-warning objective and assess suitable weather data and feasibility |
+| 08 - Warning Sign Standards | Planned exploratory extension, preliminary exploration informs the proposed analysis | Peter Haroon will examine standard-specific and hazard-family associations with next-year injuries; second-member review will be scheduled |
 
 ### Future work: Notebook 08 - Warning Sign Standards
 
-Notebook 08 is a proposed extension for Warning Sign Standards. Its precise warning target, geographic coverage, lead time, data source and evaluation approach remain to be defined. No notebook implementation, warning thresholds, warning accuracy or operational capability is claimed in this submission. It is not required to reproduce D2.
-
-A possible first step is to assess whether suitable time- and location-specific thunderstorm or lightning observations and corresponding weather inputs are available. The team would then define a retrospective prototype and evaluate warning lead time, false alarms and missed events using an appropriate temporal split. These are proposed planning steps, not agreed technical specifications or completed results. The regional monthly climate averages explored in notebook 05 do not provide event-level thunder observations and do not demonstrate thunder-warning capability.
-
-Ownership and milestones for notebook 08 remain to be agreed. The extension should proceed only after the existing workflows have been reviewed and reproduced, if adequate data or time are unavailable, retain it as future work with a documented feasibility assessment.
+Notebook 08 will be an exploratory extension that will test whether citations for specific safety standards may predict injuries the following year. It will use the model set from notebook 04; each standard (543 in total) and six hazard families defined from the 30 CFR structure will be tested with logistic regressions. The models will adjust for mine size, underground hours, past injuries, inspection effort, mine type, commodity and year, with mine-clustered standard errors and false-discovery-rate control.
 
 Current priorities are severity-model review (Eric), data timing/provenance checks (Peter), annual-model evaluation and map verification (Yash), and evidence synthesis, execution instructions and final presentation (Haeon). The team will complete a clean rerun and cross-review.
 
