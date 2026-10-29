@@ -8,7 +8,7 @@
 
 ## 1. Project Progress Summary
 
-Since Deliverable 1, the team has prepared and integrated the MSHA data, completed exploratory analyses, and tested initial severity and annual-rate modelling approaches. The supplied map and forecasts are development prototypes. The results establish a foundation for further work. They do not constitute a finished predictive or warning system. Notebook 08, Thunder Warning, will remain future work. The present submission reports completed preparation and initial experiments, alongside the validation, reproduction and communication work still needed.
+Since Deliverable 1, the team has prepared and integrated the MSHA data, completed exploratory analyses, and tested initial severity and annual-rate modelling approaches. The supplied map and forecasts are development prototypes. The results establish a foundation for further work. They do not constitute a finished predictive or warning system. Notebook 08, Warning Sign Standards, will remain future work. The present submission reports completed preparation and initial experiments, alongside the validation, reproduction and communication work still needed.
 
 The research questions concern injury trends, severity among reported injuries, exposure-adjusted differences and next-year operator injury rates. The next phase asks whether the initial predictive signal is stable and useful enough to support appropriately qualified conclusions. Evaluation design, false alarms, missed cases and historical feature availability remain substantive challenges.
 
@@ -20,7 +20,7 @@ The research questions concern injury trends, severity among reported injuries, 
 | Annual-rate baselines and learned models | Initial implementation and retrospective comparison completed, evaluation protocol under review | Notebook 06 |
 | Interactive mapping and forecast layers | Implemented, exported HTML and PNG supplied | Notebook 07 and map artifacts |
 | Incident-level severity models | Initial validation comparisons and climate ablations available, final scoring disabled | Notebook 05 |
-| Thunder Warning (planned 08) | Future work, not implemented | Section 5 |
+| Warning Sign Standards (planned 08) | Future work, not implemented | Section 5 |
 | Documentation and independent reproduction | Documents revised, clean rerun pending | Section 4, README and updated WBS |
 
 Implementation changes include chunked processing of the large Violations file, explicit duplicate resolution, exposure-normalized enforcement features, a 20,000-hour model-cohort threshold, national-rate normalization and a credibility-blend baseline. These refine the original annual prediction plan; they do not change it from quarterly to annual prediction. A static/interactive map adds a prototype for communicating findings. These implementations establish feasibility, but their existence does not establish useful predictive performance or a finished engineering tool.
@@ -256,11 +256,11 @@ The team will submit the existing notebooks without combining or renumbering the
 | 05 - Injury Severity Models | Initial validation and climate ablations supplied; final scoring disabled | Review context, calibration and threshold choices before reserved scoring |
 | 06 - Next-Year Injury-Rate Model | Initial annual-rate comparisons and forecasts supplied | Review temporal evaluation, historical feature availability and stability |
 | 07 - Interactive Map | Separate map implementation and exported artifacts supplied | Verify layers, coverage and reproduction with notebook 06 outputs |
-| 08 - Thunder Warning | Future work only; not implemented or evaluated at D2 | Define the thunder-warning objective and assess suitable weather data and feasibility |
+| 08 - Warning Sign Standards | Future work only; not implemented or evaluated at D2 | Define the thunder-warning objective and assess suitable weather data and feasibility |
 
-### Future work: Notebook 08 - Thunder Warning
+### Future work: Notebook 08 - Warning Sign Standards
 
-Notebook 08 is a proposed extension for thunder warning. Its precise warning target, geographic coverage, lead time, data source and evaluation approach remain to be defined. No notebook implementation, warning thresholds, warning accuracy or operational capability is claimed in this submission. It is not required to reproduce D2.
+Notebook 08 is a proposed extension for Warning Sign Standards. Its precise warning target, geographic coverage, lead time, data source and evaluation approach remain to be defined. No notebook implementation, warning thresholds, warning accuracy or operational capability is claimed in this submission. It is not required to reproduce D2.
 
 A possible first step is to assess whether suitable time- and location-specific thunderstorm or lightning observations and corresponding weather inputs are available. The team would then define a retrospective prototype and evaluate warning lead time, false alarms and missed events using an appropriate temporal split. These are proposed planning steps, not agreed technical specifications or completed results. The regional monthly climate averages explored in notebook 05 do not provide event-level thunder observations and do not demonstrate thunder-warning capability. Ownership and milestones for notebook 08 remain to be agreed. The extension should proceed only after the existing workflows have been reviewed and reproduced, if adequate data or time are unavailable, retain it as future work with a documented feasibility assessment.
 
@@ -275,7 +275,7 @@ A possible first step is to assess whether suitable time- and location-specific 
 | Documentation and reproduction | Follow execution instructions, record environment, check links and synthesize limitations | Haeon / Yash and Peter |
 | Final presentation | Explain preliminary findings and remaining limitations clearly | Haeon / all |
 
-The sequence is to review inputs and evaluation choices, complete focused checks, reproduce the current pipeline and integrate the final narrative. Confirm official deadlines with the course schedule. Thunder Warning is a separate future extension, not a completed component or a dependency of the current project. Existing prototypes establish feasibility but do not replace evaluation and independent reproduction.
+The sequence is to review inputs and evaluation choices, complete focused checks, reproduce the current pipeline and integrate the final narrative. Confirm official deadlines with the course schedule. Warning Sign Standards is a separate future extension, not a completed component or a dependency of the current project. Existing prototypes establish feasibility but do not replace evaluation and independent reproduction.
 
 ### Proposed timeline toward the final demonstration
 
@@ -288,7 +288,7 @@ These relative milestones are internal planning targets, not course deadlines. A
 | Days 8-10 | Clean rerun and map/instruction review | Environment record, output checks and working links |
 | Before final demonstration | Freeze the analysis, finalize narrative and rehearse | Final figures, report and presentation |
 
-Notebook 08 Thunder Warning remains future work. Any feasibility exploration is secondary to completing the current project and has no committed implementation deadline.
+Notebook 08 Warning Sign Standards remains future work. Any feasibility exploration is secondary to completing the current project and has no committed implementation deadline.
 
 ## 6. Team Contribution and Collaboration
 
