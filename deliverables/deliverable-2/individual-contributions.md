@@ -20,4 +20,4 @@ Each member should check the factual description of their contribution before th
 
 ## Submission scope agreed by the team
 
-Keep notebooks 05, 06 and 07 separate and retain their current names and purposes. Notebook 08, Thunder Warning, is future work only; no completed contribution is attributed to it. Its ownership, weather-data requirements and technical scope remain to be agreed.
+Keep notebooks 05, 06 and 07 separate and retain their current names and purposes. Notebook 08, Warning Sign Standards, is future work only; no completed contribution is attributed to it. Its ownership, weather-data requirements and technical scope remain to be agreed.
