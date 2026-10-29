@@ -11,7 +11,7 @@
 | D2 and README | Revised for current submission | Haeon / Yash | Consistent status, instructions and working links |
 | Independent reproduction | Pending | Yash + Peter / Haeon instructions review | Clean-run record and environment |
 | Final report and presentation | Pending | Haeon / all | Evidence synthesis and qualified conclusions |
-| Thunder Warning (08) | Future work only; not implemented | To be agreed | Scope and weather-data feasibility assessment before development |
+| Warning Sign Standards (08) | Future work only; not implemented | To be agreed | Scope and weather-data feasibility assessment before development |
 
 ## Workflow
 
@@ -19,7 +19,7 @@ Notebooks 00-04 prepare shared tables. Notebook 05 is the incident-severity bran
 
 ## Notebook 08 future scope
 
-Thunder Warning is a separate proposed extension, not a D2 execution requirement. Define the warning target, location coverage and lead time, assess appropriate thunderstorm/lightning and weather data, then design a retrospective evaluation if feasible. False alarms, missed events and warning lead time would be candidate evaluation measures. These are proposed steps rather than completed work. Notebook 05's monthly regional climate experiment does not establish thunder-warning capability. Ownership and milestones remain open.
+Warning Sign Standards is a separate proposed extension, not a D2 execution requirement. Define the warning target, location coverage and lead time, assess appropriate thunderstorm/lightning and weather data, then design a retrospective evaluation if feasible. False alarms, missed events and warning lead time would be candidate evaluation measures. These are proposed steps rather than completed work. Notebook 05's monthly regional climate experiment does not establish thunder-warning capability. Ownership and milestones remain open.
 
 ### Proposed timeline toward the final demonstration
 
@@ -32,4 +32,4 @@ These relative milestones are internal planning targets, not course deadlines. A
 | Days 8-10 | Clean rerun and map/instruction review | Environment record, output checks and working links |
 | Before final demonstration | Freeze the analysis, finalize narrative and rehearse | Final figures, report and presentation |
 
-Notebook 08 Thunder Warning remains future work; any feasibility exploration is secondary to completing the current project and has no committed implementation deadline.
+Notebook 08 Warning Sign Standards remains future work; any feasibility exploration is secondary to completing the current project and has no committed implementation deadline.
