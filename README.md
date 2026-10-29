@@ -196,7 +196,7 @@ Current priorities are severity-model review (Eric), data timing/provenance chec
 |---|---|
 | Peter Haroon | Data preparation, validation and integration: notebooks 00/03/04 |
 | Yash Borad | EDA, rate modelling, maps and repository integration: notebooks 01/02/06/07 |
-| Haeon Shin (Angela) | README, D2 report, contribution record, Github management, work plan and submission preparation |
+| Haeon Shin | README, D2 report, contribution record, Github management, work plan and submission preparation |
 | Eric Kim | Severity workstream: supplied notebook 05 with core-model validation, calibration/threshold diagnostics and climate ablations, draft review and final evaluation remain |
 
 ## References
