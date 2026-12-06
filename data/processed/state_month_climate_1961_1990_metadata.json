@@ -1,0 +1,19 @@
+{
+  "source": "NOAA NCEI nClimDiv statewide monthly files",
+  "release": "20261006",
+  "reference_period": [
+    1961,
+    1990
+  ],
+  "required_years_per_month": 30,
+  "source_urls": {
+    "tmpcst": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmpcst-v1.0.0-20261006",
+    "pcpnst": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-pcpnst-v1.0.0-20261006"
+  },
+  "sha256": {
+    "tmpcst": "8e83b1a8e830d9f4cd87bbc17c3f80c534cde7b7015be8132964ecbff7a8441b",
+    "pcpnst": "4cb027fcacaa077dab05efe53c4a8a0a10a153c62e19cbdf3564410064e1015a"
+  },
+  "downloaded_utc": "2026-11-06T01:59:07.397900+00:00",
+  "derived_csv_sha256": "140be304f833dec79775bd29963dd337a696d1ce2e033e67ead68d5fc8a30056"
+}

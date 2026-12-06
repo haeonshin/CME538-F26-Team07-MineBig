@@ -1,0 +1,6 @@
+file,bytes,modified,sha256,source
+Accidents.txt,228670731,2026-10-14T19:25:34,3bb9c7e81b27049b7f950b17066aad2f6b9309e8ec5a0c327826f571f62c6a7f,https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp
+Mines.txt,39369608,2026-10-14T19:26:25,05aab92c75c8f9a19c88616982f71e9d9e4f02529320b2e25e3c03e4ad186a8c,https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp
+MinesProdQuarterly.txt,261782697,2026-10-14T19:26:08,32977a22dea698b9ab97061cde683ad58a9045bdd54c0ec2cdd977c93db91f5b,https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp
+Inspections.txt,348100903,2026-10-14T19:25:58,52ff0815baf5c02cef5fa53a2bf4b39f383429b10e8d4702d585d95d24760b03,https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp
+Violations.txt,1442221050,2026-10-14T19:26:20,30dc670894c32cfc7753d58662ea325cca972b04d3c68a5c1577852d981d80be,https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp

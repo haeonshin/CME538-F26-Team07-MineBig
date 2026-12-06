@@ -1,0 +1,17 @@
+scope,method,equipment_missing,reports,actual_serious,flagged,caught,recall,precision
+Temporal,Equipment masking,False,28958,706,1129,96,0.1359773371104816,0.08503100088573959
+Temporal,Equipment masking,True,34799,321,39,1,0.003115264797507788,0.02564102564102564
+Temporal,Event-detail logistic,False,28958,706,1110,230,0.32577903682719545,0.2072072072072072
+Temporal,Event-detail logistic,True,34799,321,58,11,0.03426791277258567,0.1896551724137931
+Temporal,Event-detail subtype sum,False,28958,706,1125,238,0.3371104815864023,0.21155555555555555
+Temporal,Event-detail subtype sum,True,34799,321,43,9,0.028037383177570093,0.20930232558139536
+Temporal,Expanded logistic,False,28958,706,1138,99,0.14022662889518414,0.08699472759226713
+Temporal,Expanded logistic,True,34799,321,30,0,0.0,0.0
+"Unseen mines, no own history",Equipment masking,False,5316,127,201,17,0.13385826771653545,0.0845771144278607
+"Unseen mines, no own history",Equipment masking,True,6055,65,9,1,0.015384615384615385,0.1111111111111111
+"Unseen mines, no own history",Event-detail logistic,False,5316,127,197,39,0.30708661417322836,0.19796954314720813
+"Unseen mines, no own history",Event-detail logistic,True,6055,65,13,1,0.015384615384615385,0.07692307692307693
+"Unseen mines, no own history",Event-detail subtype sum,False,5316,127,198,40,0.31496062992125984,0.20202020202020202
+"Unseen mines, no own history",Event-detail subtype sum,True,6055,65,12,2,0.03076923076923077,0.16666666666666666
+"Unseen mines, no own history",Expanded logistic,False,5316,127,201,14,0.11023622047244094,0.06965174129353234
+"Unseen mines, no own history",Expanded logistic,True,6055,65,9,1,0.015384615384615385,0.1111111111111111

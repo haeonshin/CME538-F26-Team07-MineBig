@@ -1,0 +1,4 @@
+split,first_year,last_year,records,mines
+test,2022,2025,20278,3759
+train,2000,2017,183861,11669
+validation,2018,2021,21139,3842

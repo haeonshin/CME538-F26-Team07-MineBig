@@ -1,0 +1,19 @@
+START CELL 1
+PASS CELL 1 seconds 0.1
+START CELL 3
+PASS CELL 3 seconds 5.0
+START CELL 5
+PASS CELL 5 seconds 0.0
+START CELL 7
+PASS CELL 7 seconds 0.1
+START CELL 8
+PASS CELL 8 seconds 0.7
+START CELL 10
+PASS CELL 10 seconds 98.9
+START CELL 11
+PASS CELL 11 seconds 0.6
+START CELL 13
+PASS CELL 13 seconds 1.4
+START CELL 15
+PASS CELL 15 seconds 3.6
+PASS all 9 code cells in fresh process

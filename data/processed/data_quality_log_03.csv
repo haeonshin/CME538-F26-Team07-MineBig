@@ -1,0 +1,48 @@
+notebook,table,check,value,expected,status
+03,inspections,rows read,1160531.0,,INFO
+03,inspections,missing MINE_ID,0.0,0.0,PASS
+03,inspections,missing TOTAL_INSP_HOURS,0.0,0.0,PASS
+03,inspections,negative hours (any hours column),0.0,0.0,PASS
+03,inspections,on-site hours > total hours,0.0,0.0,PASS
+03,inspections,supervisor/trainee hours > total hours,0.0,0.0,PASS
+03,inspections,supervisor/trainee on-site hours > on-site hours,0.0,0.0,PASS
+03,inspections,events with supervisor/trainee hours,60236.0,,INFO
+03,inspections,open inspections (no end date),482.0,,INFO
+03,inspections,contractor inspection events (no operator),2334.0,,INFO
+03,inspections,duplicate EVENT_NO rows dropped,1.0,,INFO
+03,inspections,unique inspections,1160530.0,,INFO
+03,inspections,share flagged as regular inspections,0.4813,,INFO
+03,inspections,unparseable begin dates,0.0,0.0,PASS
+03,inspections,end before begin,0.0,0.0,PASS
+03,inspections,YEAR agrees with file CAL_YR (closed inspections),1.0,1.0,PASS
+03,inspections,events with zero inspector hours,13392.0,,INFO
+03,inspections,"events above the 99.9th percentile (1,115 h) - kept, flagged",1161.0,,INFO
+03,inspections,events without a current mine type,9.0,,INFO
+03,inspections,events outside 2000-2025 (dropped),27815.0,,INFO
+03,inspections,events counted in mine-year table,1132715.0,1132715.0,PASS
+03,inspections,inspector hours in mine-year table,29774010.7,29774010.7,PASS
+03,inspections,mine-years with at least one inspection,347592.0,,INFO
+03,violations,rows read,3103397.0,3103397.0,PASS
+03,violations,SIG_SUB: missing values,48400.0,,INFO
+03,violations,CIT_ORD_SAFE: missing values,0.0,,INFO
+03,violations,NEGLIGENCE: missing values,49646.0,,INFO
+03,violations,INJ_ILLNESS: missing values,49663.0,,INFO
+03,violations,LIKELIHOOD: missing values,49680.0,,INFO
+03,violations,VIOLATOR_TYPE_CD: missing values,0.0,,INFO
+03,violations,SPECIAL_ASSESS: missing values,0.0,,INFO
+03,violations,MINE_TYPE: missing values,18.0,,INFO
+03,violations,repeated VIOLATION_NO values,51.0,,INFO
+03,violations,repeated rows differing outside docket columns,0.0,0.0,PASS
+03,violations,repeated rows dropped,51.0,51.0,PASS
+03,violations,unique violations,3103346.0,,INFO
+03,violations,missing issue date,0.0,0.0,PASS
+03,violations,YEAR agrees with file CAL_YR,1.0,1.0,PASS
+03,violations,missing MINE_ID,0.0,0.0,PASS
+03,violations,unique violations outside 2000-2025 (dropped),61258.0,,INFO
+03,violations,unique violations in window,3042088.0,,INFO
+03,violations,vacated (excluded from counts),73.0,,INFO
+03,violations,S&S share of counted violations,0.2651,,INFO
+03,violations,violation records in mine-year table (counted + vacated),3042088.0,3042088.0,PASS
+03,violations,counted violations in mine-year table,3042015.0,,INFO
+03,violations,S&S violations in mine-year table,806320.0,,INFO
+03,violations,mine-years with at least one violation record,252056.0,,INFO

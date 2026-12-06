@@ -1,0 +1,11 @@
+notebook,table,check,value,expected,status
+02,employment,rows read,2761531.0,,INFO
+02,employment,duplicate mine-subunit-quarter rows,0.0,0.0,PASS
+02,join,operator injuries 2000-2025,197623.0,,INFO
+02,join,operator injuries not matched to a mine-year with hours,6.0,,INFO
+02,join,mine-years matched to a commodity (%),100.0,,INFO
+02,rates,overall rate 2000,5.95,,INFO
+02,rates,overall rate 2025,2.09,,INFO
+02,output,mine_year_exposure rows,382330.0,,INFO
+02,output,"mine-years with hours >= 20,000",94288.0,,INFO
+02,output,"mine-year pairs with >= 20,000 hours in t and t+1",80045.0,,INFO

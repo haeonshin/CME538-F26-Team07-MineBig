@@ -22,6 +22,11 @@ Changes in the Oct 2026 review (notebooks 00, 03, 04):
 - `concat_categorical()`: memory-safe concatenation of chunked frames.
 - Plot style (`set_plot_style`, `COLORS`, `SEQ_CMAP`, `DIV_CMAP`, `save_fig`) so every
   figure in the project uses the same validated, colour-blind-safe palette.
+
+Changes for the unified pipeline (Nov 2026):
+- Shared analysis settings (`FIRST_YEAR`, `LAST_FULL_YEAR`, `MODEL_MIN_HOURS`, `SEED`) are defined here once and
+  imported by every notebook instead of being re-typed in each one.
+- Notebooks 01-08 all use `DQLog`, so `run_pipeline.py` can combine one data-quality log for the whole project.
 """
 import csv
 import zipfile
@@ -54,6 +59,12 @@ LOST_TIME_CODES = ["01", "02", "03", "04"]  # serious + days away from work
 # Subunit 99 = office workers at the mine site. Excluded from both injury
 # counts and hours so the numerator and denominator cover the same work.
 OFFICE_SUBUNIT = "99"
+
+# Shared analysis settings: defined once here and imported by every notebook, so the
+# whole pipeline uses the same years, threshold and random seed.
+FIRST_YEAR, LAST_FULL_YEAR = 2000, 2025     # 2026 is a partial year and is never used for annual figures
+MODEL_MIN_HOURS = 20_000                    # model set: mine-years with >= 20,000 hours (about 10 full-time workers)
+SEED = 538                                  # random seed for every model and bootstrap
 
 # Columns that are numbers in each file. Everything else stays as text so that
 # IDs such as MINE_ID = "0100003" keep their leading zeros.

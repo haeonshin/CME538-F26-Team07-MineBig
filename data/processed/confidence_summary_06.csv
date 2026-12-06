@@ -1,0 +1,19 @@
+claim,evidence,result
+"Explains more than the average, on unseen years",walk-forward 2017–2024 (8 years),D² 32.2% to 35.7% every year
+,"dress rehearsal, 2025 (95% interval)",D² 33.1% (24.1% to 40.6%)
+"Better than the credibility blend, not by luck","dress rehearsal, 2025 (95% interval)",deviance 3.1% lower (1.2% to 5.2%)
+Much better than 'same as last year',"walk-forward, every year",deviance 71% to 74% lower
+Right total number of injuries,walk-forward level (predicted ÷ actual),0.89 to 1.00
+,"dress rehearsal, 2025",1.00
+High band picks out high-rate mines,test years 2021–2024,"2.5× the overall rate, 33% of injuries"
+,"dress rehearsal, 2025","2.5× the overall rate, 33% of injuries"
+Works in states it never saw,by time and state (Section 19),D² 32.1% vs 32.8% by time alone; above 0 in 26 of 26 states
+No leakage found,audit (Section 21),7 of 7 checks passed
+,"random split vs split by time, same rows (Section 18)",D² 33.2% vs 32.8%
+,random holdout inside 2024 (Section 20b),D² 33.2% vs 33.1% by time
+No single state drives the forecast,drop one state (Section 22),same band for ≥ 96% of the other mines
+No luck in training,10 random seeds (Section 22),same band for ≥ 96% of mines
+Each mine's forecast rate is fairly stable,25 refits (Section 22),median 90% interval ±19% of the forecast
+A High mine stays High,25 refits (Section 22),70% of High mines are High in ≥ 80% of refits
+The stated injury ranges are honest,2025 (Section 20d),97% of mines inside their 90% range
+But one mine's injury count stays uncertain,negative binomial range (Section 22),0 injuries is within the 90% range for 82% of High mines

@@ -1,0 +1,28 @@
+notebook,table,check,value,expected,status
+08,violations,rows read,3103397,,INFO
+08,violations,repeated VIOLATION_NO rows dropped (counted),44,,INFO
+08,violations,counted violations 2000-2025 (vs notebook 03),3042015,3042015,PASS
+08,violations,mine-years whose count differs from notebook 03,0,0,PASS
+08,violations,counted violations without a cited standard (excluded here),33187,,INFO
+08,violations,"counted violations with a cited standard, 2000-2025",3008828,,INFO
+08,violations,distinct standards cited,5915,,INFO
+08,model_set,rows (vs notebook 04),80045,80045,PASS
+08,model_set,mine-year-standard combinations on model-set rows,961117,,INFO
+08,model_set,rebuilt any-injury outcome matches notebook 04,True,True,PASS
+08,method,max |coefficient difference| vs scikit-learn,1.8e-05,,INFO
+08,part_A,Coal: standards tested,334,,INFO
+08,part_A,"Coal: warning signs (FDR 5%, standard controls)",1,,INFO
+08,part_A,"Coal: warning signs (FDR 5%, strict controls)",0,,INFO
+08,part_A,Metal/non-metal: standards tested,209,,INFO
+08,part_A,"Metal/non-metal: warning signs (FDR 5%, standard controls)",6,,INFO
+08,part_A,"Metal/non-metal: warning signs (FDR 5%, strict controls)",0,,INFO
+08,part_B,"ground control -> roof/rib fall, WITHOUT underground-hours control: OR",1.337,,INFO
+08,part_B,"ground control -> roof/rib fall, WITH underground-hours control: OR",1.022,,INFO
+08,part_B,ground control -> roof/rib fall: adjusted OR,1.022,,INFO
+08,part_B,ground control -> roof/rib fall: 95% CI lower bound,0.839,,INFO
+08,part_B,ground control -> other injuries: adjusted OR,1.0,,INFO
+08,part_B,families not estimable,1,,INFO
+08,part_B,hazard families with matching OR significant (FDR 5%),1,,INFO
+08,part_B,hazard families with a significant specificity ratio > 1 (FDR 5%),0,,INFO
+08,features,rows in hazard_family_features (= mine_year_table),382330,382330,PASS
+08,method,model fits that did not converge,0,0,PASS

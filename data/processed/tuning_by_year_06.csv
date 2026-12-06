@@ -1,0 +1,21 @@
+setting,year_t,deviance,rank_in_year
+"rate 0.05, 15 leaves, min leaf 50",2017,1.8668526295073273,1.0
+"rate 0.1, 15 leaves, min leaf 200",2017,1.8747218587803216,3.0
+"rate 0.03, 15 leaves, min leaf 50",2017,1.8687244714948101,2.0
+"rate 0.03, 31 leaves, min leaf 800",2017,1.874883152074448,4.0
+"rate 0.1, 31 leaves, min leaf 200",2017,1.8781039985652954,5.0
+"rate 0.05, 15 leaves, min leaf 50",2018,1.8849081907074257,4.0
+"rate 0.1, 15 leaves, min leaf 200",2018,1.8838451020854214,3.0
+"rate 0.03, 15 leaves, min leaf 50",2018,1.8825009480376182,1.0
+"rate 0.03, 31 leaves, min leaf 800",2018,1.8834992034654552,2.0
+"rate 0.1, 31 leaves, min leaf 200",2018,1.893652932244501,5.0
+"rate 0.05, 15 leaves, min leaf 50",2019,1.9852246142175902,3.0
+"rate 0.1, 15 leaves, min leaf 200",2019,1.9876931690547666,5.0
+"rate 0.03, 15 leaves, min leaf 50",2019,1.98618811916284,4.0
+"rate 0.03, 31 leaves, min leaf 800",2019,1.9824092263583468,1.0
+"rate 0.1, 31 leaves, min leaf 200",2019,1.9842482033871023,2.0
+"rate 0.05, 15 leaves, min leaf 50",2020,2.017867910505339,4.0
+"rate 0.1, 15 leaves, min leaf 200",2020,2.01652884804797,2.0
+"rate 0.03, 15 leaves, min leaf 50",2020,2.016695746734849,3.0
+"rate 0.03, 31 leaves, min leaf 800",2020,2.020911408647153,5.0
+"rate 0.1, 31 leaves, min leaf 200",2020,2.0097860283912583,1.0

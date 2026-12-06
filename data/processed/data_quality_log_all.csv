@@ -1,0 +1,231 @@
+notebook,table,check,value,expected,status
+00,accidents,rows read (quote-aware) = raw lines,275067,275067,PASS
+00,accidents,rows read (literal) = raw lines,275067,275067,PASS
+00,mines,rows read (quote-aware) = raw lines,92028,92028,PASS
+00,mines,rows read (literal) = raw lines,92028,92028,PASS
+00,employment,rows read (quote-aware) = raw lines,2761531,2761531,PASS
+00,employment,rows read (literal) = raw lines,2761531,2761531,PASS
+00,inspections,rows read (quote-aware) = raw lines,1160531,1160531,PASS
+00,inspections,rows read (literal) = raw lines,1160531,1160531,PASS
+00,violations,rows read (quote-aware) = raw lines,3103397,3103397,PASS
+00,violations,rows read (literal) = raw lines,3103397,3103397,PASS
+00,accidents,header has no duplicated column names,True,True,PASS
+00,mines,header has no duplicated column names,True,True,PASS
+00,employment,header has no duplicated column names,True,True,PASS
+00,inspections,header has no duplicated column names,True,True,PASS
+00,violations,header has no duplicated column names,True,True,PASS
+00,accidents,file columns not in definition file (after known renames),0,0,PASS
+00,accidents,definition-file columns missing from file,0,0,PASS
+00,mines,file columns not in definition file (after known renames),0,0,PASS
+00,mines,definition-file columns missing from file,0,0,PASS
+00,employment,file columns not in definition file (after known renames),0,0,PASS
+00,employment,definition-file columns missing from file,0,0,PASS
+00,inspections,file columns not in definition file (after known renames),0,0,PASS
+00,inspections,definition-file columns missing from file,0,0,PASS
+00,violations,file columns not in definition file (after known renames),0,0,PASS
+00,violations,definition-file columns missing from file,0,0,PASS
+00,accidents,DEGREE_INJURY_CD: values not documented in the definition file,0,0,PASS
+00,accidents,SUBUNIT_CD: values not documented in the definition file,0,0,PASS
+00,employment,SUBUNIT_CD: values not documented in the definition file,0,0,PASS
+00,mines,CURRENT_MINE_TYPE: values not documented in the definition file,0,0,PASS
+00,violations,SIG_SUB: values not documented in the definition file,0,0,PASS
+00,violations,CIT_ORD_SAFE: values not documented in the definition file,0,0,PASS
+00,violations,LIKELIHOOD: values not documented in the definition file,0,0,PASS
+00,violations,INJ_ILLNESS: values not documented in the definition file,0,0,PASS
+00,violations,NEGLIGENCE: values not documented in the definition file,0,0,PASS
+00,violations,VIOLATOR_TYPE_CD: values not documented in the definition file,0,0,PASS
+00,accidents,DOCUMENT_NO not starting with 2 (injury form),0,0,PASS
+00,accidents,quote marks left in ID/code/date/number columns,0,0,PASS
+00,accidents,free-text cells with embedded quote marks (cosmetic),358,,INFO
+00,accidents,MSHA placeholder cells converted to NaN,2061697,,INFO
+00,accidents,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,mines,quote marks left in ID/code/date/number columns,0,0,PASS
+00,mines,free-text cells with embedded quote marks (cosmetic),515,,INFO
+00,mines,MSHA placeholder cells converted to NaN,2879,,INFO
+00,mines,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,employment,quote marks left in ID/code/date/number columns,0,0,PASS
+00,employment,free-text cells with embedded quote marks (cosmetic),50,,INFO
+00,employment,MSHA placeholder cells converted to NaN,0,,INFO
+00,employment,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,inspections,quote marks left in ID/code/date/number columns,0,0,PASS
+00,inspections,free-text cells with embedded quote marks (cosmetic),381,,INFO
+00,inspections,MSHA placeholder cells converted to NaN,0,,INFO
+00,inspections,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,violations,quote marks left in ID/code/date/number columns,0,0,PASS
+00,violations,free-text cells with embedded quote marks (cosmetic),687,,INFO
+00,violations,MSHA placeholder cells converted to NaN,0,,INFO
+00,violations,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,accidents,null primary key (DOCUMENT_NO),0,0,PASS
+00,accidents,duplicated primary key values (DOCUMENT_NO),0,,INFO
+00,mines,null primary key (MINE_ID),0,0,PASS
+00,mines,duplicated primary key values (MINE_ID),0,,INFO
+00,employment,null primary key (MINE_ID + SUBUNIT_CD + CAL_YR + CAL_QTR),0,0,PASS
+00,employment,duplicated primary key values (MINE_ID + SUBUNIT_CD + CAL_YR + CAL_QTR),0,,INFO
+00,inspections,null primary key (EVENT_NO),0,0,PASS
+00,inspections,duplicated primary key values (EVENT_NO),1,,INFO
+00,violations,null primary key (VIOLATION_NO),0,0,PASS
+00,violations,duplicated primary key values (VIOLATION_NO),51,,INFO
+00,accidents,MINE_ID not found in Mines,0,0,PASS
+00,employment,MINE_ID not found in Mines,0,0,PASS
+00,inspections,MINE_ID not found in Mines,0,0,PASS
+00,violations,MINE_ID not found in Mines,0,0,PASS
+00,violations,EVENT_NO not found in Inspections,0,0,PASS
+00,violations,MINE_ID of its EVENT_NO not found in Inspections,0,0,PASS
+00,accidents,"(MINE_ID, CAL_YR) not found in Employment",182,,INFO
+00,accidents,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,mines,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,employment,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,inspections,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,violations,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,accidents,DOCUMENT_NO is 12 digits,0,0,PASS
+00,accidents,ACCIDENT_DT parses as mm/dd/yyyy,0,0,PASS
+00,accidents,CAL_YR = year of ACCIDENT_DT,0,0,PASS
+00,inspections,INSPECTION_END_DT parses as mm/dd/yyyy,0,0,PASS
+00,inspections,CAL_YR = year of INSPECTION_END_DT,0,0,PASS
+00,violations,VIOLATION_ISSUE_DT parses as mm/dd/yyyy,0,0,PASS
+00,violations,CAL_YR = year of VIOLATION_ISSUE_DT,0,0,PASS
+00,inspections,end date before begin date,0,0,PASS
+00,inspections,open inspection (no end date),482,,INFO
+01,accidents,rows read,275067.0,,INFO
+01,injuries,eligible injuries (codes 01-06),228723.0,,INFO
+01,injuries,serious injuries (01-02),3698.0,,INFO
+01,injuries,lost-time injuries (01-04),113489.0,,INFO
+01,injuries,unparseable accident dates,0.0,0.0,PASS
+01,injuries,duplicated DOCUMENT_NO values,0.0,0.0,PASS
+01,injuries,rows after the Mines join (must not change),228723.0,228723.0,PASS
+01,injuries,injuries matched to a mine (%),100.0,,INFO
+01,output,injuries_clean rows,228723.0,,INFO
+01,output,injuries_clean columns,28.0,,INFO
+02,employment,rows read,2761531.0,,INFO
+02,employment,duplicate mine-subunit-quarter rows,0.0,0.0,PASS
+02,join,operator injuries 2000-2025,197623.0,,INFO
+02,join,operator injuries not matched to a mine-year with hours,6.0,,INFO
+02,join,mine-years matched to a commodity (%),100.0,,INFO
+02,rates,overall rate 2000,5.95,,INFO
+02,rates,overall rate 2025,2.09,,INFO
+02,output,mine_year_exposure rows,382330.0,,INFO
+02,output,"mine-years with hours >= 20,000",94288.0,,INFO
+02,output,"mine-year pairs with >= 20,000 hours in t and t+1",80045.0,,INFO
+03,inspections,rows read,1160531.0,,INFO
+03,inspections,missing MINE_ID,0.0,0.0,PASS
+03,inspections,missing TOTAL_INSP_HOURS,0.0,0.0,PASS
+03,inspections,negative hours (any hours column),0.0,0.0,PASS
+03,inspections,on-site hours > total hours,0.0,0.0,PASS
+03,inspections,supervisor/trainee hours > total hours,0.0,0.0,PASS
+03,inspections,supervisor/trainee on-site hours > on-site hours,0.0,0.0,PASS
+03,inspections,events with supervisor/trainee hours,60236.0,,INFO
+03,inspections,open inspections (no end date),482.0,,INFO
+03,inspections,contractor inspection events (no operator),2334.0,,INFO
+03,inspections,duplicate EVENT_NO rows dropped,1.0,,INFO
+03,inspections,unique inspections,1160530.0,,INFO
+03,inspections,share flagged as regular inspections,0.4813,,INFO
+03,inspections,unparseable begin dates,0.0,0.0,PASS
+03,inspections,end before begin,0.0,0.0,PASS
+03,inspections,YEAR agrees with file CAL_YR (closed inspections),1.0,1.0,PASS
+03,inspections,events with zero inspector hours,13392.0,,INFO
+03,inspections,"events above the 99.9th percentile (1,115 h) - kept, flagged",1161.0,,INFO
+03,inspections,events without a current mine type,9.0,,INFO
+03,inspections,events outside 2000-2025 (dropped),27815.0,,INFO
+03,inspections,events counted in mine-year table,1132715.0,1132715.0,PASS
+03,inspections,inspector hours in mine-year table,29774010.7,29774010.7,PASS
+03,inspections,mine-years with at least one inspection,347592.0,,INFO
+03,violations,rows read,3103397.0,3103397.0,PASS
+03,violations,SIG_SUB: missing values,48400.0,,INFO
+03,violations,CIT_ORD_SAFE: missing values,0.0,,INFO
+03,violations,NEGLIGENCE: missing values,49646.0,,INFO
+03,violations,INJ_ILLNESS: missing values,49663.0,,INFO
+03,violations,LIKELIHOOD: missing values,49680.0,,INFO
+03,violations,VIOLATOR_TYPE_CD: missing values,0.0,,INFO
+03,violations,SPECIAL_ASSESS: missing values,0.0,,INFO
+03,violations,MINE_TYPE: missing values,18.0,,INFO
+03,violations,repeated VIOLATION_NO values,51.0,,INFO
+03,violations,repeated rows differing outside docket columns,0.0,0.0,PASS
+03,violations,repeated rows dropped,51.0,51.0,PASS
+03,violations,unique violations,3103346.0,,INFO
+03,violations,missing issue date,0.0,0.0,PASS
+03,violations,YEAR agrees with file CAL_YR,1.0,1.0,PASS
+03,violations,missing MINE_ID,0.0,0.0,PASS
+03,violations,unique violations outside 2000-2025 (dropped),61258.0,,INFO
+03,violations,unique violations in window,3042088.0,,INFO
+03,violations,vacated (excluded from counts),73.0,,INFO
+03,violations,S&S share of counted violations,0.2651,,INFO
+03,violations,violation records in mine-year table (counted + vacated),3042088.0,3042088.0,PASS
+03,violations,counted violations in mine-year table,3042015.0,,INFO
+03,violations,S&S violations in mine-year table,806320.0,,INFO
+03,violations,mine-years with at least one violation record,252056.0,,INFO
+04,exposure,"duplicate (MINE_ID, CAL_YR) keys",0,0,PASS
+04,exposure,MINE_ID with 7 digits,True,True,PASS
+04,exposure,years within 2000-2025,True,True,PASS
+04,inspections,"duplicate (MINE_ID, CAL_YR) keys",0,0,PASS
+04,inspections,MINE_ID with 7 digits,True,True,PASS
+04,inspections,years within 2000-2025,True,True,PASS
+04,violations,"duplicate (MINE_ID, CAL_YR) keys",0,0,PASS
+04,violations,MINE_ID with 7 digits,True,True,PASS
+04,violations,years within 2000-2025,True,True,PASS
+04,exposure,mine-years (vs notebook 02),382330,382330,PASS
+04,inspections,inspections in input (vs notebook 03 log),1132715,1132715,PASS
+04,violations,violations in input (vs notebook 03 log),3042015,3042015,PASS
+04,injuries,operator injuries 2000-2025 (vs notebook 02),197623,197623,PASS
+04,injuries,operator injuries on an exposure mine-year,197619,,INFO
+04,inspections,n_inspections landing on an exposure mine-year,0.979108,,INFO
+04,inspections,n_inspections landing on a mine-year with hours > 0,0.952971,,INFO
+04,mine_year,rows after joining inspections,382330,382330,PASS
+04,violations,n_violations landing on an exposure mine-year,0.99305,,INFO
+04,violations,n_violations landing on a mine-year with hours > 0,0.988256,,INFO
+04,mine_year,rows after joining violations,382330,382330,PASS
+04,mine_year,share of >=20k-hour mine-years with an inspection (all years),0.9865,,INFO
+04,mine_year,rows after history joins,382330,382330,PASS
+04,mine_year,rows with a previous-year record,0.8917,,INFO
+04,mine_year,rows after target join,382330,382330,PASS
+04,mine_year,rows in model set (vs notebook 02 baseline pairs),80045,80045,PASS
+04,mine_year,mines in model set,8139,,INFO
+04,mine_year,leakage checks,passed,passed,PASS
+04,attrition,"All exposure mine-years, 2000-2024: mine-years",369066,,INFO
+04,attrition,... with hours > 0: mine-years,341119,,INFO
+04,attrition,"... with >= 20,000 hours in year t: mine-years",90953,,INFO
+04,attrition,... and a record in year t+1: mine-years,89927,,INFO
+04,attrition,"... and >= 20,000 hours in t+1 (model set): mine-years",80045,,INFO
+04,attrition,model set share of operator injuries (2000-2024),0.8644,,INFO
+04,attrition,model set share of work hours (2000-2024),0.8377,,INFO
+04,mine_year,national rate 2000 (vs notebook 02),5.95,5.95,PASS
+04,mine_year,national rate 2025 (vs notebook 02),2.09,2.09,PASS
+04,model_set,base rate y_any_injury_next,0.505,,INFO
+04,model_set,base rate y_any_lost_time_next,0.3229,,INFO
+04,model_set,base rate y_any_serious_next,0.0252,,INFO
+04,mine_year,saved rows,382330,382330,PASS
+04,injuries,rows in injuries_clean,228723,,INFO
+04,injuries,ACCIDENT_TIME: invalid values set to missing,8599,,INFO
+04,injuries,SHIFT_BEGIN_TIME: invalid values set to missing,7439,,INFO
+04,injuries,records with job/mine experience > total experience,7615,,INFO
+04,injuries,UG_LOCATION: 'not recorded' values set to missing,2790,,INFO
+04,injuries,ACTIVITY: 'not recorded' values set to missing,1471,,INFO
+04,injuries,OCCUPATION: discontinued-code label renamed,1398,,INFO
+04,injuries,rows after context join,228723,228723,PASS
+04,injuries,share with previous-year mine context,0.9183,,INFO
+08,violations,rows read,3103397,,INFO
+08,violations,repeated VIOLATION_NO rows dropped (counted),44,,INFO
+08,violations,counted violations 2000-2025 (vs notebook 03),3042015,3042015,PASS
+08,violations,mine-years whose count differs from notebook 03,0,0,PASS
+08,violations,counted violations without a cited standard (excluded here),33187,,INFO
+08,violations,"counted violations with a cited standard, 2000-2025",3008828,,INFO
+08,violations,distinct standards cited,5915,,INFO
+08,model_set,rows (vs notebook 04),80045,80045,PASS
+08,model_set,mine-year-standard combinations on model-set rows,961117,,INFO
+08,model_set,rebuilt any-injury outcome matches notebook 04,True,True,PASS
+08,method,max |coefficient difference| vs scikit-learn,1.8e-05,,INFO
+08,part_A,Coal: standards tested,334,,INFO
+08,part_A,"Coal: warning signs (FDR 5%, standard controls)",1,,INFO
+08,part_A,"Coal: warning signs (FDR 5%, strict controls)",0,,INFO
+08,part_A,Metal/non-metal: standards tested,209,,INFO
+08,part_A,"Metal/non-metal: warning signs (FDR 5%, standard controls)",6,,INFO
+08,part_A,"Metal/non-metal: warning signs (FDR 5%, strict controls)",0,,INFO
+08,part_B,"ground control -> roof/rib fall, WITHOUT underground-hours control: OR",1.337,,INFO
+08,part_B,"ground control -> roof/rib fall, WITH underground-hours control: OR",1.022,,INFO
+08,part_B,ground control -> roof/rib fall: adjusted OR,1.022,,INFO
+08,part_B,ground control -> roof/rib fall: 95% CI lower bound,0.839,,INFO
+08,part_B,ground control -> other injuries: adjusted OR,1.0,,INFO
+08,part_B,families not estimable,1,,INFO
+08,part_B,hazard families with matching OR significant (FDR 5%),1,,INFO
+08,part_B,hazard families with a significant specificity ratio > 1 (FDR 5%),0,,INFO
+08,features,rows in hazard_family_features (= mine_year_table),382330,382330,PASS
+08,method,model fits that did not converge,0,0,PASS

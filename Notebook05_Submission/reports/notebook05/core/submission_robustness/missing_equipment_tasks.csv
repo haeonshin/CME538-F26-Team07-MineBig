@@ -1,0 +1,91 @@
+ACTIVITY,reports,serious
+Handling supplies or material,11328,119
+Machine maintenance,5802,78
+"Walking, Running",6391,16
+Inspect equipment or mine,459,10
+"Handling coal, Rock, Ore",1084,9
+Unknown,220,8
+Move non-self-propelled equip,284,6
+Move power cable,868,6
+Electrical maintenance,411,5
+Continuous miner,179,5
+Welding or cutting,189,5
+Getting on or off equipment,1862,5
+"Hand load, Hand shoveling",626,5
+"Climb scaffolds, Ladders",688,4
+Observe operations,141,4
+"Roof bolter, Drilling",167,4
+Hand tools (not powered),95,3
+Idle,348,3
+"Roof bolter, NEC",668,3
+"Drill face, Rib, Side, Down",36,2
+"Roof bolter, Inserting bolt",261,2
+"Timbering, Build cribs",119,2
+Handling timber,78,2
+"Blasting, Shoot coal",16,1
+Conveyor belt,20,1
+"Cement work, Gunite crew",47,1
+"Other, NEC",74,1
+Mill equipment,36,1
+Climb in piled material,21,1
+"Longwall, Shear, Plow",52,1
+"Surface construction, NEC",51,1
+Ventilation maintenance,225,1
+Supervise,100,1
+"Set, Remove, Relocate props",23,1
+Hand tools (powered),32,1
+Mantrip,52,1
+"Enter/work in bins, Silos",16,1
+Hang or reposition tubing,127,1
+"Crusher, Breaker",17,0
+Double jack,1,0
+Bulldozer,3,0
+"Caging, Operate elevator",4,0
+Accident recovery,5,0
+Advance roof support-longwall,20,0
+"Crawling, Kneeling",244,0
+Cross over (conveyor),40,0
+Couple or uncouple mine car,27,0
+"Chute, Pull or free",8,0
+"Change house, Bathing",62,0
+"Climb in raise, Shaft, Manway",2,0
+Clean up - UG only,3,0
+"Assault and battery, Murder",4,0
+"Bar down, Includes scaling",91,0
+"Barge, Boat, Dredge",21,0
+Block or chock mine cars,6,0
+"Blow gun, Airlance",5,0
+Front-end loader,10,0
+Handling explosives,120,0
+"Office and lab work, Clerical",95,0
+Load-haul-dump (UG),25,0
+Horseplay,34,0
+Hoist,1,0
+Lay or repair railroad track,43,0
+Locomotive,12,0
+Loading machine,1,0
+Haulage or Dump truck,28,0
+Environmental tests or checks,54,0
+Grinding,23,0
+Escaping a hazard,112,0
+Fork lift,7,0
+Rock dust machine,31,0
+"Rerail equipment, Sprag",7,0
+"Power shovel, Dragline",9,0
+Remove/position hydraulic jack,10,0
+"Spot rail cars, Trip riding",48,0
+Slusher,2,0
+"Shuttle car, Ram car, Buggy",20,0
+Set or remove brattice,177,0
+Sand fill,1,0
+"Scraper, Pan scraper",1,0
+"Roof bolter, Tramming",17,0
+"Surface equipment, NEC",51,0
+"Utility truck, Water trucks",9,0
+"Underground equipment, NEC",12,0
+Travel,10,0
+Wet down working place,16,0
+Working with chemicals,45,0
+Working with noxious materials,1,0
+Working with solvents,7,0
+,1,0

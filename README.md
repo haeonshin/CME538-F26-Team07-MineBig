@@ -4,9 +4,9 @@
 
 MineBig combines U.S. MSHA injury, employment and enforcement data to describe mining safety patterns and estimate next-year operator injury rates.
 
-**CME538 | Team 07 - MineBig | D2 development checkpoint | Updated October 28, 2026**
+**CME538 | Team 07 - MineBig | Final project (Deliverable 3, Git tag `D3`) | Updated December 6, 2026**
 
-**Project status:** D2 records data preparation, exploratory findings and initial modelling/map prototypes. The team retains the existing notebooks: 05 severity models, 06 next-year injury-rate model and 07 interactive map. No combination or renumbering is planned for this submission. **08 - Warning sign Standards** remains future work only.
+**Project status:** complete. **Start with [`notebooks/main_project_story.ipynb`](notebooks/main_project_story.ipynb)**, which tells the whole project in one notebook from the saved outputs; the stage notebooks are the detailed appendix. One command, `python run_pipeline.py`, runs every notebook in order from the raw MSHA files (about 20-30 minutes); a clean end-to-end run is recorded under [Reproducibility check](#reproducibility-check). The final report and presentation are in [`deliverables/deliverable-3/`](deliverables/deliverable-3/).
 
 ## Overview
 
@@ -31,52 +31,71 @@ Mining injury counts depend on both hazards and the amount of work performed. We
 | Regional climate experiment | NOAA NCEI nClimDiv: computed 1961-1990 state-month averages, saved release 20261006 | Exploratory severity-feature comparison, not accident-day weather |
 | State/county boundaries | U.S. Census Bureau, 2024, 1:20M | Geographic display and coordinate validation |
 
-Sources and citation links appear under References. Raw MSHA files are obtained separately and placed in `data/raw/`, they are not committed. Annual analyses use 2000-2025, while the cleaned incident table retains partial 2026 and requires explicit filtering for full-year comparisons. Record the acquisition date and retain the snapshot: figures above are source-snapshot counts, not fixed counts for every future download. No new license for the source datasets is asserted here, consult their providers' use terms.
+**Where to download the MSHA files:** the MSHA Open Government Data page, <https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp>. Download the zip files for the *Accident Injuries*, *Mines*, *Quarterly Employment/Production (Operator)*, *Inspections* and *Violations* data sets; each zip contains the data `.txt` file and its definition file. **Snapshot used for the reported results: October 8, 2026.** MSHA updates these files weekly, so a newer download gives slightly different totals; compare row counts with the table above.
 
-## Results - preliminary checkpoint findings
+Raw MSHA files are placed in `data/raw/` and are not committed. Annual analyses use 2000-2025, while the cleaned incident table retains partial 2026 and requires explicit filtering for full-year comparisons. Sources and citation links appear under References. No new license for the source datasets is asserted here, consult their providers' use terms.
 
-- The integrated operator injury rate declines from 5.95 per 200,000 hours in 2000 to 2.09 in 2025. Reported frequency and severity differ across commodities and work locations.
-- The initial annual-model cohort contains 80,045 mine-years. After excluding feature years before 2002, notebook 06 uses 51,953 training, 8,621 validation and 12,090 test-period rows.
-- Full-feature gradient boosting has the lowest reported hours-weighted Poisson deviance (2.018), compared with 6.997 for the previous-year baseline. The credibility blend has the lowest RMSE (3.240), the three-year baseline has the lowest MAE (2.168).
-- Enforcement adds little beyond history/size/type: the boosting improvement is 0.30%, with a mine-cluster bootstrap interval including zero.
-- Notebook 05 now supplies initial severity-model validation and climate ablations. Core logistic-regression AP is 0.0243 for serious injury and 0.6457 for lost-time injury, the serious threshold catches only 20/369 cases with 367 false alarms. Final severity scoring is disabled.
-- Notebook 06 produces 2026 forecasts for 3,335 mines. The map displays observed historical rates separately from relative forecast-priority bands.
+## Results
 
-![Next-year model comparison](deliverables/deliverable-2/figures/06_model_comparison.png)
+| Question | Main finding | Type of finding |
+|---|---|---|
+| RQ1 | The integrated operator injury rate fell from 5.95 per 200,000 hours in 2000 to 2.09 in 2025, but 1.3-2.0% of reported injuries are serious every year, with no downward trend. | Descriptive |
+| RQ2 | On the reserved test years 2022-2025 (scored once), a random forest ranks lost-time injuries well (average precision 0.735, 95% interval 0.68-0.79, vs 0.497 for no skill; 88% of the top 10% were lost-time) and a logistic regression ranks serious injuries only weakly (0.064, interval 0.05-0.09, vs 0.017; 9% precision at a 1.8% review budget). Settings were chosen by a rolling check on 2012-2017. | Predictive (moderate / weak) |
+| RQ3 | Underground mines have about twice the rate of surface mines (3.50 vs 1.75, 2021-2025); coal is the highest commodity (3.13); IL, KY, WV and PA have the highest state rates. | Association |
+| RQ4 | Gradient boosting (injury history incl. a 10-year injury ratio + enforcement history), **tuned and chosen on the validation years**, has 72% lower test deviance than "same as last year" (1.977 vs 6.997; 95% interval of the gain 71-73%) and is reliably better than the credibility blend (2.035). It passes all nine acceptance criteria and is first in every walk-forward year 2017-2024. | Predictive |
+| RQ4 | Can it be trusted? Five data splits scored on the same rows agree (D² 32.1-33.2%), each held-out state is predicted better than its own average (26 of 26), a dress rehearsal predicting 2025 gives D² 33.1% with the right total, and 7 of 7 leakage checks pass (notebook 06 Part B). | Predictive / method |
+| RQ4 | Enforcement history adds only 0.3% (gradient boosting, not reliably above zero) to 0.5% (Poisson regression); no individual cited standard or hazard family is a specific warning sign once total violations are known (notebook 08). | Predictive, not causal / association |
 
-These are preliminary retrospective results. Feature years 2021-2024 correspond to outcomes in 2022-2025. Test-period results were consulted during development and to choose the forecast model, they should not be presented as a wholly untouched final holdout. See the D2 report for evaluation caveats and the complete metric table.
+The final model forecasts 2026 injury rates for 3,335 mines and flags the top 10% as *High*. Applied to 2021-2024, the same rule gave High mines 2.5 times the overall injury rate the next year (33% of injuries with 13% of hours); a dress rehearsal that predicted 2025 with the exact 2026 recipe gave the same result. Each mine's forecast rate is uncertain by about ±19%, and a typical High mine still has about a 1 in 3 chance of no injuries, so the bands are a screening list, not a verdict on any one mine.
+
+![Next-year model: chosen on validation, scored once on test](figures/main_rq4_selection.png)
+
+**Evaluation design (notebook 06).** Feature years 2002-2016 train the models (49,042 mine-years), 2017-2020 are used for every choice including the final model (11,532), and 2021-2024 (outcomes 2022-2025) are scored once after the choice is fixed (12,090). An earlier version chose the forecast model by test-period results; since the D2 feedback the choice is made on validation years only. The acceptance criteria were written after earlier test results had been seen, so they are a documented check, not a blind pre-registration.
 
 ## Methodology
 
-1. Validate five MSHA source files and standardize identifiers/missing values.
+1. Validate five MSHA source files and standardize identifiers/missing values; fingerprint the raw snapshot.
 2. Define eligible injuries, serious/lost-time flags and operator/contractor status.
 3. Aggregate matching operator injuries and hours, excluding office subunit 99.
 4. Deduplicate enforcement records and join exact-year history to the exposure table.
-5. Compare annual-rate baselines, a credibility blend, Poisson regression and gradient boosting using chronological splits.
-6. Compare incident-level severity models and regional-climate ablations on validation data.
-7. Review calibration, ranking, incremental feature value and geographic patterns before the final evaluation.
+5. Compare annual-rate baselines, a credibility blend, Poisson regression and gradient boosting using chronological splits; tune settings (36-point grid), engineer and select features, and choose the final model on validation years; score the test years once.
+6. Check uncertainty (mine-resampling intervals), stability by mine group and year, the data assumptions, over/underfitting and acceptance criteria.
+7. Test whether the forecast can be trusted: random, mine-grouped and state-held-out splits on the same rows, a 2025 dress rehearsal with a random holdout, a leakage audit, and per-mine uncertainty (refits, seeds, honest injury ranges).
+8. Model incident-level severity (serious, lost time) with a rolling tuning check, one final test on 2022-2025, robustness and leakage checks (notebook 05).
+9. Test standard-specific and hazard-family warning signs with adjusted logistic regressions (notebook 08).
 
-Initial continuous annual-rate and incident-level severity pipelines are implemented. Notebook 05 defaults to `injuries_clean.csv.gz`, `injuries_model.csv.gz` provides optional previous-year context that remains to be evaluated in this workstream. Binary next-year flags in notebook 04 are secondary/exploratory targets and are not the target fitted by notebook 06.
+Binary next-year flags in notebook 04 are secondary/exploratory targets and are not the target fitted by notebook 06.
 
 ## Repository Structure
 
 | Location | Contents |
 |---|---|
-| `data/raw/` | Locally supplied MSHA files and definitions |
-| `data/processed/` | Cleaned/model tables, quality logs and predictions |
-| `data/external/` | Census boundary archives cached by notebook 07 |
-| `notebooks/` | Current notebooks 00-07, notebook 08 Warning Sign Standard is future work |
-| `reports/notebook05/` | Severity validation outputs, diagnostic plots and climate-ablation results |
-| `src/msha.py` | Shared loading, cleaning, validation and plotting helpers |
+| `notebooks/main_project_story.ipynb` | **Start here:** the whole project story, from the pipeline's outputs |
+| `notebooks/` | Stage notebooks 00-04 and 06-08 (detailed appendix) |
+| `Notebook05_Submission/` | Notebook 05 (injury severity) as a self-contained package: notebook, its hash-checked data snapshot, results, figures, archive of earlier experiments |
+| `src/msha.py` | Shared loading, cleaning, validation, data-quality logging and plotting helpers |
+| `src/config.py` | Shared settings: time split, thresholds, tuning grid, acceptance criteria |
+| `src/forecast.py`, `src/robustness.py`, `src/maps.py` | Code for notebooks 06 (Parts A and B) and 07 |
+| `run_pipeline.py`, `PIPELINE.md` | One command to run every notebook, and its documentation |
+| `CHANGES.md` | What changed for the final submission (TA feedback, tuning, robustness checks) |
+| `reports/` | Run record (`pipeline_run.md`) and raw-data fingerprints (`raw_data_manifest.csv`) |
+| `data/raw/` | Locally supplied MSHA files and definitions (not committed) |
+| `data/processed/` | Cleaned/model tables, quality logs, model checks (`*_06.csv`) and predictions |
+| `data/external/` | Census boundary archives downloaded and cached by notebook 07 (not committed) |
+| `models/` | Final next-year model (`next_year_gbm.joblib`) |
 | `figures/` | Notebook-generated PNG figures and interactive HTML map |
+| `MineBig_Risk_Stories_offline.html` | Interactive data story (double-click to open): every 2025 injury, the 2024 → 2025 dress rehearsal with "How sure are we?", and the 2026 risk map with 90% ranges. Built from notebook 06 outputs by `risk_stories/` |
+| `risk_stories/` | Code and data for the Risk Stories page: `prep_from_nb06.py` rebuilds its data from notebook 06, `build_offline.py` writes the offline page (see its README) |
 | `deliverables/deliverable-1/` | Proposal materials |
 | `deliverables/deliverable-2/` | Progress report, contribution record, WBS and selected figure copies |
+| `deliverables/deliverable-3/` | Final submission: final report and presentation (PDF) |
 
 ## Quick Start
 
-- Read the [D2 progress report](deliverables/deliverable-2/progress-report.md).
-- Inspect [notebook 05](notebooks/05_injury_severity_model.ipynb) for initial severity validation, keep final test scoring disabled during development.
-- Inspect [notebook 06](notebooks/06_next_year_risk_model.ipynb) for saved model comparisons.
+- Open [the main notebook](notebooks/main_project_story.ipynb) for the full story and every key result.
+- Inspect [notebook 06](notebooks/06_next_year_risk_model.ipynb) for the final model: tuning, feature engineering, selection on validation years, the single test, stability, over/underfitting, the 2026 bands, and Part B (can the forecast be trusted?).
+- Inspect [notebook 05](Notebook05_Submission/05_injury_severity_submission.ipynb) for the severity models and [notebook 08](notebooks/08_warning_sign_standards.ipynb) for the warning-sign analysis.
+- Download [`MineBig_Risk_Stories_offline.html`](MineBig_Risk_Stories_offline.html) and double-click it for the interactive data story (works offline).
 - Download [the interactive map](figures/mine_injury_map.html) and open it locally with internet access. Use the layer controls to distinguish historical rates and 2026 forecast bands.
 - Review [individual contributions](deliverables/deliverable-2/individual-contributions.md) and the [updated WBS](deliverables/deliverable-2/updated-wbs.md).
 
@@ -84,7 +103,7 @@ Initial continuous annual-rate and incident-level severity pipelines are impleme
 
 ### Prerequisites and installation
 
-Use a local Python 3.11 environment with JupyterLab and the complete repository, including the current `src/msha.py`. The raw Violations file is approximately 1.4 GB, use the notebooks' chunked loading and allow sufficient memory and disk space. The map needs internet access for the first Census boundary download and for external JavaScript/CSS and map tiles when viewed.
+Use a local Python environment (clean end-to-end runs recorded with Python 3.13 on Linux and Python 3.15 on Windows 11, pandas 3.0, NumPy 2.5 and scikit-learn 1.9; team machines use Python 3.11 with pandas 2.2). The raw Violations file is approximately 1.4 GB, so allow sufficient memory and disk space. The map needs internet access for the first Census boundary download and for external JavaScript/CSS and map tiles when viewed.
 
 From the repository root:
 
@@ -104,21 +123,17 @@ Or on macOS/Linux:
 source .venv/bin/activate
 ```
 
-Then install the project requirements and the dependencies used by the latest notebooks:
+Then install everything with one command:
 
 ```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m pip install "pandas>=2.2,<3" "scikit-learn>=1.4,<2"
-python -m pip install scipy geopandas folium jupyterlab
-python -m ipykernel install --user --name minebig --display-name "Python (MineBig)"
 ```
 
-These are compatibility requirements for the supplied code, not a lockfile from a verified clean run. In particular, notebook 06 uses `include_groups=False` and categorical features inferred from pandas dtypes. After the team verifies a clean run, record the exact package versions used.
+`requirements.txt` lists every package the notebooks and pipeline import. In VS Code or JupyterLab, select the `.venv` environment as the kernel.
 
 ### Data setup
 
-Obtain the five MSHA source datasets from MSHA Open Government Data and place the following files directly in `data/raw/` (not inside an extra extracted folder):
+Download the five MSHA source datasets (link under [Dataset(s)](#datasets)) and place the following files directly in `data/raw/` (not inside an extra extracted folder):
 
 - `Accidents.txt`
 - `Mines.txt`
@@ -126,84 +141,94 @@ Obtain the five MSHA source datasets from MSHA Open Government Data and place th
 - `Inspections.txt`
 - `Violations.txt`, or `Violations.zip` for automatic extraction by the current helper
 
-Also retain their matching `Accidents_Definition_File.txt`, `Mines_Definition_File.txt`, `MinesProdQuarterly_Definition_File.txt`, `Inspections_Definition_File.txt` and `Violations_Definition_File.txt` for notebook 00's schema/code checks. Missing definition files cause those comparisons to be skipped, so include them for a complete validation run. Raw files are not committed to GitHub. A newer MSHA download may produce different totals, record its download date and retain the snapshot used for the report.
+Also retain their matching `Accidents_Definition_File.txt`, `Mines_Definition_File.txt`, `MinesProdQuarterly_Definition_File.txt`, `Inspections_Definition_File.txt` and `Violations_Definition_File.txt` for notebook 00's schema/code checks. Missing definition files cause those comparisons to be skipped, so include them for a complete validation run. A newer MSHA download may produce different totals, record its download date and retain the snapshot used for the report.
 
-### Notebook execution order and expected outputs
+### Run the whole project with one command
 
-Start JupyterLab from the repository root:
+From the repository root:
 
 ```bash
-python -m jupyterlab
+python run_pipeline.py              # every notebook, in order (about 20-30 minutes)
+python run_pipeline.py --list       # show the steps
+python run_pipeline.py --from 06    # start at step 06 (earlier outputs must already exist)
+python run_pipeline.py --only main  # just the main notebook (needs the other notebooks' outputs)
 ```
 
-Open each notebook under `notebooks/`, select **Python (MineBig)** and use **Restart Kernel and Run All Cells**. The notebooks use `sys.path.append("..")`, so their working directory must be `notebooks/`. Follow this order, notebook 05 is a separate severity branch, while notebook 06 is the annual-rate branch. Notebook 05 defaults to the cleaned table from 01, its optional context requires 04. The numbered order below provides a convenient full-project walkthrough.
+The runner checks and fingerprints the raw files, runs each notebook as if you pressed **Restart Kernel and Run All**
+(outputs are saved in the notebook), stops at the first failure, checks that each notebook wrote its files, combines the
+data-quality logs into `data/processed/data_quality_log_all.csv`, and writes `reports/pipeline_run.md`. Details:
+[`PIPELINE.md`](PIPELINE.md).
 
-| Step | Notebook in `notebooks/` | Purpose and main outputs |
+| Order | Notebook | Purpose and main outputs |
 |---|---|---|
-| 1 | `00_data_investigation.ipynb` | Validate all five raw sources, write `data_quality_log_00.csv`, `missing_profile_00.csv`, `key_duplicates_00.csv` and `00_*.png`. |
-| 2 | `01_accidents_eda.ipynb` | Clean eligible injuries, create severity/contractor flags, write `injuries_clean.csv.gz` and injury EDA figures. |
-| 3 | `02_employment_and_rates.ipynb` | Aggregate operator exposure and injury rates, write `mine_year_exposure.csv.gz` and `rates_*.png`. |
-| 4 | `03_inspections_and_violations.ipynb` | Deduplicate and aggregate enforcement, write `inspections_mine_year.csv.gz`, `violations_mine_year.csv.gz`, `violation_duplicates_audit.csv`, `data_quality_log_03.csv` and `03_*.png`. |
-| 5 | `04_mine_year_table_and_target.ipynb` | Join exposure/enforcement/history and targets, write `mine_year_table.csv.gz`, `injuries_model.csv.gz`, `merge_attrition_04.csv`, `data_quality_log.csv` and `04_*.png`. |
-| 6 | `05_injury_severity_model.ipynb` | Compare serious/lost-time models and climate ablations, write validation tables, plots and metadata under `reports/notebook05/core/`. Final scoring is disabled by default. |
-| 7 | `06_next_year_risk_model.ipynb` | Fit and compare annual-rate baselines/models, write `predictions_test.csv`, `predictions_2026.csv` and `06_*.png`. |
-| 8 | `07_interactive_map.ipynb` | Create `mine_injury_map.html` and `map_state_rates_2021_2025.png`, cache Census boundaries under `data/external/`. |
+| 00 | `00_data_investigation.ipynb` | Validate all five raw sources, write `data_quality_log_00.csv`, `missing_profile_00.csv`, `key_duplicates_00.csv` and `00_*.png`. |
+| 01 | `01_accidents_eda.ipynb` | Clean eligible injuries, create severity/contractor flags, write `injuries_clean.csv.gz` and injury EDA figures. |
+| 02 | `02_employment_and_rates.ipynb` | Aggregate operator exposure and injury rates, write `mine_year_exposure.csv.gz` and `rates_*.png`. |
+| 03 | `03_inspections_and_violations.ipynb` | Deduplicate and aggregate enforcement, write `inspections_mine_year.csv.gz`, `violations_mine_year.csv.gz` and `03_*.png`. |
+| 04 | `04_mine_year_table_and_target.ipynb` | Join exposure, enforcement, history and targets, write `mine_year_table.csv.gz`, `injuries_model.csv.gz`, `merge_attrition_04.csv` and `04_*.png`. |
+| 08 | `08_warning_sign_standards.ipynb` | Standard-specific and hazard-family warning-sign tests, write `warning_sign_standards.csv`, `hazard_family_results.csv`, `hazard_family_features.csv.gz` and `08_*.png`. Runs before 06, which tests its features. |
+| 05 | `Notebook05_Submission/05_injury_severity_submission.ipynb` | Severity models: rolling tuning check, final test 2022-2025 (from the frozen predictions), robustness and leakage checks; writes under `Notebook05_Submission/reports/` and `figures/`. Runs from its own folder with its own hash-checked data snapshot. |
+| 06 | `06_next_year_risk_model.ipynb` | Tune, engineer features, choose the final model on validation years, test it once, run the stability, assumption and acceptance checks and Part B; write `predictions_test.csv`, `predictions_2026.csv`, `forecast_intervals_2026.csv`, `*_06.csv`, `models/next_year_gbm.joblib` and `06_*.png`. |
+| 07 | `07_interactive_map.ipynb` | Create `mine_injury_map.html`, `map_state_rates_2021_2025.png` and `map_spatial_check_06.png`; cache Census boundaries under `data/external/`. |
+| main | `main_project_story.ipynb` | The project story and `figures/main_*.png`. |
 
-Notebooks 00-04 and 06 write CSV outputs to `data/processed/`, their figures and notebook 07's map HTML go to the root `figures/` folder. Notebook 05 writes validation CSVs, diagnostic PNGs and run metadata to `reports/notebook05/core/`, and climate comparisons to its `climate_ablation/` subfolder. The D2 report keeps copies of its selected figures under `deliverables/deliverable-2/figures/`.
+Notebooks can also be run one at a time in this order with **Restart Kernel and Run All Cells**. Those in `notebooks/`
+use `sys.path.append("..")`, so their working directory must be `notebooks/`; notebook 05 must be opened from
+`Notebook05_Submission/`. To view the existing map without rerunning, download `figures/mine_injury_map.html` and open
+it in a browser with internet access.
 
-For a shorter model-only run, start at notebook 06 if the current `mine_year_table.csv.gz` is already available. Notebook 07 still needs `mine_year_exposure.csv.gz` and raw `Mines.txt`, it omits the forecast layer if `predictions_2026.csv` is missing. To view the existing map without rerunning, download `figures/mine_injury_map.html` and open it in a browser with internet access. The GitHub HTML source view is not the interactive map.
+### Severity package (notebook 05)
 
-### Severity-model settings and climate inputs
-
-Keep `USE_NOTEBOOK04_CONTEXT=False`, `RUN_FINAL_TEST=False` and `REFRESH_CLIMATE=False` to reproduce the supplied development settings. Notebook 05 excludes partial 2026, trains on incident years 2000-2017 and validates on 2018-2021. Its 2022-2025 test is not scored by default. The full Run All executes Section 6B, which requires internet on its first run to fetch NOAA temperature and precipitation files, no API key or extra package is needed. It caches raw files under `data/raw/noaa_climate/` and a computed lookup plus metadata under `data/processed/`. Keep `state_month_climate_1961_1990.csv` and `state_month_climate_1961_1990_metadata.json` together. A fresh download can use a newer release than the saved 20261006 experiment.
-
-For the core-only severity workflow, run Sections 1-6, skip Section 6B, and continue with Sections 7-8 with final scoring disabled. Optional context changes the experiment and writes to `reports/notebook05/with_context/`, review it before final scoring. The current final-test code scores the selected core/context model, not the climate-ablation winner automatically. Enable final scoring only after the team freezes features, models and threshold rules.
+`Notebook05_Submission/` keeps its own copies of `injuries_clean.csv.gz` and `mine_year_exposure.csv.gz` (identical in
+content to steps 01-02 for the October 8, 2026 snapshot) and cached enforcement counts, and checks their SHA-256
+fingerprints in `manifest.json` before running. `RUN_ROBUSTNESS = True` reruns the 30 fixed diagnostic fits (about a
+minute). The final-test metrics are recomputed from the saved frozen predictions; `python reproduce_frozen_evaluation.py`
+(run from that folder) refits the frozen models and confirms the same predictions. The earlier research notebook,
+including the climate experiments, is in `Notebook05_Submission/archive/`.
 
 ### Verification and troubleshooting
 
-For the supplied snapshot, notebook 04 records 382,330 mine-year rows (77 columns), 228,723 injury-model rows (39 columns), and 80,045 mine-years in the initial model set. Its combined log records 106 PASS and 77 INFO entries, with no FAIL entries in the saved output. Notebook 06 uses 51,953 training, 8,621 validation and 12,090 test rows after excluding feature years before 2002, its forecast output contains 3,335 mines.
+For the supplied snapshot, notebook 04 records 382,330 mine-year rows (77 columns), 228,723 injury-model rows (39 columns), and 80,045 mine-years in the initial model set. The combined data-quality log (`data_quality_log_all.csv`) has no FAIL entries. Notebook 06 uses 49,042 training, 11,532 validation and 12,090 test rows after excluding feature years before 2002; its forecast output contains 3,335 mines, `acceptance_06.csv` shows 9 of 9 criteria passed and `leakage_audit_06.csv` 7 of 7 checks.
 
-Inspect the new data-quality log, confirm the expected output files exist, and open the map to check its layer controls and forecasts. If these totals change, investigate the source snapshot and filtering rather than changing checks to force agreement. For `No module named src`, check the repository structure and notebook working directory. Missing `DQLog` or plotting helpers indicate an outdated `src/msha.py`. Missing geospatial packages require installation into the same kernel environment.
+Inspect `reports/pipeline_run.md` and the data-quality log, and open the map to check its layer controls and forecasts. If these totals change, investigate the source snapshot and filtering rather than changing checks to force agreement. For `No module named src`, check the repository structure and notebook working directory. Missing `DQLog` or plotting helpers indicate an outdated `src/msha.py`. Missing packages mean the notebook kernel is not the `.venv` environment.
 
-The documentation revision was checked against the supplied notebook code, saved outputs and figures. A fresh end-to-end execution has not been performed during this revision because the current shared helper and five raw source files were not supplied. The repository integrator should complete that clean run before submission and record the environment and outcome.
+### Reproducibility check
+
+Clean end-to-end runs (`pip install -r requirements.txt`, raw files from the MSHA page, `python run_pipeline.py`). `reports/pipeline_run.md` holds the record of the latest run. Both runs below gave the same 2026 forecast, the same bands and the same confidence table (largest difference in any prediction about 1e-15):
+
+| Date | Machine / OS | Python | Result | Run time |
+|---|---|---|---|---|
+| Dec 5, 2026 (Dec 6 UTC) | Linux, 2 CPUs, 7 GB RAM, fresh environment | 3.13 (pandas 3.0, scikit-learn 1.9) | SUCCESS: all 10 steps, 0 failed data-quality checks | 21 min |
+| Dec 5, 2026 | Windows 11 laptop, project `.venv` | 3.15 (pandas 3.0, scikit-learn 1.9) | SUCCESS: all 10 steps, 0 failed data-quality checks (`reports/pipeline_run.md`) | 29 min |
 
 ## Limitations
 
-The rate numerator excludes contractors because matching contractor hours are unavailable. Current mine attributes and later reporting revisions do not guarantee information availability at historical cutoffs. The 20,000-hour requirement in both t and t+1 selects continuing operations and limits small-mine generalization. Serious injuries are rare and the initial severity model has low precision/recall. Severity is conditional on a reported injury, not accident occurrence in the workforce. Regional historical climate is a coarse proxy and largely overlaps state information in the validation experiment. Rates change over time, and per-mine forecasts have uncertainty. Enforcement associations are not causal safety effects. The map uses current locations, the serious-injury heat layer is a count display, not a rate. Test-period reuse limits claims of independent generalization.
+The rate numerator excludes contractors because matching contractor hours are unavailable. Current mine attributes and later reporting revisions do not guarantee information availability at historical cutoffs (tested in notebook 06: removing commodity and mine type changes validation deviance by 0.17%). The 20,000-hour requirement in both t and t+1 selects continuing operations and limits small-mine generalization; the 2026 forecast applies to mines that keep operating, and mines that shrink are over-predicted. The next-year model is much stronger for coal, underground and large mines than for small surface mines. Serious injuries are rare and the initial severity model has low precision/recall. Severity is conditional on a reported injury, not accident occurrence in the workforce. Regional historical climate is a coarse proxy and largely overlaps state information in the validation experiment. Rates change over time, and per-mine forecasts have uncertainty. Enforcement associations are not causal safety effects. The map uses current locations, the serious-injury heat layer is a count display, not a rate.
 
 ## Future Work
 
-### Notebook structure retained by team agreement
-
-The team will submit the existing notebooks without combining or renumbering them. Notebook 05 remains Injury Severity Models, notebook 06 remains the Next-Year Injury-Rate Model, and notebook 07 remains the Interactive Map. The supplied initial results are retained as development evidence. The earlier consolidation proposal is not part of the submission plan.
-
-| Notebook | D2 status | Next step |
+| Notebook | Status | Possible next step |
 |---|---|---|
-| 05 - Injury Severity Models | Initial validation and climate ablations supplied, final scoring disabled | Review context, calibration and threshold choices before reserved scoring |
-| 06 - Next-Year Injury-Rate Model | Initial annual-rate comparisons and forecasts supplied | Review temporal evaluation, historical feature availability and stability |
-| 07 - Interactive Map | Separate map implementation and exported artifacts supplied | Verify layers, coverage and reproduction with notebook 06 outputs |
-| 08 - Warning Sign Standards | Planned exploratory extension, preliminary exploration informs the proposed analysis | Peter Haroon will examine standard-specific and hazard-family associations with next-year injuries, second-member review will be scheduled |
-
-### Future work: Notebook 08 - Warning Sign Standards
-
-Notebook 08 will be an exploratory extension that will test whether citations for specific safety standards may predict injuries the following year. It will use the model set from notebook 04, each standard (543 in total) and six hazard families defined from the 30 CFR structure will be tested with logistic regressions. The models will adjust for mine size, underground hours, past injuries, inspection effort, mine type, commodity and year, with mine-clustered standard errors and false-discovery-rate control.
-
-Current priorities are severity-model review (Eric), data timing/provenance checks (Peter), annual-model evaluation and map verification (Yash), and evidence synthesis, execution instructions and final presentation (Haeon). The team will complete a clean rerun and cross-review.
+| Main - Project story | Complete; runs from saved outputs | Keep in sync with final results |
+| 05 - Injury Severity Models | Final test scored once; tuning, robustness and leakage checks done | Verified prediction-time inputs and genuinely unexamined test data for any new design |
+| 06 - Next-Year Injury-Rate Model | Final model tuned and chosen on validation, tested once, 9/9 acceptance criteria, Part B robustness checks | A two-part model (any injury, then how many); refresh with each new MSHA year |
+| 07 - Interactive Map | Historical rates, 2026 bands and the spatial check | Add each mine's forecast interval to its hover text |
+| 08 - Warning Sign Standards | Complete: no standard or hazard family is a specific warning sign once total violations are known | Second-member review |
 
 ## Contributors
 
 | Name | Documented role |
 |---|---|
-| Peter Haroon | Data preparation, validation and integration: notebooks 00/03/04 |
-| Yash Borad | EDA, rate modelling, maps and repository integration: notebooks 01/02/06/07 |
+| Peter Haroon | Data preparation, validation and integration: notebooks 00/03/04; warning-sign analysis: notebook 08; unified notebook runner and data-quality logging; Risk Stories interactive page (`risk_stories/`) |
+| Yash Borad | EDA, rate modelling, maps and repository integration: notebooks 01/02/06/07 (incl. tuning and robustness checks), pipeline and main notebook |
 | Haeon Shin | README, D2 report, contribution record, Github management, work plan and submission preparation |
-| Eric Kim | Severity workstream: supplied notebook 05 with core-model validation, calibration/threshold diagnostics and climate ablations, draft review and final evaluation remain |
+| Eric Kim | Severity workstream: notebook 05 package with rolling tuning, the final 2022-2025 test, robustness, missing-equipment and leakage checks, and climate ablations (archive) |
 
 ## References
 
-- MSHA, Open Government Data: https://www.msha.gov/data-and-reports . Dataset names and cleaning rules are documented in notebooks 00-04 and their corresponding definition files.
+- MSHA, Open Government Data: https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp (data sets) and https://www.msha.gov/data-and-reports . Dataset names and cleaning rules are documented in notebooks 00-04 and their corresponding definition files.
 - U.S. Census Bureau, Cartographic Boundary Files: https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html . Notebook 07 uses the 2024 1:20M state/county archives.
-- NOAA NCEI nClimDiv monthly data: https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/ . Notebook 05 records the source release, hashes and derived climate averages.
+- NOAA NCEI nClimDiv monthly data: https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/ . Used only in the climate experiments archived with notebook 05.
 - CME538 course-provided README template and Deliverable 2 requirements.
 
 

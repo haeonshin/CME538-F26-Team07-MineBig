@@ -1,0 +1,88 @@
+notebook,table,check,value,expected,status
+00,accidents,rows read (quote-aware) = raw lines,275067,275067,PASS
+00,accidents,rows read (literal) = raw lines,275067,275067,PASS
+00,mines,rows read (quote-aware) = raw lines,92028,92028,PASS
+00,mines,rows read (literal) = raw lines,92028,92028,PASS
+00,employment,rows read (quote-aware) = raw lines,2761531,2761531,PASS
+00,employment,rows read (literal) = raw lines,2761531,2761531,PASS
+00,inspections,rows read (quote-aware) = raw lines,1160531,1160531,PASS
+00,inspections,rows read (literal) = raw lines,1160531,1160531,PASS
+00,violations,rows read (quote-aware) = raw lines,3103397,3103397,PASS
+00,violations,rows read (literal) = raw lines,3103397,3103397,PASS
+00,accidents,header has no duplicated column names,True,True,PASS
+00,mines,header has no duplicated column names,True,True,PASS
+00,employment,header has no duplicated column names,True,True,PASS
+00,inspections,header has no duplicated column names,True,True,PASS
+00,violations,header has no duplicated column names,True,True,PASS
+00,accidents,file columns not in definition file (after known renames),0,0,PASS
+00,accidents,definition-file columns missing from file,0,0,PASS
+00,mines,file columns not in definition file (after known renames),0,0,PASS
+00,mines,definition-file columns missing from file,0,0,PASS
+00,employment,file columns not in definition file (after known renames),0,0,PASS
+00,employment,definition-file columns missing from file,0,0,PASS
+00,inspections,file columns not in definition file (after known renames),0,0,PASS
+00,inspections,definition-file columns missing from file,0,0,PASS
+00,violations,file columns not in definition file (after known renames),0,0,PASS
+00,violations,definition-file columns missing from file,0,0,PASS
+00,accidents,DEGREE_INJURY_CD: values not documented in the definition file,0,0,PASS
+00,accidents,SUBUNIT_CD: values not documented in the definition file,0,0,PASS
+00,employment,SUBUNIT_CD: values not documented in the definition file,0,0,PASS
+00,mines,CURRENT_MINE_TYPE: values not documented in the definition file,0,0,PASS
+00,violations,SIG_SUB: values not documented in the definition file,0,0,PASS
+00,violations,CIT_ORD_SAFE: values not documented in the definition file,0,0,PASS
+00,violations,LIKELIHOOD: values not documented in the definition file,0,0,PASS
+00,violations,INJ_ILLNESS: values not documented in the definition file,0,0,PASS
+00,violations,NEGLIGENCE: values not documented in the definition file,0,0,PASS
+00,violations,VIOLATOR_TYPE_CD: values not documented in the definition file,0,0,PASS
+00,accidents,DOCUMENT_NO not starting with 2 (injury form),0,0,PASS
+00,accidents,quote marks left in ID/code/date/number columns,0,0,PASS
+00,accidents,free-text cells with embedded quote marks (cosmetic),358,,INFO
+00,accidents,MSHA placeholder cells converted to NaN,2061697,,INFO
+00,accidents,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,mines,quote marks left in ID/code/date/number columns,0,0,PASS
+00,mines,free-text cells with embedded quote marks (cosmetic),515,,INFO
+00,mines,MSHA placeholder cells converted to NaN,2879,,INFO
+00,mines,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,employment,quote marks left in ID/code/date/number columns,0,0,PASS
+00,employment,free-text cells with embedded quote marks (cosmetic),50,,INFO
+00,employment,MSHA placeholder cells converted to NaN,0,,INFO
+00,employment,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,inspections,quote marks left in ID/code/date/number columns,0,0,PASS
+00,inspections,free-text cells with embedded quote marks (cosmetic),381,,INFO
+00,inspections,MSHA placeholder cells converted to NaN,0,,INFO
+00,inspections,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,violations,quote marks left in ID/code/date/number columns,0,0,PASS
+00,violations,free-text cells with embedded quote marks (cosmetic),687,,INFO
+00,violations,MSHA placeholder cells converted to NaN,0,,INFO
+00,violations,non-numeric values in numeric columns (-> NaN),0,,INFO
+00,accidents,null primary key (DOCUMENT_NO),0,0,PASS
+00,accidents,duplicated primary key values (DOCUMENT_NO),0,,INFO
+00,mines,null primary key (MINE_ID),0,0,PASS
+00,mines,duplicated primary key values (MINE_ID),0,,INFO
+00,employment,null primary key (MINE_ID + SUBUNIT_CD + CAL_YR + CAL_QTR),0,0,PASS
+00,employment,duplicated primary key values (MINE_ID + SUBUNIT_CD + CAL_YR + CAL_QTR),0,,INFO
+00,inspections,null primary key (EVENT_NO),0,0,PASS
+00,inspections,duplicated primary key values (EVENT_NO),1,,INFO
+00,violations,null primary key (VIOLATION_NO),0,0,PASS
+00,violations,duplicated primary key values (VIOLATION_NO),51,,INFO
+00,accidents,MINE_ID not found in Mines,0,0,PASS
+00,employment,MINE_ID not found in Mines,0,0,PASS
+00,inspections,MINE_ID not found in Mines,0,0,PASS
+00,violations,MINE_ID not found in Mines,0,0,PASS
+00,violations,EVENT_NO not found in Inspections,0,0,PASS
+00,violations,MINE_ID of its EVENT_NO not found in Inspections,0,0,PASS
+00,accidents,"(MINE_ID, CAL_YR) not found in Employment",182,,INFO
+00,accidents,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,mines,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,employment,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,inspections,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,violations,MINE_ID is 7 digits (leading zeros kept),0,0,PASS
+00,accidents,DOCUMENT_NO is 12 digits,0,0,PASS
+00,accidents,ACCIDENT_DT parses as mm/dd/yyyy,0,0,PASS
+00,accidents,CAL_YR = year of ACCIDENT_DT,0,0,PASS
+00,inspections,INSPECTION_END_DT parses as mm/dd/yyyy,0,0,PASS
+00,inspections,CAL_YR = year of INSPECTION_END_DT,0,0,PASS
+00,violations,VIOLATION_ISSUE_DT parses as mm/dd/yyyy,0,0,PASS
+00,violations,CAL_YR = year of VIOLATION_ISSUE_DT,0,0,PASS
+00,inspections,end date before begin date,0,0,PASS
+00,inspections,open inspection (no end date),482,,INFO

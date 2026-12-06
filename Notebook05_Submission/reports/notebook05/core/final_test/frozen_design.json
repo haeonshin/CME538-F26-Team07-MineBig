@@ -1,0 +1,32 @@
+{
+  "training_years": [
+    2000,
+    2021
+  ],
+  "test_years": [
+    2022,
+    2025
+  ],
+  "models": {
+    "serious": {
+      "kind": "logistic",
+      "C": 1.0
+    },
+    "lost_time": {
+      "kind": "forest",
+      "n_estimators": 150,
+      "max_depth": 12,
+      "min_samples_leaf": 30,
+      "max_features": 0.5
+    }
+  },
+  "review_fractions": {
+    "serious": 0.01830739391645773,
+    "lost_time": 0.1
+  },
+  "selection_basis": "Section 10 mean AP over two earlier validation periods",
+  "seed": 538,
+  "sklearn": "1.8.0",
+  "injury_sha256": "f4e6a4d2283d32a3167b5fa33aecac80021695aeb6ecb560061008f3fed5cbdf",
+  "prediction_setting": "Reported-injury severity; prior-year inputs updated annually, fitted models fixed."
+}

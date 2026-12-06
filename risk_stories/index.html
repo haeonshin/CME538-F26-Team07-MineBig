@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineBig Risk Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a data story for a live class demo, sober because every dot is an injured person
+   IDEA a mine-site safety board: hi-vis orange on rock grey, signage lettering, one mark per person or mine
+   PICTURE three unit charts: one dot per 2025 injury, one dot per mine flowing into bands (the 2024 -> 2025 dress rehearsal), a state tile map of 2026 risk
+   COLOUR white ground, ink #15181d, hi-vis orange #ef5a12 for serious, deep red #9d0f1f fatal, purples for bands
+   TYPE Barlow Condensed 700 for headings and figures + Barlow for text
+   LAYOUT per section: finding title and key figures on top, the chart full width, controls in one row, detail card beside on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181d,#eceef1);--mute:light-dark(#5d6470,#a3a9b3);--line:light-dark(#e1e3e7,#2a2e34);--panel:light-dark(#f4f5f7,#1b1e22);--hv:#ef5a12;--fat:light-dark(#9d0f1f,#ff4d5e);--lost:light-dark(#7d8490,#8c939e);--minor:light-dark(#d7dade,#3a3f46);--hi:light-dark(#54278f,#a58bd8);--el:light-dark(#9e9ac8,#7b72b0);--ty:light-dark(#d5d3e6,#3b3850)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,Calibri,Carlito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Calibri,Carlito,Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:.4em 0;max-width:70ch}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--ink);color:var(--bg)}
+.top p{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nav a{color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,var(--ink));border-radius:6px;padding:10px 14px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--hv);border-color:var(--hv);color:#fff}
+.figs{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0 6px}
+.figs div{display:flex;flex-direction:column}
+.big{font-size:clamp(30px,4vw,44px)}
+.lbl{font-size:14px;color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:14px 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,select:focus-visible,.step:focus-visible{outline:3px solid var(--hv);outline-offset:2px}
+select{font:inherit;font-size:16px;padding:9px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.fig{position:relative}
+canvas{display:block;width:100%;cursor:pointer}
+.card{background:var(--panel);border-radius:10px;padding:18px;position:sticky;top:16px}
+.card .k{font-size:14px;color:var(--mute)}
+.card .tag{display:inline-block;font-weight:600;font-size:14px;padding:2px 8px;border-radius:4px;color:#fff;margin-bottom:8px}
+.card blockquote{margin:10px 0 0;font-size:16px;border-left:3px solid var(--hv);padding-left:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.step{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+.step[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#fff}
+.say{font-size:18px;min-height:3.2em;max-width:75ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+#mapf{min-height:420px}
+#mapf svg{width:100%;height:100%;position:absolute;inset:0}
+#mapf{position:relative;aspect-ratio:12/8.2;min-height:0}
+svg text{font-family:Barlow,Calibri,Carlito,sans-serif;pointer-events:none}
+.tile{cursor:pointer}
+.tile:focus-visible{outline:none}
+.foot{font-size:14px;color:var(--mute)}
+.load{color:var(--mute)}
+.trust{margin-top:18px;padding:16px 18px;border-left:4px solid var(--hi);background:var(--bg);border-radius:0 10px 10px 0}
+.trust h3{font-family:"Barlow Condensed",Calibri,Carlito,sans-serif;font-size:22px;margin:0 0 4px}
+.trust p{margin:.3em 0}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>Every injury is a person. Every mine has a next year.</h1>
+  <p>Three interactive views of public MSHA data from the MineBig project (CME538, Group 7): who was hurt in 2025, how our model sorted mines before a year it had never seen, and where the 2026 risk sits.</p>
+  <nav class="nav" aria-label="Sections"><a href="#people">1 · Every injury is a person</a><a href="#mines">2 · Follow the mines</a><a href="#map">3 · 2026 risk map</a></nav>
+ </div>
+</header>
+
+<section class="band" id="people">
+ <div class="wrap">
+  <h2 id="ph">In 2025, 4,853 mine workers were injured. 89 injuries were serious, including 33 deaths.</h2>
+  <div class="figs" id="pfigs"></div>
+  <div class="ctrl">
+   <div class="seg" role="group" aria-label="Group by" id="pg"><button data-v="k" aria-pressed="true">By accident type</button><button data-v="c" aria-pressed="false">By commodity</button><button data-v="m" aria-pressed="false">By month</button></div>
+   <label>Commodity <select id="pc"><option>All</option><option>Coal</option><option>Metal</option><option>Non-metal</option><option>Stone</option><option>Sand &amp; gravel</option></select></label>
+  </div>
+  <div class="legend"><span><i style="background:var(--fat)"></i>Fatal</span><span><i style="background:var(--hv)"></i>Permanent disability</span><span><i style="background:var(--lost)"></i>Days away from work</span><span><i style="background:var(--minor)"></i>Restricted or no days lost</span><span>Click any dot to read what happened.</span></div>
+  <div class="grid2">
+   <div class="fig"><canvas id="pcv" role="img" aria-label="Unit chart: one dot per 2025 injury, grouped, coloured by severity"></canvas><p class="load" id="pload">Loading 4,853 injury reports…</p></div>
+   <aside class="card" id="pcard" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mines" style="background:var(--panel)">
+ <div class="wrap">
+  <h2 id="mh">We ranked 3,047 mines using 2024 data, with a model that had never seen 2025. In 2025, the High band ran at 2.5× the average injury rate.</h2>
+  <div class="steps" role="group" aria-label="Story steps"><button class="step" data-s="0" aria-pressed="true">1 · All mines, <span class="y0">2024</span></button><button class="step" data-s="1" aria-pressed="false">2 · Our prediction</button><button class="step" data-s="2" aria-pressed="false">3 · What happened in <span class="y1">2025</span></button></div>
+  <p class="say" id="msay"></p>
+  <div class="fig"><canvas id="mcv" role="img" aria-label="Unit chart: one dot per mine, moving into priority bands"></canvas></div>
+  <div class="scroll"><table id="mtab"></table></div>
+  <div class="trust" id="mtrust" aria-live="polite"></div>
+  <p class="foot">This is the dress rehearsal from notebook 06: mines with at least 20,000 hours in both <span class="y0">2024</span> and <span class="y1">2025</span>, ranked by the gradient-boosting model fitted exactly as for 2026 but only on years whose outcome was known by the end of <span class="y0">2024</span> (data years 2002–<span class="ym">2023</span>). The model's settings were chosen on 2017–2020 after training on 2002–2016; the test years 2021–2024 were scored once. High = top 10% of predicted rate, Elevated = next 20%.</p>
+ </div>
+</section>
+
+<section class="band" id="map">
+ <div class="wrap">
+  <h2 id="maph">334 mines are in the 2026 High band. Pennsylvania, West Virginia and Kentucky hold 30% of them.</h2>
+  <div class="ctrl">
+   <div class="seg" role="group" aria-label="Band" id="mb"><button data-v="High" aria-pressed="true">High</button><button data-v="Elevated" aria-pressed="false">Elevated</button><button data-v="Typical" aria-pressed="false">Typical</button><button data-v="All" aria-pressed="false">All bands</button></div>
+   <label>Commodity <select id="mc"><option>All</option><option>Coal</option><option>Metal</option><option>Non-metal</option><option>Stone</option><option>Sand &amp; gravel</option></select></label>
+  </div>
+  <div class="grid2">
+   <div class="fig" id="mapf"></div>
+   <aside class="card"><div class="k">Selected state</div><div class="big" id="sname">Pennsylvania</div><div id="sfig" class="lbl"></div><div class="scroll" style="margin-top:10px;max-height:420px;overflow-y:auto"><table id="slist"></table></div></aside>
+  </div>
+  <p class="foot" id="mapfoot">Forecast for 2026 from 2025 data: <span id="mapn">3,335</span> mines with at least 20,000 hours in 2025, from the same model refitted on every year 2002–2024. Rates are injuries per 200,000 hours (about 100 full-time workers for a year). The range is where 90% of 25 refits on resampled mines landed; "keeps its band" is the share of those refits that put the mine in the same band. Bands are screening signals for where to look first, not findings about any individual mine. Source: MSHA Open Government Data; MineBig notebook 06.</p>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Every dot in section 1 is a real 2025 MSHA injury report, shown without worker names, mine names or exact dates. Descriptions are MSHA's own text, shortened. Group 7 · MineBig · Peter Haroon · Yash Borad · Eric Kim · Haeon Shin.</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = n => n.toLocaleString("en-US");
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const resolve = v => { const t = document.createElement("i"); t.style.color = v; document.body.appendChild(t); const c = getComputedStyle(t).color; t.remove(); return c; };
+
+/* ---------- 1. Every injury is a person ---------- */
+let P = null, pState = {g: "k", c: "All", sel: null}, pLay = [];
+const pcv = $("#pcv");
+function pColor(r) { return r.d === 1 ? "--fat" : r.s ? "--hv" : r.l ? "--lost" : "--minor"; }
+function pRank(r) { return r.d === 1 ? 0 : r.s ? 1 : r.l ? 2 : 3; }
+function pDraw() {
+  if (!P) return;
+  const W = pcv.clientWidth, cell = W < 520 ? 6 : 8, cols = Math.max(10, Math.floor(W / cell));
+  const rows = P.rows.filter(r => pState.c === "All" || r.c === pState.c);
+  const key = r => pState.g === "m" ? (r.m ? months[r.m - 1] : "Unknown") : r[pState.g];
+  const groups = new Map();
+  rows.forEach(r => { const k = key(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+  let gs = [...groups.entries()];
+  if (pState.g === "m") gs.sort((a, b) => months.indexOf(a[0]) - months.indexOf(b[0])); else gs.sort((a, b) => b[1].length - a[1].length);
+  let y = 0; pLay = [];
+  const blocks = gs.map(([k, arr]) => { arr.sort((a, b) => pRank(a) - pRank(b)); const h = 26 + Math.ceil(arr.length / cols) * cell + 14; const b = {k, arr, top: y}; y += h; return b; });
+  const dpr = devicePixelRatio || 1; pcv.style.height = y + "px"; pcv.width = W * dpr; pcv.height = y * dpr;
+  const g = pcv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, y);
+  const col = {"--fat": resolve(css("--fat")), "--hv": resolve(css("--hv")), "--lost": resolve(css("--lost")), "--minor": resolve(css("--minor"))}, ink = resolve(css("--ink")), mute = resolve(css("--mute"));
+  blocks.forEach(b => {
+    const ser = b.arr.filter(r => r.s).length;
+    g.fillStyle = ink; g.font = "600 15px Barlow, Calibri, Carlito, sans-serif"; g.fillText(b.k, 0, b.top + 16);
+    const lw = g.measureText(b.k).width; g.fillStyle = mute; g.font = "14px Barlow, Calibri, Carlito, sans-serif";
+    g.fillText(`  ${fmt(b.arr.length)} injuries · ${ser} serious (${(ser / b.arr.length * 100).toFixed(1)}%)`, lw, b.top + 16);
+    b.arr.forEach((r, i) => {
+      const x = (i % cols) * cell + cell / 2, yy = b.top + 26 + Math.floor(i / cols) * cell + cell / 2;
+      g.fillStyle = col[pColor(r)]; g.beginPath(); g.arc(x, yy, cell * 0.38, 0, 7); g.fill();
+      if (r === pState.sel) { g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.arc(x, yy, cell * 0.85, 0, 7); g.stroke(); }
+    });
+    pLay.push({top: b.top + 26, arr: b.arr, cols, cell});
+  });
+  const ser = rows.filter(r => r.s).length, fat = rows.filter(r => r.d === 1).length, lost = rows.filter(r => r.l).length;
+  if (pState.c === "All") $("#ph").textContent = `In 2025, ${fmt(rows.length)} mine workers were injured. ${fmt(ser)} injuries were serious, including ${fmt(fat)} deaths.`;
+  $("#pfigs").innerHTML = [[fmt(rows.length), "injuries"], [fmt(lost), "lost work time (" + (lost / rows.length * 100).toFixed(0) + "%)"], [ser, "serious (" + (ser / rows.length * 100).toFixed(1) + "%)"], [fat, "fatal"]]
+    .map(([v, l]) => `<div><span class="big">${esc(v)}</span><span class="lbl">${esc(l)}</span></div>`).join("");
+}
+function pCard(r) {
+  const c = $("#pcard");
+  if (!r) { c.innerHTML = '<div class="k">Click a dot</div>'; return; }
+  const deg = P.deg[r.d] || "Unknown", bg = r.d === 1 ? "var(--fat)" : r.s ? "var(--hv)" : r.l ? "var(--lost)" : "var(--mute)";
+  c.innerHTML = `<span class="tag" style="background:${bg}">${esc(deg)}</span>
+   <div class="big" style="font-size:26px">${esc(r.k)}</div>
+   <div class="k">${esc(r.c)} mine · ${esc(r.st || "state not recorded")} · ${r.m ? esc(months[r.m - 1]) + " 2025" : "2025"}${r.x ? " · contractor" : ""}</div>
+   <div class="k">${esc(r.o)}${r.e != null ? " · " + esc(r.e) + " years' mining experience" : ""}</div>
+   <blockquote>${esc(r.n || "No description recorded.")}</blockquote>`;
+}
+pcv.addEventListener("click", ev => {
+  const rc = pcv.getBoundingClientRect(), x = ev.clientX - rc.left, y = ev.clientY - rc.top;
+  for (const L of pLay) {
+    const row = Math.floor((y - L.top) / L.cell), col = Math.floor(x / L.cell);
+    if (row < 0 || col < 0 || col >= L.cols) continue;
+    const i = row * L.cols + col;
+    if (i < L.arr.length && y < L.top + Math.ceil(L.arr.length / L.cols) * L.cell) { pState.sel = L.arr[i]; pCard(L.arr[i]); pDraw(); return; }
+  }
+});
+document.querySelectorAll("#pg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#pg button").forEach(x => x.setAttribute("aria-pressed", x === b)); pState.g = b.dataset.v; pDraw(); }));
+$("#pc").addEventListener("change", e => { pState.c = e.target.value; pDraw(); });
+
+window.__pLay = () => pLay;
+/* ---------- 2. Follow the mines ---------- */
+let M = null, mStep = 0, mPos = [], mAnim = null;
+const mcv = $("#mcv"), bands = ["High", "Elevated", "Typical"], bVar = {High: "--hi", Elevated: "--el", Typical: "--ty"};
+const pc0 = v => Math.round(v * 100) + "%";
+function says(s) {
+  const Y = M.year_data, h = M.summary.High;
+  return [
+    `Each dot is one mine that worked at least 20,000 hours in both ${Y} and ${Y + 1}. Which of them will have the most injuries per hour next year?`,
+    `Our model scored every mine using ${Y} data only: its injury history, its 10-year record against the national rate, its size, type and enforcement record. It was fitted only on years before ${Y}, so it had never seen ${Y + 1}. The top 10% become the High band.`,
+    `Filled dots had at least one injury in ${Y + 1}; pale dots had none. High-band mines ran at ${h.rate.toFixed(2)} injuries per 200,000 hours, ${h.vs_all.toFixed(1)}× the ${M.all_rate.toFixed(2)} average, and produced ${pc0(h.inj_share)} of injuries from ${pc0(h.hours_share)} of the hours.`][s];
+}
+function mText() {
+  const Y = M.year_data, h = M.summary.High, t = M.trust, n = M.rows.length;
+  document.querySelectorAll(".y0").forEach(e => e.textContent = Y);
+  document.querySelectorAll(".y1").forEach(e => e.textContent = Y + 1);
+  document.querySelectorAll(".ym").forEach(e => e.textContent = Y - 1);
+  $("#mh").textContent = `We ranked ${fmt(n)} mines using ${Y} data, with a model that had never seen ${Y + 1}. In ${Y + 1}, the High band ran at ${h.vs_all.toFixed(1)}× the average injury rate.`;
+  const p1 = v => (v * 100).toFixed(1) + "%";
+  $("#mtrust").innerHTML = `<h3>How sure are we?</h3>
+   <p><b>It ranks mines well.</b> On this ${Y + 1} test the model cut the error of simply predicting the average rate by ${p1(t.d2.estimate)} (D², the count-data version of R²), with a 95% range of ${p1(t.d2.low)} to ${p1(t.d2.high)}. It beat the best simple method, a blend of each mine's own history and the average, by ${t.gain_vs_blend.estimate.toFixed(1)}% (${t.gain_vs_blend.low.toFixed(1)}% to ${t.gain_vs_blend.high.toFixed(1)}%), so the gain is not luck.</p>
+   <p><b>It repeats.</b> Over the four test years 2021–2024, scored once, the High band ran at ${t.test_high_times.toFixed(1)}× the average and produced ${pc0(t.test_high_inj_share)} of injuries.</p>
+   <p><b>It is a screening list, not a verdict.</b> ${pc0(h.zero)} of High-band mines had no injury at all in ${Y + 1}. A higher rate makes an injury more likely; it does not make one certain.</p>`;
+}
+function mTargets() {
+  const W = mcv.clientWidth, cell = W < 520 ? 5 : 7, n = M.rows.length;
+  if (mStep === 0) {
+    const cols = Math.floor(W / cell); return {H: Math.ceil(n / cols) * cell + 20, pos: M.order.map((r, i) => [(i % cols) * cell + cell / 2, 20 + Math.floor(i / cols) * cell + cell / 2])};
+  }
+  const gap = 24, colW = (W - 2 * gap) / 3, cols = Math.floor(colW / cell), pos = new Array(n); let H = 0;
+  bands.forEach((b, j) => {
+    let arr = M.rows.map((r, i) => [r, i]).filter(([r]) => r.b === b);
+    arr.sort(mStep === 2 ? ((a, c) => (c[0].i > 0) - (a[0].i > 0) || c[0].p - a[0].p) : ((a, c) => c[0].p - a[0].p));
+    arr.forEach(([r, i], k) => { pos[i] = [j * (colW + gap) + (k % cols) * cell + cell / 2, 46 + Math.floor(k / cols) * cell + cell / 2]; });
+    H = Math.max(H, 46 + Math.ceil(arr.length / cols) * cell + 10);
+  });
+  return {H, pos};
+}
+function mDraw(t) {
+  const T = mTargets(), W = mcv.clientWidth, dpr = devicePixelRatio || 1;
+  if (!mPos.length) mPos = T.pos.map(p => p.slice());
+  const H = Math.max(T.H, 120); mcv.style.height = H + "px"; mcv.width = W * dpr; mcv.height = H * dpr;
+  const g = mcv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const cell = W < 520 ? 5 : 7, ink = resolve(css("--ink")), mute = resolve(css("--mute")), grey = resolve(css("--minor")), bc = {};
+  bands.forEach(b => bc[b] = resolve(css(bVar[b])));
+  if (mStep > 0) {
+    const gap = 24, colW = (W - 2 * gap) / 3;
+    bands.forEach((b, j) => {
+      const s = M.summary[b], x = j * (colW + gap);
+      g.fillStyle = ink; g.font = "700 18px 'Barlow Condensed', Calibri, Carlito, sans-serif"; g.fillText(`${b} · ${fmt(s.n)} mines`, x, 16);
+      g.fillStyle = mute; g.font = "14px Barlow, Calibri, Carlito, sans-serif";
+      g.fillText(mStep === 2 ? `${M.year_data + 1} rate ${s.rate.toFixed(2)} · ${(s.vs_all).toFixed(1)}× average` : (b === "High" ? "top 10% of predicted rate" : b === "Elevated" ? "next 20%" : "other 70%"), x, 36);
+    });
+  } else { g.fillStyle = mute; g.font = "14px Barlow, Calibri, Carlito, sans-serif"; g.fillText(`${fmt(M.rows.length)} mines, ${M.year_data}`, 0, 13); }
+  M.rows.forEach((r, i) => {
+    const p = t == null ? T.pos[i] : [mPos[i][0] + (T.pos[i][0] - mPos[i][0]) * t, mPos[i][1] + (T.pos[i][1] - mPos[i][1]) * t];
+    g.fillStyle = mStep === 0 ? mute : (mStep === 2 && r.i === 0 ? grey : bc[r.b]);
+    if (mStep === 1 && r.b === "Typical") g.fillStyle = bc.Typical;
+    g.beginPath(); g.arc(p[0], p[1], cell * 0.36, 0, 7); g.fill();
+  });
+  return T;
+}
+function mGo(s) {
+  const T0 = mTargets(); const from = mPos.length ? mPos : T0.pos;
+  mStep = s; $("#msay").textContent = says(s);
+  document.querySelectorAll(".step").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === s));
+  mTable();
+  cancelAnimationFrame(mAnim);
+  if (reduce) { mPos = mTargets().pos; mDraw(); return; }
+  mPos = from.map(p => p.slice()); const t0 = performance.now();
+  const tick = now => { const k = Math.min(1, (now - t0) / 900), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; const T = mDraw(e);
+    if (k < 1) mAnim = requestAnimationFrame(tick); else mPos = T.pos.map(p => p.slice()); };
+  mAnim = requestAnimationFrame(tick);
+}
+function mTable() {
+  const Y1 = M.year_data + 1, show = mStep === 2;
+  const rows = bands.map(b => { const s = M.summary[b]; return `<tr><td>${b}</td><td class="n">${fmt(s.n)}</td><td class="n">${show ? s.rate.toFixed(2) : "?"}</td><td class="n">${show ? s.vs_all.toFixed(1) + "×" : "?"}</td><td class="n">${(s.hours_share * 100).toFixed(0)}%</td><td class="n">${show ? (s.inj_share * 100).toFixed(0) + "%" : "?"}</td><td class="n">${show ? (s.zero * 100).toFixed(0) + "%" : "?"}</td></tr>`; }).join("");
+  $("#mtab").innerHTML = `<thead><tr><th>Band</th><th class="n">Mines</th><th class="n">${Y1} rate</th><th class="n">vs average</th><th class="n">Share of hours</th><th class="n">Share of injuries</th><th class="n">No injury in ${Y1}</th></tr></thead><tbody>${rows}</tbody>`;
+}
+document.querySelectorAll(".step").forEach(b => b.addEventListener("click", () => mGo(+b.dataset.s)));
+
+/* ---------- 3. 2026 risk map ---------- */
+let G = null, gState = {b: "High", c: "All", st: "PA"};
+const tiles = {AK:[0,0],ME:[11,0],VT:[10,1],NH:[11,1],WA:[1,2],ID:[2,2],MT:[3,2],ND:[4,2],MN:[5,2],IL:[6,2],WI:[7,2],MI:[8,2],NY:[9,2],MA:[10,2],RI:[11,2],OR:[1,3],NV:[2,3],WY:[3,3],SD:[4,3],IA:[5,3],IN:[6,3],OH:[7,3],PA:[8,3],NJ:[9,3],CT:[10,3],CA:[1,4],UT:[2,4],CO:[3,4],NE:[4,4],MO:[5,4],KY:[6,4],WV:[7,4],VA:[8,4],MD:[9,4],DE:[10,4],AZ:[2,5],NM:[3,5],KS:[4,5],AR:[5,5],TN:[6,5],NC:[7,5],SC:[8,5],DC:[9,5],OK:[4,6],LA:[5,6],MS:[6,6],AL:[7,6],GA:[8,6],HI:[0,7],TX:[4,7],FL:[9,7],PR:[11,7]};
+const mapf = $("#mapf");
+const stName = {"AK":"Alaska","AL":"Alabama","AR":"Arkansas","AZ":"Arizona","CA":"California","CO":"Colorado","CT":"Connecticut","DC":"Washington DC","DE":"Delaware","FL":"Florida","GA":"Georgia","HI":"Hawaii","IA":"Iowa","ID":"Idaho","IL":"Illinois","IN":"Indiana","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","MA":"Massachusetts","MD":"Maryland","ME":"Maine","MI":"Michigan","MN":"Minnesota","MO":"Missouri","MS":"Mississippi","MT":"Montana","NC":"North Carolina","ND":"North Dakota","NE":"Nebraska","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NV":"Nevada","NY":"New York","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","PR":"Puerto Rico","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VA":"Virginia","VT":"Vermont","WA":"Washington","WI":"Wisconsin","WV":"West Virginia","WY":"Wyoming"};
+const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+function gSel() { return G.filter(r => (gState.b === "All" || r.b === gState.b) && (gState.c === "All" || r.c === gState.c)); }
+function gDraw() {
+  if (!G) return;
+  const sel = gSel(), cnt = {}; sel.forEach(r => cnt[r.st] = (cnt[r.st] || 0) + 1);
+  const mx = Math.max(1, ...Object.values(cnt)), W = mapf.clientWidth, H = mapf.clientHeight, u = Math.min(W / 12, H / 8.2), ox = (W - 12 * u) / 2;
+  const base = gState.b === "Typical" ? "#6b6790" : gState.b === "Elevated" ? "#756bb1" : "#54278f";
+  let s = "";
+  for (const [st, [cx, cy]] of Object.entries(tiles)) {
+    const v = cnt[st] || 0, a = v ? .18 + .82 * v / mx : 0, x = ox + cx * u + 2, y = cy * u + 2, w = u - 4;
+    const fill = v ? `color-mix(in srgb, ${base} ${Math.round(a * 100)}%, var(--bg))` : "var(--panel)", light = a > .5;
+    s += `<g class="tile" tabindex="0" role="button" aria-label="${st}: ${v} mines" data-st="${st}"><rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${u * .09}" fill="${fill}" stroke="${st === gState.st ? "var(--hv)" : "none"}" stroke-width="3"/>
+      <text x="${x + w / 2}" y="${y + w * .45}" text-anchor="middle" font-size="${Math.max(10, u * .24)}" font-weight="600" fill="${light ? "#fff" : "var(--ink)"}">${st}</text>
+      <text x="${x + w / 2}" y="${y + w * .78}" text-anchor="middle" font-size="${Math.max(9, u * .2)}" fill="${light ? "#fff" : "var(--mute)"}">${v || ""}</text></g>`;
+  }
+  mapf.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tile map of mines by state">${s}</svg>`;
+  mapf.querySelectorAll(".tile").forEach(t => { const go = () => { gState.st = t.dataset.st; gDraw(); }; t.addEventListener("click", go); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3), tot = sel.length, t3 = top.reduce((a, b) => a + b[1], 0);
+  $("#maph").textContent = `${fmt(tot)} ${gState.c === "All" ? "" : gState.c.toLowerCase() + " "}mines ${gState.b === "All" ? "are forecast" : "are in the 2026 " + gState.b + " band"}. ${andList(top.map(t => stName[t[0]] || t[0]))} ${top.length === 1 ? "holds" : "hold"} ${tot ? Math.round(t3 / tot * 100) : 0}% of them.`;
+  const mine = sel.filter(r => r.st === gState.st).sort((a, b) => b.p - a.p);
+  $("#sname").textContent = stName[gState.st] || gState.st;
+  $("#sfig").textContent = `${mine.length} mine${mine.length === 1 ? "" : "s"} shown · ${fmt(mine.reduce((a, r) => a + r.h, 0))} hours in 2025`;
+  const more = mine.length > 60 ? `<tr><td colspan="2" class="lbl">Showing the 60 highest of ${fmt(mine.length)}.</td></tr>` : "";
+  $("#slist").innerHTML = mine.length ? `<thead><tr><th>Mine</th><th class="n">2026 rate<div class="lbl">90% range</div></th></tr></thead><tbody>` + mine.slice(0, 60).map(r => `<tr><td>${esc(r.nm)}<div class="lbl">${esc(r.c)} · ${esc(r.t)} · ${esc(r.b)}</div><div class="lbl">keeps its band in ${Math.round(r.k * 100)}% of refits</div></td><td class="n">${r.p.toFixed(2)}<div class="lbl">${r.lo.toFixed(2)}–${r.hi.toFixed(2)}</div></td></tr>`).join("") + more + "</tbody>" : "<tbody><tr><td>No mines match this filter.</td></tr></tbody>";
+}
+document.querySelectorAll("#mb button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#mb button").forEach(x => x.setAttribute("aria-pressed", x === b)); gState.b = b.dataset.v; gDraw(); }));
+$("#mc").addEventListener("change", e => { gState.c = e.target.value; gDraw(); });
+
+/* ---------- load ---------- */
+const ro = new ResizeObserver(() => { pDraw(); if (M) { mPos = []; mDraw(); } gDraw(); }); ro.observe(document.body);
+fetch("map.json").then(r => r.json()).then(d => { G = d; $("#mapn").textContent = fmt(G.length); gDraw(); });
+fetch("mines.json").then(r => r.json()).then(d => {
+  M = d; let s = 538; M.order = M.rows.map(r => [r, (s = s * 16807 % 2147483647)]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+  M.rows = M.order; mText(); mGo(0);
+});
+fetch("injuries.json").then(async r => {
+  const total = 1600000, rd = r.body.getReader(); let got = 0, parts = [];
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $("#pload").textContent = `Loading injury reports… ${Math.min(99, Math.round(got / total * 100))}%`; }
+  const blob = new Blob(parts); return JSON.parse(await blob.text());
+}).then(d => {
+  P = d; $("#pload").remove();
+  pState.sel = P.rows.find(r => /three fingers/i.test(r.n) && r.s) || P.rows.find(r => r.s); pDraw(); pCard(pState.sel);
+});
+}
+</script>
+</body>
+</html>

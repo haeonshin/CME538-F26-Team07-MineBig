@@ -1,0 +1,10 @@
+criterion,threshold,result,passed
+Beats the proposal baseline ('same as last year'),"deviance ≥ 50% lower, interval above 0",72% lower (95% CI 71%–73%),True
+Beats every simple baseline,95% interval of the deviance difference above 0,smallest lower bound 1.269,True
+Right overall level,0.90–1.10,0.97,True
+Calibrated in every tenth of predictions,within ±20%,largest error 16%,True
+Validation and test agree (models fitted on 2002-2016),D² within 3 points,33.7% vs 32.1%,True
+Not badly overfit,training − validation D² ≤ 10 points,8.3 points,True
+"Works in every commodity, mine type and size class",D² > 0 in every group (test years),lowest 10.6% (20k–50k hours),True
+Beats 'same as last year' in every walk-forward year,every year 2017-2024,8 of 8 years,True
+Ranks mines usefully,top-10% lift ≥ 2.0,2.47,True

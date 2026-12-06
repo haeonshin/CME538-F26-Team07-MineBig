@@ -1,0 +1,8 @@
+check,guards_against,result,passed
+No outcome column is an input,the answer being handed to the model,23 inputs checked; 0 outcome columns,True
+"History features are rebuilt from years t, t−1, t−2 only",a 'past' feature that secretly includes year t+1,"largest difference over 72,664 rows: 0.0e+00",True
+Long-run ratio and national rate unchanged when all data after 2020 are deleted,features or the trend adjustment computed with future years,"largest change: ratio 0.0e+00, national rate 0.0e+00",True
+Test predictions unchanged when the test outcomes are scrambled,a prediction that peeks at its own answer,largest change in any prediction: 0.0e+00,True
+Model trained on shuffled outcomes scores ≈ 0 on the test years (under 5%),a pipeline that scores well whatever the target (a hidden leak),D² with shuffled training outcomes: -0.1% (range -2.6% to 3.0%); real model: 32.9%,True
+No single input explains almost everything on its own,a feature that is really a copy of the target,best single input: rate_3yr_vs_national (validation D² 30.4%),True
+"K, boosting settings, features and the final model chosen on 2017–2020 only",tuning to the test years,"choose_k, choose_gbm_setting, feature_round2 and choose_final only receive training and validation rows",True

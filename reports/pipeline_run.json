@@ -1,0 +1,164 @@
+{
+  "started": "2026-12-05T21:27:11",
+  "steps_requested": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "08",
+    "05",
+    "06",
+    "07",
+    "main"
+  ],
+  "skipped": [],
+  "environment": {
+    "python": "3.15.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "geopandas": "1.2.0",
+    "folium": "0.20.0",
+    "nbclient": "0.11.0"
+  },
+  "steps": [
+    {
+      "step": "00",
+      "notebook": "notebooks/00_data_investigation.ipynb",
+      "status": "OK",
+      "seconds": 452.2
+    },
+    {
+      "step": "01",
+      "notebook": "notebooks/01_accidents_eda.ipynb",
+      "status": "OK",
+      "seconds": 17.1
+    },
+    {
+      "step": "02",
+      "notebook": "notebooks/02_employment_and_rates.ipynb",
+      "status": "OK",
+      "seconds": 24.4
+    },
+    {
+      "step": "03",
+      "notebook": "notebooks/03_inspections_and_violations.ipynb",
+      "status": "OK",
+      "seconds": 82.7
+    },
+    {
+      "step": "04",
+      "notebook": "notebooks/04_mine_year_table_and_target.ipynb",
+      "status": "OK",
+      "seconds": 36.6
+    },
+    {
+      "step": "08",
+      "notebook": "notebooks/08_warning_sign_standards.ipynb",
+      "status": "OK",
+      "seconds": 128.8
+    },
+    {
+      "step": "05",
+      "notebook": "Notebook05_Submission/05_injury_severity_submission.ipynb",
+      "status": "OK",
+      "seconds": 96.3
+    },
+    {
+      "step": "06",
+      "notebook": "notebooks/06_next_year_risk_model.ipynb",
+      "status": "OK",
+      "seconds": 854.4
+    },
+    {
+      "step": "07",
+      "notebook": "notebooks/07_interactive_map.ipynb",
+      "status": "OK",
+      "seconds": 13.2
+    },
+    {
+      "step": "main",
+      "notebook": "notebooks/main_project_story.ipynb",
+      "status": "OK",
+      "seconds": 12.2
+    }
+  ],
+  "engine": "nbclient",
+  "raw_data": [
+    {
+      "file": "Accidents.txt",
+      "bytes": 228670731,
+      "modified": "2026-10-14T19:25:34",
+      "sha256": "3bb9c7e81b27049b7f950b17066aad2f6b9309e8ec5a0c327826f571f62c6a7f",
+      "source": "https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp"
+    },
+    {
+      "file": "Mines.txt",
+      "bytes": 39369608,
+      "modified": "2026-10-14T19:26:25",
+      "sha256": "05aab92c75c8f9a19c88616982f71e9d9e4f02529320b2e25e3c03e4ad186a8c",
+      "source": "https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp"
+    },
+    {
+      "file": "MinesProdQuarterly.txt",
+      "bytes": 261782697,
+      "modified": "2026-10-14T19:26:08",
+      "sha256": "32977a22dea698b9ab97061cde683ad58a9045bdd54c0ec2cdd977c93db91f5b",
+      "source": "https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp"
+    },
+    {
+      "file": "Inspections.txt",
+      "bytes": 348100903,
+      "modified": "2026-10-14T19:25:58",
+      "sha256": "52ff0815baf5c02cef5fa53a2bf4b39f383429b10e8d4702d585d95d24760b03",
+      "source": "https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp"
+    },
+    {
+      "file": "Violations.txt",
+      "bytes": 1442221050,
+      "modified": "2026-10-14T19:26:20",
+      "sha256": "30dc670894c32cfc7753d58662ea325cca972b04d3c68a5c1577852d981d80be",
+      "source": "https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp"
+    }
+  ],
+  "data_quality": {
+    "00": {
+      "PASS": 65,
+      "FAIL": 0,
+      "INFO": 22
+    },
+    "01": {
+      "PASS": 3,
+      "FAIL": 0,
+      "INFO": 7
+    },
+    "02": {
+      "PASS": 1,
+      "FAIL": 0,
+      "INFO": 9
+    },
+    "03": {
+      "PASS": 18,
+      "FAIL": 0,
+      "INFO": 29
+    },
+    "04": {
+      "PASS": 23,
+      "FAIL": 0,
+      "INFO": 26
+    },
+    "08": {
+      "PASS": 6,
+      "FAIL": 0,
+      "INFO": 21
+    }
+  },
+  "finished": "2026-12-05T21:56:06",
+  "total_minutes": 28.9,
+  "result": "SUCCESS"
+}

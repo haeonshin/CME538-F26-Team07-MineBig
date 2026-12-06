@@ -1,0 +1,81 @@
+target,candidate,period,equipment_missing,actual_cases,caught,flagged
+Combined,Event details,2012-2014,0,242,77,424
+Combined,Event details,2012-2014,1,137,4,18
+Combined,Event details,2015-2017,0,197,64,320
+Combined,Event details,2015-2017,1,82,1,19
+Combined,Expanded,2012-2014,0,242,31,426
+Combined,Expanded,2012-2014,1,137,0,16
+Combined,Expanded,2015-2017,0,197,27,330
+Combined,Expanded,2015-2017,1,82,0,9
+Combined,Explicit missing flag,2012-2014,0,242,31,426
+Combined,Explicit missing flag,2012-2014,1,137,0,16
+Combined,Explicit missing flag,2015-2017,0,197,27,330
+Combined,Explicit missing flag,2015-2017,1,82,0,9
+Combined,No equipment,2012-2014,0,242,21,271
+Combined,No equipment,2012-2014,1,137,5,171
+Combined,No equipment,2015-2017,0,197,23,214
+Combined,No equipment,2015-2017,1,82,2,125
+Combined,No incident timing,2012-2014,0,242,28,428
+Combined,No incident timing,2012-2014,1,137,0,14
+Combined,No incident timing,2015-2017,0,197,27,330
+Combined,No incident timing,2015-2017,1,82,0,9
+Combined via subtype models,Event details,2012-2014,0,242,83,429
+Combined via subtype models,Event details,2012-2014,1,137,4,13
+Combined via subtype models,Event details,2015-2017,0,197,67,321
+Combined via subtype models,Event details,2015-2017,1,82,1,18
+Combined via subtype models,Expanded,2012-2014,0,242,28,425
+Combined via subtype models,Expanded,2012-2014,1,137,0,17
+Combined via subtype models,Expanded,2015-2017,0,197,27,330
+Combined via subtype models,Expanded,2015-2017,1,82,0,9
+Combined via subtype models,Explicit missing flag,2012-2014,0,242,28,425
+Combined via subtype models,Explicit missing flag,2012-2014,1,137,0,17
+Combined via subtype models,Explicit missing flag,2015-2017,0,197,27,330
+Combined via subtype models,Explicit missing flag,2015-2017,1,82,0,9
+Combined via subtype models,No equipment,2012-2014,0,242,20,284
+Combined via subtype models,No equipment,2012-2014,1,137,7,158
+Combined via subtype models,No equipment,2015-2017,0,197,23,220
+Combined via subtype models,No equipment,2015-2017,1,82,1,119
+Combined via subtype models,No incident timing,2012-2014,0,242,30,428
+Combined via subtype models,No incident timing,2012-2014,1,137,0,14
+Combined via subtype models,No incident timing,2015-2017,0,197,25,329
+Combined via subtype models,No incident timing,2015-2017,1,82,0,10
+Fatality,Event details,2012-2014,0,96,40,371
+Fatality,Event details,2012-2014,1,28,10,71
+Fatality,Event details,2015-2017,0,69,28,289
+Fatality,Event details,2015-2017,1,13,1,50
+Fatality,Expanded,2012-2014,0,96,22,393
+Fatality,Expanded,2012-2014,1,28,2,49
+Fatality,Expanded,2015-2017,0,69,15,311
+Fatality,Expanded,2015-2017,1,13,0,28
+Fatality,Explicit missing flag,2012-2014,0,96,22,393
+Fatality,Explicit missing flag,2012-2014,1,28,2,49
+Fatality,Explicit missing flag,2015-2017,0,69,15,311
+Fatality,Explicit missing flag,2015-2017,1,13,0,28
+Fatality,No equipment,2012-2014,0,96,17,292
+Fatality,No equipment,2012-2014,1,28,2,150
+Fatality,No equipment,2015-2017,0,69,14,238
+Fatality,No equipment,2015-2017,1,13,1,101
+Fatality,No incident timing,2012-2014,0,96,19,388
+Fatality,No incident timing,2012-2014,1,28,2,54
+Fatality,No incident timing,2015-2017,0,69,15,316
+Fatality,No incident timing,2015-2017,1,13,0,23
+Permanent disability,Event details,2012-2014,0,146,45,420
+Permanent disability,Event details,2012-2014,1,109,3,22
+Permanent disability,Event details,2015-2017,0,128,44,325
+Permanent disability,Event details,2015-2017,1,69,1,14
+Permanent disability,Expanded,2012-2014,0,146,16,437
+Permanent disability,Expanded,2012-2014,1,109,0,5
+Permanent disability,Expanded,2015-2017,0,128,14,336
+Permanent disability,Expanded,2015-2017,1,69,0,3
+Permanent disability,Explicit missing flag,2012-2014,0,146,16,437
+Permanent disability,Explicit missing flag,2012-2014,1,109,0,5
+Permanent disability,Explicit missing flag,2015-2017,0,128,14,336
+Permanent disability,Explicit missing flag,2015-2017,1,69,0,3
+Permanent disability,No equipment,2012-2014,0,146,9,262
+Permanent disability,No equipment,2012-2014,1,109,4,180
+Permanent disability,No equipment,2015-2017,0,128,5,193
+Permanent disability,No equipment,2015-2017,1,69,2,146
+Permanent disability,No incident timing,2012-2014,0,146,16,437
+Permanent disability,No incident timing,2012-2014,1,109,0,5
+Permanent disability,No incident timing,2015-2017,0,128,14,336
+Permanent disability,No incident timing,2015-2017,1,69,0,3

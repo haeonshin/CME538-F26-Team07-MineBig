@@ -9,3 +9,7 @@ data/raw/
 
 # Census boundary files - downloaded automatically by notebook 07
 data/external/
+
+# Pipeline bookkeeping (machine-specific)
+reports/pipeline_state.json
+reports/pipeline_failed/

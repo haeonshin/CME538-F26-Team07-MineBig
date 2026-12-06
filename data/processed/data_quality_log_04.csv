@@ -1,0 +1,50 @@
+notebook,table,check,value,expected,status
+04,exposure,"duplicate (MINE_ID, CAL_YR) keys",0,0,PASS
+04,exposure,MINE_ID with 7 digits,True,True,PASS
+04,exposure,years within 2000-2025,True,True,PASS
+04,inspections,"duplicate (MINE_ID, CAL_YR) keys",0,0,PASS
+04,inspections,MINE_ID with 7 digits,True,True,PASS
+04,inspections,years within 2000-2025,True,True,PASS
+04,violations,"duplicate (MINE_ID, CAL_YR) keys",0,0,PASS
+04,violations,MINE_ID with 7 digits,True,True,PASS
+04,violations,years within 2000-2025,True,True,PASS
+04,exposure,mine-years (vs notebook 02),382330,382330,PASS
+04,inspections,inspections in input (vs notebook 03 log),1132715,1132715,PASS
+04,violations,violations in input (vs notebook 03 log),3042015,3042015,PASS
+04,injuries,operator injuries 2000-2025 (vs notebook 02),197623,197623,PASS
+04,injuries,operator injuries on an exposure mine-year,197619,,INFO
+04,inspections,n_inspections landing on an exposure mine-year,0.979108,,INFO
+04,inspections,n_inspections landing on a mine-year with hours > 0,0.952971,,INFO
+04,mine_year,rows after joining inspections,382330,382330,PASS
+04,violations,n_violations landing on an exposure mine-year,0.99305,,INFO
+04,violations,n_violations landing on a mine-year with hours > 0,0.988256,,INFO
+04,mine_year,rows after joining violations,382330,382330,PASS
+04,mine_year,share of >=20k-hour mine-years with an inspection (all years),0.9865,,INFO
+04,mine_year,rows after history joins,382330,382330,PASS
+04,mine_year,rows with a previous-year record,0.8917,,INFO
+04,mine_year,rows after target join,382330,382330,PASS
+04,mine_year,rows in model set (vs notebook 02 baseline pairs),80045,80045,PASS
+04,mine_year,mines in model set,8139,,INFO
+04,mine_year,leakage checks,passed,passed,PASS
+04,attrition,"All exposure mine-years, 2000-2024: mine-years",369066,,INFO
+04,attrition,... with hours > 0: mine-years,341119,,INFO
+04,attrition,"... with >= 20,000 hours in year t: mine-years",90953,,INFO
+04,attrition,... and a record in year t+1: mine-years,89927,,INFO
+04,attrition,"... and >= 20,000 hours in t+1 (model set): mine-years",80045,,INFO
+04,attrition,model set share of operator injuries (2000-2024),0.8644,,INFO
+04,attrition,model set share of work hours (2000-2024),0.8377,,INFO
+04,mine_year,national rate 2000 (vs notebook 02),5.95,5.95,PASS
+04,mine_year,national rate 2025 (vs notebook 02),2.09,2.09,PASS
+04,model_set,base rate y_any_injury_next,0.505,,INFO
+04,model_set,base rate y_any_lost_time_next,0.3229,,INFO
+04,model_set,base rate y_any_serious_next,0.0252,,INFO
+04,mine_year,saved rows,382330,382330,PASS
+04,injuries,rows in injuries_clean,228723,,INFO
+04,injuries,ACCIDENT_TIME: invalid values set to missing,8599,,INFO
+04,injuries,SHIFT_BEGIN_TIME: invalid values set to missing,7439,,INFO
+04,injuries,records with job/mine experience > total experience,7615,,INFO
+04,injuries,UG_LOCATION: 'not recorded' values set to missing,2790,,INFO
+04,injuries,ACTIVITY: 'not recorded' values set to missing,1471,,INFO
+04,injuries,OCCUPATION: discontinued-code label renamed,1398,,INFO
+04,injuries,rows after context join,228723,228723,PASS
+04,injuries,share with previous-year mine context,0.9183,,INFO

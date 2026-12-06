@@ -1,0 +1,5 @@
+variant,assumption tested,valid_deviance,valid_D2,change_vs_final_pct
+Final design (as used),-,1.9365883424686252,0.3374476292833689,0.0
+"Weight each mine-year by hours in t, not t+1",next-year exposure,1.945826627911678,0.334286994786391,0.4770391951898434
+"No inspection record: enforcement = missing, not 0",zero-filled enforcement,1.9416798699537081,0.33570569810892503,0.26291222421552796
+Without commodity and mine type,current mine attributes,1.9381012952068328,0.3369300126058855,0.07812464347889403

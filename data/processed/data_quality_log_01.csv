@@ -1,0 +1,11 @@
+notebook,table,check,value,expected,status
+01,accidents,rows read,275067.0,,INFO
+01,injuries,eligible injuries (codes 01-06),228723.0,,INFO
+01,injuries,serious injuries (01-02),3698.0,,INFO
+01,injuries,lost-time injuries (01-04),113489.0,,INFO
+01,injuries,unparseable accident dates,0.0,0.0,PASS
+01,injuries,duplicated DOCUMENT_NO values,0.0,0.0,PASS
+01,injuries,rows after the Mines join (must not change),228723.0,228723.0,PASS
+01,injuries,injuries matched to a mine (%),100.0,,INFO
+01,output,injuries_clean rows,228723.0,,INFO
+01,output,injuries_clean columns,28.0,,INFO
