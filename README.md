@@ -5,7 +5,7 @@
 
 MineBig combines U.S. MSHA injury, employment and enforcement data to describe mining safety patterns and estimate next-year operator injury rates.
 
-**CME538 | Team 07 - MineBig | Final Project (Git tags `D3` and `Final`) | Updated December 8, 2026**
+**CME538 | Team 07 - MineBig | Final Project (Git tags `Final`) | Updated December 8, 2026**
 
 **Project status:** complete. **Start with [`notebooks/main_project_story.ipynb`](notebooks/main_project_story.ipynb)**, which tells the whole project in one notebook from the saved outputs; the stage notebooks are the detailed appendix. One command, `python run_pipeline.py`, runs every notebook in order from the raw MSHA files (about 20-30 minutes); a clean end-to-end run is recorded under [Reproducibility check](#reproducibility-check). The final report and presentation are in [`deliverables/final-report/`](deliverables/final-report/).
 
@@ -16,7 +16,7 @@ MineBig combines U.S. MSHA injury, employment and enforcement data to describe m
 - [Supporting Files](deliverables/final-report/supporting-files/)
 - [Interactive Risk Stories](deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html)
 
-The official submission version is identified by the Git tag `D3` (the same commit is also tagged `Final`).
+The official submission version is identified by the Git tag `Final`.
 
 ## Overview
 
