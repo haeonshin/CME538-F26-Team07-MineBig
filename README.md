@@ -6,7 +6,7 @@ MineBig combines U.S. MSHA injury, employment and enforcement data to describe m
 
 **CME538 | Team 07 - MineBig | Final Project (Git tag `Final`) | Updated December 8, 2026**
 
-**Project status:** complete. **Start with [`notebooks/main_project_story.ipynb`](notebooks/main_project_story.ipynb)**, which tells the whole project in one notebook from the saved outputs; the stage notebooks are the detailed appendix. One command, `python run_pipeline.py`, runs every notebook in order from the raw MSHA files (about 20-30 minutes); a clean end-to-end run is recorded under [Reproducibility check](#reproducibility-check). The final report and presentation are in [`deliverables/deliverable-3/`](deliverables/deliverable-3/).
+**Project status:** complete. **Start with [`notebooks/main_project_story.ipynb`](notebooks/main_project_story.ipynb)**, which tells the whole project in one notebook from the saved outputs; the stage notebooks are the detailed appendix. One command, `python run_pipeline.py`, runs every notebook in order from the raw MSHA files (about 20-30 minutes); a clean end-to-end run is recorded under [Reproducibility check](#reproducibility-check). The final report and presentation are in [`deliverables/final-report/`](deliverables/final-report/).
 
 ## Final Submission
 
@@ -23,10 +23,10 @@ Mining injury counts depend on both hazards and the amount of work performed. We
 
 ## Research Question
 
-1. How have reported injuries and exposure-adjusted rates changed over time?
-2. How does serious or lost-time injury severity vary among reported injuries?
-3. How do operator injury rates differ by commodity, work location and geographic context?
-4. Can injury and enforcement history estimate the following year's mine-level operator injury rate?
+1. How have injury rates changed since 2000, and in which combinations of commodity and work location are they most frequent and most severe?
+2. Can each mine's injury rate in the following year be predicted more accurately than from its own history, and converted into an inspection priority list?
+3. Can the severity of an injury (serious or lost-time) be anticipated from the information available when it is reported?
+4. Are citations for specific standards warning signs of future injury once mine size and injury history are taken into account?
 
 ## Dataset(s)
 
@@ -97,7 +97,8 @@ Binary next-year flags in notebook 04 are secondary/exploratory targets and are 
 | `risk_stories/` | Code and data for the Risk Stories page: `prep_from_nb06.py` rebuilds its data from notebook 06, `build_offline.py` writes the offline page (see its README) |
 | `deliverables/deliverable-1/` | Proposal materials |
 | `deliverables/deliverable-2/` | Progress report, contribution record, WBS and selected figure copies |
-| `deliverables/deliverable-3/` | Final submission: final report and presentation (PDF) |
+| `deliverables/deliverable-3/` | Deliverable 3 presentation materials |
+| `deliverables/final-report/` | Final project report, presentation, and supporting materials |
 
 ## Quick Start
 
