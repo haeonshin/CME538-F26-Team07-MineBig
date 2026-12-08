@@ -23,8 +23,8 @@ refits kept the mine in the same band.
   filled in from the JSON files when the page loads**, so you never have to edit sentences by hand after a rerun.
 - `prep_from_nb06.py`: rebuilds `mines.json` and `map.json` from notebook 06 outputs and prints the headline numbers
   so you can check them against notebook 06.
-- `build_offline.py`: embeds the three JSON files into `index.html` and writes `MineBig_Risk_Stories_offline.html`
-  (the single-file copy that opens with a double-click) to the project root, one folder up.
+- `build_offline.py`: embeds the three JSON files into `index.html` and writes the single-file copy that opens with a double-click
+  to `deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html`.
 - `injuries.json`: section 1 data. Keep as is.
 
 ## Steps after changing notebook 06
@@ -32,7 +32,7 @@ refits kept the mine in the same band.
 1. Run the pipeline from notebook 06 onwards (in the project folder):
    `python run_pipeline.py --from 06`
 2. In this folder (`cd risk_stories`): `python prep_from_nb06.py` (it reads the project in the folder above)
-3. `python build_offline.py`, then open `../MineBig_Risk_Stories_offline.html` and click through all three sections.
+3. `python build_offline.py`, then open `../deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html` and click through all three sections.
 
 ## Columns the page needs from notebook 06
 

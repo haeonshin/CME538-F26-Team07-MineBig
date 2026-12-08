@@ -82,14 +82,14 @@ read is exactly what ran.
 
 ## After the run: the Risk Stories page
 
-`MineBig_Risk_Stories_offline.html` is built from notebook 06's outputs by the code in `risk_stories/` (its README has
+The Risk Stories page (`deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html`) is built from notebook 06's outputs by the code in `risk_stories/` (its README has
 the details). After any change to notebook 06:
 
 ```
 python run_pipeline.py --from 06
 cd risk_stories
 python prep_from_nb06.py
-python build_offline.py      # writes ../MineBig_Risk_Stories_offline.html
+python build_offline.py      # writes ../deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html
 ```
 
 The page fills in its numbers from the data, so no text needs editing.

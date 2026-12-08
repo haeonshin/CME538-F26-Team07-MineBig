@@ -41,7 +41,7 @@ New Section 11 maps notebook 06's spatial check: forecast accuracy in each state
 | Map list shows each mine's 2026 rate with its 90% range and how often refits keep it in its band | Uncertainty is visible per mine |
 | Every heading and story number is filled in from the data files | No sentences to edit by hand after a rerun |
 | Notebook 06 saves `dress_rehearsal_predictions_06.csv` (one row per mine) | Input for section 2 |
-| The page's code and data now live in `risk_stories/` inside the repository; `prep_from_nb06.py` finds the project automatically and `build_offline.py` writes the page to the project root | Anyone with the repository can rebuild the page; no folder outside the repository and no copying step |
+| The page's code and data now live in `risk_stories/` inside the repository; `prep_from_nb06.py` finds the project automatically and `build_offline.py` writes the page to `deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html` | Anyone with the repository can rebuild the page; no folder outside the repository and no copying step |
 
 ## 5. Notebook 05 (severity), Eric's package
 
