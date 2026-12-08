@@ -1,12 +1,22 @@
 ![Course](https://img.shields.io/badge/Course-CME538-blue)
 
-# Mine Safety and Injury Risk Analytics
+# From Accident Records to Risk Forecasts: A Data-Driven Analysis of Accident Severity, Operational Factors, and Safety Performance for Predicting Injury Risk in U.S. Mines
+
 
 MineBig combines U.S. MSHA injury, employment and enforcement data to describe mining safety patterns and estimate next-year operator injury rates.
 
-**CME538 | Team 07 - MineBig | Final project (Deliverable 3, Git tag `D3`) | Updated December 8, 2026**
+**CME538 | Team 07 - MineBig | Final Project (Git tags `D3` and `Final`) | Updated December 8, 2026**
 
-**Project status:** complete. **Start with [`notebooks/main_project_story.ipynb`](notebooks/main_project_story.ipynb)**, which tells the whole project in one notebook from the saved outputs; the stage notebooks are the detailed appendix. One command, `python run_pipeline.py`, runs every notebook in order from the raw MSHA files (about 20-30 minutes); a clean end-to-end run is recorded under [Reproducibility check](#reproducibility-check). The final report and presentation are in [`deliverables/deliverable-3/`](deliverables/deliverable-3/).
+**Project status:** complete. **Start with [`notebooks/main_project_story.ipynb`](notebooks/main_project_story.ipynb)**, which tells the whole project in one notebook from the saved outputs; the stage notebooks are the detailed appendix. One command, `python run_pipeline.py`, runs every notebook in order from the raw MSHA files (about 20-30 minutes); a clean end-to-end run is recorded under [Reproducibility check](#reproducibility-check). The final report and presentation are in [`deliverables/final-report/`](deliverables/final-report/).
+
+## Final Submission
+
+- [Final Project Report (PDF)](deliverables/final-report/final-report.pdf)
+- [Final Presentation (PDF)](deliverables/final-report/Presentation.pdf)
+- [Supporting Files](deliverables/final-report/supporting-files/)
+- [Interactive Risk Stories](deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html)
+
+The official submission version is identified by the Git tag `D3` (the same commit is also tagged `Final`).
 
 ## Overview
 
@@ -14,10 +24,10 @@ Mining injury counts depend on both hazards and the amount of work performed. We
 
 ## Research Question
 
-1. How have reported injuries and exposure-adjusted rates changed over time?
-2. How does serious or lost-time injury severity vary among reported injuries?
-3. How do operator injury rates differ by commodity, work location and geographic context?
-4. Can injury and enforcement history estimate the following year's mine-level operator injury rate?
+1. How have injury rates changed since 2000, and in which combinations of commodity and work location are they most frequent and most severe?
+2. Can each mine's injury rate in the following year be predicted more accurately than from its own history, and converted into an inspection priority list?
+3. Can the severity of an injury (serious or lost-time) be anticipated from the information available when it is reported?
+4. Are citations for specific standards warning signs of future injury once mine size and injury history are taken into account?
 
 ## Dataset(s)
 
@@ -84,18 +94,18 @@ Binary next-year flags in notebook 04 are secondary/exploratory targets and are 
 | `data/external/` | Census boundary archives downloaded and cached by notebook 07 (not committed) |
 | `models/` | Final next-year model (`next_year_gbm.joblib`) |
 | `figures/` | Notebook-generated PNG figures and interactive HTML map |
-| `MineBig_Risk_Stories_offline.html` | Interactive data story (double-click to open): every 2025 injury, the 2024 → 2025 dress rehearsal with "How sure are we?", and the 2026 risk map with 90% ranges. Built from notebook 06 outputs by `risk_stories/` |
-| `risk_stories/` | Code and data for the Risk Stories page: `prep_from_nb06.py` rebuilds its data from notebook 06, `build_offline.py` writes the offline page (see its README) |
+| `risk_stories/` | Code and data for the Risk Stories page: `prep_from_nb06.py` rebuilds its data from notebook 06, `build_offline.py` writes the page to `deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html` (see its README) |
 | `deliverables/deliverable-1/` | Proposal materials |
 | `deliverables/deliverable-2/` | Progress report, contribution record, WBS and selected figure copies |
-| `deliverables/deliverable-3/` | Final submission: final report and presentation (PDF) |
+| `deliverables/deliverable-3/` | Deliverable 3 presentation materials |
+| `deliverables/final-report/` | Final project report, presentation, and supporting materials, including the interactive Risk Stories page (`supporting-files/interactive/MineBig_Risk_Stories.html`: every 2025 injury, the 2024 → 2025 dress rehearsal with "How sure are we?", and the 2026 risk map with 90% ranges) |
 
 ## Quick Start
 
 - Open [the main notebook](notebooks/main_project_story.ipynb) for the full story and every key result.
 - Inspect [notebook 06](notebooks/06_next_year_risk_model.ipynb) for the final model: tuning, feature engineering, selection on validation years, the single test, stability, over/underfitting, the 2026 bands, and Part B (can the forecast be trusted?).
 - Inspect [notebook 05](Notebook05_Submission/05_injury_severity_submission.ipynb) for the severity models and [notebook 08](notebooks/08_warning_sign_standards.ipynb) for the warning-sign analysis.
-- Download [`MineBig_Risk_Stories_offline.html`](MineBig_Risk_Stories_offline.html) and double-click it for the interactive data story (works offline).
+- Download [the Risk Stories page](deliverables/final-report/supporting-files/interactive/MineBig_Risk_Stories.html) and double-click it for the interactive data story (works offline).
 - Download [the interactive map](figures/mine_injury_map.html) and open it locally with internet access. Use the layer controls to distinguish historical rates and 2026 forecast bands.
 - Review [individual contributions](deliverables/deliverable-2/individual-contributions.md) and the [updated WBS](deliverables/deliverable-2/updated-wbs.md).
 
@@ -216,7 +226,7 @@ The rate numerator excludes contractors because matching contractor hours are un
 
 ## References
 
-References are numbered as in the final report (`deliverables/deliverable-3/`).
+References are numbered as in the [final report](deliverables/final-report/final-report.pdf).
 
 1. U.S. Bureau of Labor Statistics, "Number and rate of fatal work injuries, by selected private industries," Census of Fatal Occupational Injuries charts, 2024 data. [Online]. Available: https://www.bls.gov/charts/census-of-fatal-occupational-injuries/number-and-rate-of-fatal-work-injuries-by-industry.htm
 2. Federal Mine Safety and Health Act of 1977, Pub. L. 95-164, § 103(a), codified at 30 U.S.C. § 813(a).
