@@ -4,7 +4,7 @@
 
 MineBig combines U.S. MSHA injury, employment and enforcement data to describe mining safety patterns and estimate next-year operator injury rates.
 
-**CME538 | Team 07 - MineBig | Final project (Deliverable 3, Git tag `D3`) | Updated December 6, 2026**
+**CME538 | Team 07 - MineBig | Final project (Deliverable 3, Git tag `D3`) | Updated December 8, 2026**
 
 **Project status:** complete. **Start with [`notebooks/main_project_story.ipynb`](notebooks/main_project_story.ipynb)**, which tells the whole project in one notebook from the saved outputs; the stage notebooks are the detailed appendix. One command, `python run_pipeline.py`, runs every notebook in order from the raw MSHA files (about 20-30 minutes); a clean end-to-end run is recorded under [Reproducibility check](#reproducibility-check). The final report and presentation are in [`deliverables/deliverable-3/`](deliverables/deliverable-3/).
 
@@ -203,17 +203,7 @@ Clean end-to-end runs (`pip install -r requirements.txt`, raw files from the MSH
 
 ## Limitations
 
-The rate numerator excludes contractors because matching contractor hours are unavailable. Current mine attributes and later reporting revisions do not guarantee information availability at historical cutoffs (tested in notebook 06: removing commodity and mine type changes validation deviance by 0.17%). The 20,000-hour requirement in both t and t+1 selects continuing operations and limits small-mine generalization; the 2026 forecast applies to mines that keep operating, and mines that shrink are over-predicted. The next-year model is much stronger for coal, underground and large mines than for small surface mines. Serious injuries are rare and the initial severity model has low precision/recall. Severity is conditional on a reported injury, not accident occurrence in the workforce. Regional historical climate is a coarse proxy and largely overlaps state information in the validation experiment. Rates change over time, and per-mine forecasts have uncertainty. Enforcement associations are not causal safety effects. The map uses current locations, the serious-injury heat layer is a count display, not a rate.
-
-## Future Work
-
-| Notebook | Status | Possible next step |
-|---|---|---|
-| Main - Project story | Complete; runs from saved outputs | Keep in sync with final results |
-| 05 - Injury Severity Models | Final test scored once; tuning, robustness and leakage checks done | Verified prediction-time inputs and genuinely unexamined test data for any new design |
-| 06 - Next-Year Injury-Rate Model | Final model tuned and chosen on validation, tested once, 9/9 acceptance criteria, Part B robustness checks | A two-part model (any injury, then how many); refresh with each new MSHA year |
-| 07 - Interactive Map | Historical rates, 2026 bands and the spatial check | Add each mine's forecast interval to its hover text |
-| 08 - Warning Sign Standards | Complete: no standard or hazard family is a specific warning sign once total violations are known | Second-member review |
+The rate numerator excludes contractors because matching contractor hours are unavailable. Current mine attributes and later reporting revisions do not guarantee information availability at historical cutoffs (tested in notebook 06: removing commodity and mine type changes validation deviance by 0.17%). The 20,000-hour requirement in both t and t+1 selects continuing operations and limits small-mine generalization; the 2026 forecast applies to mines that keep operating, and mines that shrink are over-predicted. The next-year model is much stronger for coal, underground and large mines than for small surface mines. Serious injuries are rare, so the serious-injury model has low precision and recall (9 in 10 flags are false alarms). Severity is conditional on a reported injury, not accident occurrence in the workforce. Regional historical climate is a coarse proxy and largely overlaps state information in the validation experiment. Rates change over time, and per-mine forecasts have uncertainty. Enforcement associations are not causal safety effects. The map uses current locations, the serious-injury heat layer is a count display, not a rate.
 
 ## Contributors
 
@@ -226,11 +216,43 @@ The rate numerator excludes contractors because matching contractor hours are un
 
 ## References
 
-- MSHA, Open Government Data: https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp (data sets) and https://www.msha.gov/data-and-reports . Dataset names and cleaning rules are documented in notebooks 00-04 and their corresponding definition files.
-- U.S. Census Bureau, Cartographic Boundary Files: https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html . Notebook 07 uses the 2024 1:20M state/county archives.
-- NOAA NCEI nClimDiv monthly data: https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/ . Used only in the climate experiments archived with notebook 05.
-- CME538 course-provided README template and Deliverable 2 requirements.
+References are numbered as in the final report (`deliverables/deliverable-3/`).
 
+1. U.S. Bureau of Labor Statistics, "Number and rate of fatal work injuries, by selected private industries," Census of Fatal Occupational Injuries charts, 2024 data. [Online]. Available: https://www.bls.gov/charts/census-of-fatal-occupational-injuries/number-and-rate-of-fatal-work-injuries-by-industry.htm
+2. Federal Mine Safety and Health Act of 1977, Pub. L. 95-164, § 103(a), codified at 30 U.S.C. § 813(a).
+3. U.S. Department of Labor, Mine Safety and Health Administration, "Mine inspections." [Online]. Available: https://www.msha.gov/compliance-enforcement/mine-inspections
+4. "Notification, investigation, reports and records of accidents, injuries, illnesses, employment in mines," Code of Federal Regulations, Title 30, Part 50.
+5. J. Hinze, S. Thurman, and A. Wehle, "Leading indicators of construction safety performance," *Safety Science*, vol. 51, no. 1, pp. 23–28, 2013.
+6. T. J. Kniesner and J. D. Leeth, "Data mining data: MSHA enforcement efforts, underground coal mine safety, and new health policy implications," *Journal of Risk and Uncertainty*, vol. 29, no. 2, pp. 83–111, 2004.
+7. P. L. Yorio, D. R. Willmer, and J. M. Haight, "Interpreting MSHA citations through the lens of occupational health and safety management systems: Investigating their impact on mine injuries and illnesses 2003–2010," *Risk Analysis*, vol. 34, no. 8, pp. 1538–1553, 2014.
+8. "Pattern of violations," Code of Federal Regulations, Title 30, Part 104.
+9. A. Yedla, F. D. Kakhki, and A. Jannesari, "Predictive modeling for occupational safety outcomes and days away from work analysis in mining operations," *International Journal of Environmental Research and Public Health*, vol. 17, no. 19, Art. no. 7054, 2020.
+10. J. M. Gernand, "Evaluating the effectiveness of mine safety enforcement actions in forecasting the lost-days rate at specific worksites," *ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part B: Mechanical Engineering*, vol. 2, no. 4, Art. no. 041002, 2016, doi: 10.1115/1.4032929.
+11. Eastern Research Group, "Evaluation of accuracy and completeness of nonfatal injury and illness reporting in the mining industry: Final report (revised)," U.S. Department of Labor, Chief Evaluation Office, Washington, DC, USA, 2013.
+12. K. S. Almberg, L. S. Friedman, D. Swedler, and R. A. Cohen, "Mine Safety and Health Administration's Part 50 program does not fully capture chronic disease and injury in the Illinois mining industry," *American Journal of Industrial Medicine*, vol. 61, no. 5, pp. 436–443, 2018.
+13. U.S. Department of Labor, Mine Safety and Health Administration, "MSHA Open Government Data: Accident injuries, mines, quarterly employment/production, inspections, and violations data sets." [Online]. Available: https://arlweb.msha.gov/opengovernmentdata/ogimsha.asp
+14. H. Bühlmann, "Experience rating and credibility," *ASTIN Bulletin*, vol. 4, no. 3, pp. 199–207, 1967.
+15. P. McCullagh and J. A. Nelder, *Generalized Linear Models*, 2nd ed. London, U.K.: Chapman & Hall, 1989.
+16. J. H. Friedman, "Greedy function approximation: A gradient boosting machine," *Annals of Statistics*, vol. 29, no. 5, pp. 1189–1232, 2001.
+17. G. Ke et al., "LightGBM: A highly efficient gradient boosting decision tree," in *Advances in Neural Information Processing Systems 30*, 2017, pp. 3146–3154.
+18. F. Pedregosa et al., "Scikit-learn: Machine learning in Python," *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011.
+19. B. Efron and R. J. Tibshirani, *An Introduction to the Bootstrap*. New York, NY, USA: Chapman & Hall, 1993.
+20. L. Breiman, "Random forests," *Machine Learning*, vol. 45, no. 1, pp. 5–32, 2001.
+21. T. Saito and M. Rehmsmeier, "The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets," *PLoS ONE*, vol. 10, no. 3, Art. no. e0118432, 2015.
+22. G. W. Brier, "Verification of forecasts expressed in terms of probability," *Monthly Weather Review*, vol. 78, no. 1, pp. 1–3, 1950.
+23. Y. Benjamini and Y. Hochberg, "Controlling the false discovery rate: A practical and powerful approach to multiple testing," *Journal of the Royal Statistical Society: Series B*, vol. 57, no. 1, pp. 289–300, 1995.
+24. Group 7 (MineBig), "CME538-F26-Team07-MineBig," GitHub repository, 2026. [Online]. Available: https://github.com/haeonshin/CME538-F26-Team07-MineBig
+25. C. R. Harris et al., "Array programming with NumPy," *Nature*, vol. 585, no. 7825, pp. 357–362, 2020.
+26. W. McKinney, "Data structures for statistical computing in Python," in *Proc. 9th Python in Science Conf.*, 2010, pp. 56–61.
+27. P. Virtanen et al., "SciPy 1.0: Fundamental algorithms for scientific computing in Python," *Nature Methods*, vol. 17, no. 3, pp. 261–272, 2020.
+28. J. D. Hunter, "Matplotlib: A 2D graphics environment," *Computing in Science & Engineering*, vol. 9, no. 3, pp. 90–95, 2007.
+29. M. L. Waskom, "seaborn: Statistical data visualization," *Journal of Open Source Software*, vol. 6, no. 60, Art. no. 3021, 2021.
+30. Anthropic, "Claude," AI assistant, 2026. [Online]. Available: https://www.anthropic.com/claude
+31. U.S. Census Bureau, "Cartographic Boundary Files: States and Counties, 1:20,000,000," 2024. [Online]. Available: https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+32. K. Jordahl et al., "GeoPandas: Python tools for geographic data," Zenodo, 2020, doi: 10.5281/zenodo.3946761.
+33. Folium contributors, "Folium: Python data, leaflet.js maps," 2024. [Online]. Available: https://python-visualization.github.io/folium/
+
+**Additional data source (not cited in the report):** NOAA NCEI, nClimDiv monthly climate data, https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/ . Used only in the climate experiments archived with notebook 05.
 
 ## Acknowledgements
 
