@@ -1,6 +1,7 @@
 ![Course](https://img.shields.io/badge/Course-CME538-blue)
 
-# Mine Safety and Injury Risk Analytics
+# From Accident Records to Risk Forecasts: A Data-Driven Analysis of Accident Severity, Operational Factors, and Safety Performance for Predicting Injury Risk in U.S. Mines
+
 
 MineBig combines U.S. MSHA injury, employment and enforcement data to describe mining safety patterns and estimate next-year operator injury rates.
 
